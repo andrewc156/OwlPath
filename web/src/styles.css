@@ -41,6 +41,7 @@ body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -app
 .app-header { display: flex; align-items: baseline; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
 .app-header h1 { margin: 0; font-size: 18px; }
 .subtitle { color: var(--muted); }
+.app-content { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .app-main { position: relative; flex: 1; min-height: 0; display: flex; }
 .app-main > .react-flow { flex: 1; }
 /* React Flow's light defaults don't follow our dark mode: its zoom buttons keep a

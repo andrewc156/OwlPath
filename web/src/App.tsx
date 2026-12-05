@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { AutoBuiltNote } from './components/AutoBuiltNote'
 import { CourseList } from './components/CourseList'
 import { DetailPanel } from './components/DetailPanel'
@@ -33,6 +33,7 @@ function browserStorage(): Storage | null {
 }
 
 export default function App() {
+  const main = useRef<HTMLElement>(null)
   const [status, setStatus, resetStatus] = useStatus()
   const [view, setView] = useState<MajorState>(() => ({
     major: resolveMajor(window.location.search, browserStorage(), majorIds),
@@ -75,26 +76,29 @@ export default function App() {
         )}
         <ResetButton disabled={Object.keys(status).length === 0} onReset={resetStatus} />
       </header>
-      <AutoBuiltNote checked={entry.checked} />
-      {dataset ? (
-        <LoadedMajor dataset={dataset} view={view} status={status} setStatus={setStatus}
-          setSelected={setSelected} selectFromSearch={selectFromSearch} />
-      ) : (
-        <main className="app-main load-state">
-          <p>
-            <span role="status">{load.status === 'error' ? "Couldn't load this major." : `Loading ${entry.name}…`}</span>
-            {load.status === 'error' && (
-              <>{' '}<button type="button" onClick={() => reloadToMajor(entry.id, window, browserStorage())}>Retry</button></>
-            )}
-          </p>
-        </main>
-      )}
+      <main className="app-content" ref={main} tabIndex={-1}>
+        <AutoBuiltNote checked={entry.checked} />
+        {dataset ? (
+          <LoadedMajor dataset={dataset} view={view} status={status} setStatus={setStatus}
+            setSelected={setSelected} selectFromSearch={selectFromSearch} main={main} />
+        ) : (
+          <div className="app-main load-state">
+            <p>
+              <span role="status">{load.status === 'error' ? "Couldn't load this major." : `Loading ${entry.name}…`}</span>
+              {load.status === 'error' && (
+                <>{' '}<button type="button" onClick={() => reloadToMajor(entry.id, window, browserStorage())}>Retry</button></>
+              )}
+            </p>
+          </div>
+        )}
+      </main>
       <Footer />
     </div>
   )
 }
 
 type LoadedProps = {
+  main: RefObject<HTMLElement | null>
   dataset: NDataset
   view: MajorState
   status: StatusMap
@@ -103,10 +107,9 @@ type LoadedProps = {
   selectFromSearch: (id: string) => void
 }
 
-function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFromSearch }: LoadedProps) {
+function LoadedMajor({ main, dataset, view, status, setStatus, setSelected, selectFromSearch }: LoadedProps) {
   const { graph, layout } = programView(dataset)
   const small = useIsSmallScreen()
-  const main = useRef<HTMLElement>(null)
   const graphActivation = useRef<{ courseId: string; trigger: HTMLElement; focusPanel: boolean } | null>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const titles = useMemo(() => Object.fromEntries(dataset.courses.map((c) => [c.id, c.title])), [dataset])
@@ -138,7 +141,7 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
       activation.focusPanel = false
       closeButton.current?.focus()
     }
-  }, [hidden, selectedCourse, view])
+  }, [hidden, main, selectedCourse, view])
   const ctx: ViewCtx = useMemo(
     () => ({
       highlight: selectedCourse ? highlightSets(graph, selectedCourse.id) : null,
@@ -154,7 +157,7 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
   )
 
   return (
-    <main className="app-main" ref={main} tabIndex={-1}>
+    <div className="app-main">
       {small ? (
         panel ?? <CourseList courses={dataset.courses.filter((c) => !hidden.has(c.id))} states={states} visible={visible}
           onSelect={setSelected} />
@@ -171,6 +174,6 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
           {panel}
         </>
       )}
-    </main>
+    </div>
   )
 }
