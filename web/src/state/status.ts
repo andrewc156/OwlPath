@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { currentStatus, type CourseProgress, type Status, type StatusMap } from '../logic/eligibility'
 
 export const STATUS_KEY = 'owlpath:v1:2026-2027:status'
@@ -32,19 +32,14 @@ export function loadStatus(storage: Storage | null): StatusMap {
 }
 
 /** Never throws. */
-export function saveStatus(storage: Storage | null, status: StatusMap): void {
+export function saveStatus(storage: Storage | null, status: StatusMap): boolean {
+  if (!storage) return false
   try {
-    storage?.setItem(STATUS_KEY, JSON.stringify(status))
+    storage.setItem(STATUS_KEY, JSON.stringify(status))
+    return true
   } catch {
-    // Storage full or blocked: status just won't persist.
+    return false
   }
-}
-
-/** Marks every course not taken, in every major. Never throws. */
-export function resetStatus(storage: Storage | null): StatusMap {
-  const empty: StatusMap = {}
-  saveStatus(storage, empty)
-  return empty
 }
 
 function browserStorage(): Storage | null {
@@ -57,15 +52,43 @@ function browserStorage(): Storage | null {
 
 export function useStatus(): [StatusMap, (id: string, s: CourseProgress) => void, () => void] {
   const [status, setStatusMap] = useState<StatusMap>(() => loadStatus(browserStorage()))
+
+  useEffect(() => {
+    const storage = browserStorage()
+    if (!storage) return
+    const sync = (event: StorageEvent) => {
+      if (event.storageArea === storage && (event.key === STATUS_KEY || event.key === null)) {
+        // A queued event can be older than a write this tab already completed.
+        setStatusMap(loadStatus(storage))
+      }
+    }
+    window.addEventListener('storage', sync)
+    setStatusMap(loadStatus(storage))
+    return () => window.removeEventListener('storage', sync)
+  }, [])
+
+  const updateStatus = useCallback((update: (latest: StatusMap) => StatusMap) => {
+    const write = () => {
+      const storage = browserStorage()
+      const next = update(loadStatus(storage))
+      if (saveStatus(storage, next)) setStatusMap(next)
+      else setStatusMap(update)
+    }
+
+    // Serialize read-modify-write with other tabs, including a reset.
+    const locks = window.navigator.locks
+    if (locks) void locks.request(STATUS_KEY, write).catch(write)
+    else write()
+  }, [])
+
   const setStatus = useCallback((id: string, s: CourseProgress) => {
-    setStatusMap((prev) => {
-      const next = { ...prev }
+    updateStatus((latest) => {
+      const next = { ...latest }
       if (currentStatus(s) === 'not-taken') delete next[id]
       else next[id] = s
-      saveStatus(browserStorage(), next)
       return next
     })
-  }, [])
-  const reset = useCallback(() => setStatusMap(resetStatus(browserStorage())), [])
+  }, [updateStatus])
+  const reset = useCallback(() => updateStatus(() => ({})), [updateStatus])
   return [status, setStatus, reset]
 }
