@@ -11,7 +11,7 @@ import { useIsSmallScreen } from './components/useIsSmallScreen'
 import { loadIndex } from './data/dataset'
 import type { NDataset } from './data/types'
 import { choicePartners, hiddenCourses } from './logic/choices'
-import { nodeState, type Status, type StatusMap } from './logic/eligibility'
+import { nodeState, type CourseProgress, type StatusMap } from './logic/eligibility'
 import { filterSet, highlightSets } from './logic/highlight'
 import { fetchMajor, type LoadState } from './logic/majorLoad'
 import { programView, switchMajor, type MajorState } from './logic/programView'
@@ -96,7 +96,7 @@ type LoadedProps = {
   dataset: NDataset
   view: MajorState
   status: StatusMap
-  setStatus: (id: string, s: Status) => void
+  setStatus: (id: string, s: CourseProgress) => void
   setSelected: (id: string | null) => void
   selectFromSearch: (id: string) => void
 }
@@ -129,7 +129,7 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
   )
 
   const panel = selectedCourse && (
-    <DetailPanel course={selectedCourse} choiceWith={choicePartners(dataset.choices, selectedCourse.id)}
+    <DetailPanel requiredTerms={dataset.requiredTerms.get(selectedCourse.id)} course={selectedCourse} choiceWith={choicePartners(dataset.choices, selectedCourse.id)}
       lessCommon={dataset.lessCommon} onSelectCourse={selectFromSearch}
       status={status} onStatus={setStatus} onClose={() => setSelected(null)} />
   )

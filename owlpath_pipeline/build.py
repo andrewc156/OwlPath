@@ -42,7 +42,7 @@ def _classify(expr: Expr | None, graph: set[str], owner: str, warnings: list[str
         return None
     if "course" in expr:
         kind = "course" if expr["course"] in graph else "external"
-        return {kind: expr["course"], **({"minGrade": expr["minGrade"]} if "minGrade" in expr else {})}
+        return {kind: expr["course"], **{k: v for k, v in expr.items() if k != "course"}}
     op = "and" if "and" in expr else "or"
     children = [_classify(c, graph, owner, warnings) for c in expr[op]]
     out = {op: children}
@@ -108,7 +108,7 @@ def _leaf_ids(expr: Expr) -> list[str]:
 def to_output(expr: Expr) -> Logic:
     """Short form: an in-graph course with grade C becomes a plain string."""
     if "course" in expr:
-        return expr["course"] if "minGrade" not in expr else dict(expr)
+        return expr["course"] if len(expr) == 1 else dict(expr)
     if "external" in expr:
         return dict(expr)
     op = "and" if "and" in expr else "or"

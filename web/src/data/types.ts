@@ -5,8 +5,8 @@ export type Grade = 'A' | 'B' | 'C' | 'D'
 /** A plain string is an in-graph course with minimum grade C. */
 export type Leaf =
   | string
-  | { course: string; minGrade?: Grade }
-  | { external: string; minGrade?: Grade }
+  | { course: string; minGrade?: Grade; minTerms?: number }
+  | { external: string; minGrade?: Grade; minTerms?: number }
 
 export type Logic = Leaf | { and: Logic[] } | { or: Logic[] }
 
@@ -50,7 +50,7 @@ export interface Dataset {
 // Normalized forms: every leaf is an object with an explicit grade.
 
 // Written as a union of two object types (not kind: 'course' | 'external') so TypeScript narrows on `kind`.
-export type NLeaf = { kind: 'course'; id: string; minGrade: Grade } | { kind: 'external'; id: string; minGrade: Grade }
+export type NLeaf = { kind: 'course'; id: string; minGrade: Grade; minTerms?: number } | { kind: 'external'; id: string; minGrade: Grade; minTerms?: number }
 export type NExpr = NLeaf | { kind: 'and' | 'or'; children: NExpr[] }
 export type NCourse = Omit<Course, 'prereqs' | 'coreqs'> & { prereqs: NExpr | null; coreqs: NExpr | null }
 export type NDataset = {
@@ -61,5 +61,6 @@ export type NDataset = {
   lessCommon: Set<string>
   checked: boolean
   courses: NCourse[]
+  requiredTerms: Map<string, number>
   byId: Map<string, NCourse>
 }

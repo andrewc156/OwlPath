@@ -1,9 +1,10 @@
 import type { NCourse, NExpr } from '../data/types'
-import type { Status, StatusMap } from '../logic/eligibility'
+import { currentStatus, passedTerms, type CourseProgress, type Status, type StatusMap } from '../logic/eligibility'
 import { usualNote } from '../logic/choices'
 import { describeLogic } from '../logic/describe'
 
 type Props = {
+  requiredTerms?: number
   course: NCourse
   /** Other courses that satisfy the same either/or program requirement. */
   choiceWith: string[]
@@ -12,7 +13,7 @@ type Props = {
   /** Open another course, e.g. the other option of an either/or. */
   onSelectCourse: (id: string) => void
   status: StatusMap
-  onStatus: (id: string, s: Status) => void
+  onStatus: (id: string, s: CourseProgress) => void
   onClose: () => void
 }
 
@@ -29,8 +30,11 @@ function courseLeaves(expr: NExpr | null, out: string[] = []): string[] {
   return out
 }
 
-export function DetailPanel({ course, choiceWith, lessCommon, onSelectCourse, status, onStatus, onClose }: Props) {
-  const current = status[course.id] ?? 'not-taken'
+export function DetailPanel({ requiredTerms, course, choiceWith, lessCommon, onSelectCourse, status, onStatus, onClose }: Props) {
+  const progress = status[course.id]
+  const current = currentStatus(progress)
+  const passed = passedTerms(progress)
+  const inProgress = current === 'in-progress'
   const coreqIds = [...new Set(courseLeaves(course.coreqs))]
   return (
     <aside className="detail-panel" aria-label={`${course.id} details`}>
@@ -62,7 +66,7 @@ export function DetailPanel({ course, choiceWith, lessCommon, onSelectCourse, st
           <p>{describeLogic(course.coreqs)}</p>
           <ul className="coreq-list">
             {coreqIds.map((id) => {
-              const s = status[id]
+              const s = currentStatus(status[id])
               const met = s === 'complete' || s === 'in-progress'
               return <li key={id}>{met ? '✓' : '○'} {id} {met ? '(met)' : '(take with)'}</li>
             })}
@@ -78,15 +82,31 @@ export function DetailPanel({ course, choiceWith, lessCommon, onSelectCourse, st
       )}
 
       <h3>My status</h3>
-      <div className="status-control" role="radiogroup" aria-label="My status">
-        {STATUS_OPTIONS.map((o) => (
-          <label key={o.value} className={current === o.value ? 'active' : ''}>
-            <input type="radio" name={`status-${course.id}`} value={o.value} checked={current === o.value}
-              onChange={() => onStatus(course.id, o.value)} />
-            {o.label}
+      {requiredTerms || typeof progress === 'object' ? (
+        <div className="term-progress">
+          <label>Passed semesters{' '}
+            <input type="number" min="0" step="1" value={passed} onChange={(event) => {
+              const count = event.currentTarget.value === '' ? 0 : event.currentTarget.valueAsNumber
+              if (Number.isSafeInteger(count) && count >= 0) onStatus(course.id, { passedTerms: count, inProgress })
+            }} />
           </label>
-        ))}
-      </div>
+          <label>
+            <input type="checkbox" checked={inProgress}
+              onChange={(event) => onStatus(course.id, { passedTerms: passed, inProgress: event.target.checked })} />
+            In progress this semester
+          </label>
+        </div>
+      ) : (
+        <div className="status-control" role="radiogroup" aria-label="My status">
+          {STATUS_OPTIONS.map((o) => (
+            <label key={o.value} className={current === o.value ? 'active' : ''}>
+              <input type="radio" name={`status-${course.id}`} value={o.value} checked={current === o.value}
+                onChange={() => onStatus(course.id, o.value)} />
+              {o.label}
+            </label>
+          ))}
+        </div>
+      )}
 
       <p><a href={course.catalogUrl} target="_blank" rel="noopener">View in catalog ↗</a></p>
     </aside>
