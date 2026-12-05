@@ -45,6 +45,27 @@ test('choices must name courses in the dataset', () => {
   expect(validateDataset(d)).toContain('choices: unknown course ZZZ 9999')
 })
 
+test('a sequence must contain distinct known courses', () => {
+  const d = clone()
+  d.choices = [[['CSE 1321', 'CSE 1322'], 'CS 3305']]
+  expect(validateDataset(d)).toEqual([])
+  d.choices[0][0][1] = 'ZZZ 9999'
+  expect(validateDataset(d)).toContain('choices: unknown course ZZZ 9999')
+  for (const sequence of [[], ['CSE 1321'], ['CSE 1321', 'CSE 1321']]) {
+    d.choices[0][0] = sequence
+    expect(validateDataset(d).join()).toContain('invalid course sequence')
+  }
+})
+
+test('a hidden course in a sequence needs a fully shown alternative', () => {
+  const d = clone()
+  d.choices = [[['CSE 1321', 'CSE 1322'], ['CS 3305', 'CS 3642']]]
+  d.lessCommon = ['CSE 1322']
+  expect(validateDataset(d)).toEqual([])
+  d.lessCommon.push('CS 3305')
+  expect(validateDataset(d)).toContain('lessCommon: CSE 1322 needs an either/or requirement with a shown option')
+})
+
 test('lessCommon must name a course with a shown either/or partner', () => {
   const d = clone(); d.choices = [['CSE 1321', 'CSE 1322']]; d.lessCommon = ['CSE 1322']
   expect(validateDataset(d)).toEqual([])

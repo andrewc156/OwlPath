@@ -74,6 +74,14 @@ def test_choice_needs_two_courses():
     assert validate_dataset(d)
 
 
+def test_choice_validates_course_references_inside_a_sequence():
+    d = dataset([course("AA 1000"), course("AA 2000"), course("BB 1000")],
+                choices=[(["AA 1000", "AA 2000"], "BB 1000")])
+    assert validate_dataset(d) == []
+    d["choices"][0][0][1] = "ZZ 9999"
+    assert validate_dataset(d) == ["choices: unknown course ZZ 9999"]
+
+
 def less_common(hidden, choices, courses):
     return {**dataset(courses, choices=choices), "lessCommon": list(hidden)}
 
@@ -96,6 +104,14 @@ def test_less_common_cannot_be_a_required_prereq():
                     [course("AA 1000"), course("BB 1000"),
                      course("CC 2000", prereqs={"and": [{"course": "BB 1000", "minGrade": "B"}, "AA 1000"]})])
     assert "lessCommon: BB 1000 is a required prereq of CC 2000, so it can't be hidden" in validate_dataset(d)
+
+
+def test_hidden_sequence_member_needs_a_fully_shown_alternative():
+    d = less_common(["AA 2000"], [(["AA 1000", "AA 2000"], "BB 1000")],
+                    [course("AA 1000"), course("AA 2000"), course("BB 1000")])
+    assert validate_dataset(d) == []
+    d["lessCommon"].append("BB 1000")
+    assert len(validate_dataset(d)) == 2
 
 
 def test_less_common_unknown_course_is_error():

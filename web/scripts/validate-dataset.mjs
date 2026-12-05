@@ -78,15 +78,29 @@ export function validateDataset(data) {
       for (const g of f?.groups ?? []) if (!used.has(g)) errors.push(`program: filter group "${g}" is used by no course`)
     }
   }
+  const requirements = []
   if (!Array.isArray(data.choices)) {
     errors.push('choices must be an array')
   } else {
     for (const choice of data.choices) {
       if (!Array.isArray(choice) || choice.length < 2) {
-        errors.push(`choices: ${JSON.stringify(choice)} needs at least two courses`)
+        errors.push(`choices: ${JSON.stringify(choice)} needs at least two options`)
         continue
       }
-      for (const id of choice) if (!ids.has(id)) errors.push(`choices: unknown course ${id}`)
+      const options = []
+      for (const option of choice) {
+        const sequence = Array.isArray(option)
+        const courses = sequence ? option : [option]
+        if (sequence && (courses.length < 2 || new Set(courses).size !== courses.length)) {
+          errors.push(`choices: invalid course sequence ${JSON.stringify(option)}`)
+        }
+        for (const id of courses) {
+          if (typeof id !== 'string') errors.push(`choices: invalid course id ${JSON.stringify(id)}`)
+          else if (!ids.has(id)) errors.push(`choices: unknown course ${id}`)
+        }
+        options.push(courses)
+      }
+      requirements.push(options)
     }
   }
   const hidden = data.lessCommon ?? []
@@ -95,8 +109,9 @@ export function validateDataset(data) {
   } else {
     for (const id of hidden) {
       if (!ids.has(id)) errors.push(`lessCommon: unknown course ${id}`)
-      const shown = Array.isArray(data.choices) && data.choices.some(
-        (ch) => Array.isArray(ch) && ch.includes(id) && ch.some((o) => !hidden.includes(o)))
+      const shown = requirements.some((options) =>
+        options.some((courses) => courses.includes(id))
+        && options.some((courses) => courses.every((course) => !hidden.includes(course))))
       if (!shown) errors.push(`lessCommon: ${id} needs an either/or requirement with a shown option`)
     }
   }

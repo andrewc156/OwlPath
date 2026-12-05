@@ -3,43 +3,67 @@
   "checked": false,
   "choices": [
     [
-      "ARED 6660",
-      "ECE 6650"
-    ],
-    [
-      "ECE 6660",
-      "EDUC 6650"
-    ],
-    [
-      "EDUC 6660",
-      "ENED 6650"
-    ],
-    [
-      "ENED 6660",
-      "HIED 6650"
-    ],
-    [
-      "HIED 6660",
-      "INED 6650"
-    ],
-    [
-      "INED 6660",
-      "INED 6651"
-    ],
-    [
-      "INED 6661",
-      "MAED 6650"
-    ],
-    [
-      "MAED 6661",
-      "SCED 6650"
-    ],
-    [
-      "SCED 6661",
-      "WLED 6650"
+      [
+        "ARED 6650",
+        "ARED 6660"
+      ],
+      [
+        "ECE 6650",
+        "ECE 6660"
+      ],
+      [
+        "EDUC 6650",
+        "EDUC 6660"
+      ],
+      [
+        "ENED 6650",
+        "ENED 6660"
+      ],
+      [
+        "HIED 6650",
+        "HIED 6660"
+      ],
+      [
+        "INED 6650",
+        "INED 6660"
+      ],
+      [
+        "INED 6651",
+        "INED 6661"
+      ],
+      [
+        "MAED 6650",
+        "MAED 6660",
+        "MAED 6661"
+      ],
+      [
+        "SCED 6650",
+        "SCED 6660",
+        "SCED 6661"
+      ],
+      [
+        "WLED 6650",
+        "WLED 6660"
+      ]
     ]
   ],
   "courses": [
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132261",
+      "catalogYear": "2026-2027",
+      "coreqs": "EDUC 6610",
+      "credits": "5",
+      "description": "This course is the beginning to an intensive and extensive co- teaching yearlong clinical experience in education. Candidates will attend pre-planning at their assigned school. The pre-planning experience will take place before the start of the academic year, and all candidates must attend the entirety of pre-planning (the exact length of which will depend on the placement school\u2019s schedule). Additionally, candidates will also attend the first week of the academic year in order to familiarize themselves with the policies and routines of their placement school and Collaborating Teacher. Note: Verification of Liability Insurance is required.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "ARED 6650",
+      "notes": [
+        "Permission of the MAT committee"
+      ],
+      "prereqs": null,
+      "title": "Yearlong Practicum I"
+    },
     {
       "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=133342",
       "catalogYear": "2026-2027",
@@ -299,9 +323,7 @@
       "catalogYear": "2026-2027",
       "coreqs": {
         "or": [
-          {
-            "external": "ARED 6650"
-          },
+          "ARED 6650",
           "ECE 6650",
           "EDUC 6650",
           "ENED 6650",
@@ -539,9 +561,7 @@
       "catalogYear": "2026-2027",
       "coreqs": {
         "or": [
-          {
-            "external": "ARED 6650"
-          },
+          "ARED 6650",
           "ECE 6650",
           "EDUC 6650",
           "ENED 6650",

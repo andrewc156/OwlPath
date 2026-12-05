@@ -5,9 +5,10 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { expect, test } from 'vitest'
 import sample from '../src/data/sample.json'
+import type { Dataset } from '../src/data/types'
 import { checkPrograms } from './check-data.mjs'
 
-type Data = { program: { id: string }; choices: string[][] }
+type Data = { program: { id: string }; choices: Dataset['choices'] }
 const real = (id: string) => ({ ...sample, source: 'KSU catalog', program: { ...sample.program, id } })
 const CLEAN = '# Build report\n\n## Warnings needing review\n\nNone.\n'
 
@@ -47,6 +48,14 @@ const msgs = (r: { messages: string[] }) => r.messages.join('\n')
 
 test('two valid programs pass', () => {
   expect(checkPrograms(root({ 'bs-cs': real('bs-cs'), 'bs-dsa': real('bs-dsa') })).ok).toBe(true)
+})
+
+test('the build guard checks the grouping as well as the course ids', () => {
+  const data = { ...real('bs-x'), choices: [[['CSE 1321', 'CSE 1322'], ['CS 3305', 'CS 3642']]] }
+  expect(checkPrograms(root({ 'bs-x': data })).ok).toBe(true)
+  const stale = { program: data.program, choices: [[['CSE 1321', 'CS 3305'], ['CSE 1322', 'CS 3642']]], courses: {} }
+  const result = checkPrograms(root({ 'bs-x': data }, { programJson: { 'bs-x': stale } }))
+  expect(msgs(result)).toContain('program.json changed since courses.json was built')
 })
 
 test('a checked major without courses.json refuses', () => {

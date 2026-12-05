@@ -8,7 +8,7 @@ from owlpath_pipeline.catalog_html import parse_program_page
 from owlpath_pipeline.catalog_pdf import parse_listing
 from owlpath_pipeline.draft import (assign_ids, draft_diff, draft_hash, draft_program, program_identity,
                                     write_draft)
-from owlpath_pipeline.model import RawCourse
+from owlpath_pipeline.model import RawCourse, option_courses
 from owlpath_pipeline.snapshot import load_courses, load_programs
 
 FIX = Path(__file__).parent / "fixtures" / "catalog"
@@ -54,6 +54,23 @@ def test_bs_cs_draft_matches_reviewed_courses():
 def test_bs_dsa_draft_choices():
     d = draft("ug-bs-dsa")
     assert sorted(map(sorted, d.program_json["choices"])) == sorted(map(sorted, load("bs-dsa")["choices"]))
+
+
+def test_mat_clinical_experience_keeps_complete_sequences():
+    page = next(p for p in load_programs("graduate") if p["poid"] == 11571)
+    d = draft_program(page, ("mat-teaching", "MAT Teaching"), "graduate", load_courses("graduate"))
+    sequences = [
+        ["ARED 6650", "ARED 6660"], ["ECE 6650", "ECE 6660"], ["EDUC 6650", "EDUC 6660"],
+        ["ENED 6650", "ENED 6660"], ["HIED 6650", "HIED 6660"], ["INED 6650", "INED 6660"],
+        ["INED 6651", "INED 6661"], ["MAED 6650", "MAED 6660", "MAED 6661"],
+        ["SCED 6650", "SCED 6660", "SCED 6661"], ["WLED 6650", "WLED 6660"],
+    ]
+    clinical_ids = {cid for option in sequences for cid in option}
+    clinical_choices = [choice for choice in d.program_json["choices"]
+                        if any(cid in clinical_ids for option in choice for cid in option_courses(option))]
+    assert clinical_choices == [sequences]
+    assert clinical_ids <= d.program_json["courses"].keys()
+    assert clinical_ids.isdisjoint(d.left_out)
 
 
 def test_ms_dsa_draft_groups():
@@ -103,6 +120,19 @@ def P(*sections):
 
 def run(page, cat):
     return draft_program(page, ("bs-x", "BS X"), "undergraduate", cat)
+
+
+@pytest.mark.parametrize("section_hours,last_credits,expected", [
+    (6, "6", [["AA 1000", "AA 2000"], "BB 1000"]),
+    (9, "6", ["AA 2000", "BB 1000"]),
+    (6, "3-6", ["AA 2000", "BB 1000"]),
+])
+def test_only_complete_fixed_credit_branches_become_sequences(section_hours, last_credits, expected):
+    page = P((f"Major Requirements ({section_hours} Credit Hours)", 2,
+              ["AA 1000", "AA 2000", {"kind": "or"}, "BB 1000"]))
+    cat = {cid: C(cid) for cid in ("AA 1000", "AA 2000", "BB 1000")}
+    cat["BB 1000"].credits = last_credits
+    assert run(page, cat).program_json["choices"] == [expected]
 
 
 def test_two_warning_kinds_and_empty_page():

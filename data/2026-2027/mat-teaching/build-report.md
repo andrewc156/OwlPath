@@ -6,5 +6,4 @@ None.
 
 ## Left out on purpose
 
-- ARED 6650
 - text: Select 6 credit hours of advisor approved electives.

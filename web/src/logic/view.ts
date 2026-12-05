@@ -3,32 +3,34 @@ import type { NodeState } from './eligibility'
 import type { Graph } from './graph'
 import type { Highlight } from './highlight'
 import { routeKey, type Layout } from './layout'
-import { choicePartners } from './choices'
+import type { NChoice } from '../data/types'
+import { choicesForCourse, choiceLabel } from './choices'
 
 export type ViewCtx = {
   highlight: Highlight | null
   filter: Set<string> | null
   states: Record<string, NodeState>
   /** The major's either/or program requirements. */
-  choices: string[][]
+  choices: NChoice[]
   /** Courses left off the map (less common either/or options); their edges go too. */
   hidden: Set<string>
   /** Course titles by id, for the node text. */
   titles: Record<string, string>
 }
 
-export type CourseNodeData = { courseId: string; title: string; state: NodeState; externalOnlyGroups: number; choiceWith: string[] }
+export type CourseNodeData = { courseId: string; title: string; state: NodeState; externalOnlyGroups: number; choiceLabel: string }
 export type JunctionNodeData = { op: 'and' | 'or'; externalCount: number }
 
 /** Selection wins over the Show filter. */
-function nodeClass(id: string, ctx: ViewCtx): string {
+function nodeClass(id: string, ctx: ViewCtx, selectedChoices: NChoice[]): string {
   const h = ctx.highlight
   if (h) {
     if (id === h.selected) return 'selected'
     if (h.ancestors.has(id)) return 'ancestor'
     if (h.descendants.has(id)) return 'descendant'
     if (h.takeWith.has(id)) return 'take-with'
-    if (choicePartners(ctx.choices, h.selected).includes(id)) return 'alternative'
+    if (selectedChoices.some((choice) => choice.some((option) => option.includes(h.selected) && option.includes(id)))) return ''
+    if (selectedChoices.some((choice) => choice.some((option) => option.includes(id)))) return 'alternative'
     return 'dimmed'
   }
   if (ctx.filter && !ctx.filter.has(id)) return 'dimmed'
@@ -36,7 +38,8 @@ function nodeClass(id: string, ctx: ViewCtx): string {
 }
 
 export function toFlow(graph: Graph, { positions, routes }: Layout, ctx: ViewCtx): { nodes: Node[]; edges: Edge[] } {
-  const classes = new Map(graph.nodes.map((n) => [n.id, nodeClass(n.id, ctx)]))
+  const selectedChoices = ctx.highlight ? choicesForCourse(ctx.choices, ctx.highlight.selected) : []
+  const classes = new Map(graph.nodes.map((n) => [n.id, nodeClass(n.id, ctx, selectedChoices)]))
 
   // A junction belongs to one course (its target), so it goes when that course is hidden.
   const gone = new Set(graph.nodes.filter((n) => ctx.hidden.has(n.kind === 'junction' ? n.target : n.id)).map((n) => n.id))
@@ -49,7 +52,7 @@ export function toFlow(graph: Graph, { positions, routes }: Layout, ctx: ViewCtx
         title: ctx.titles[n.courseId] ?? '',
         state: ctx.states[n.courseId] ?? 'locked',
         externalOnlyGroups: n.externalOnlyGroups,
-        choiceWith: choicePartners(ctx.choices, n.courseId),
+        choiceLabel: choiceLabel(ctx.choices, n.courseId),
       }
       return { id: n.id, type: 'course', position, data, className }
     }

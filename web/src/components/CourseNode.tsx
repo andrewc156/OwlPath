@@ -10,7 +10,7 @@ export function CourseNode({ data }: NodeProps<Node<CourseNodeData>>) {
       <Handle type="target" position={Position.Left} />
       <div className="course-id">
         {data.courseId}
-        {data.choiceWith.length > 0 && <span className="choice-with"> or {data.choiceWith.join(' / ')}</span>}
+        {data.choiceLabel && <span className="choice-with"> {data.choiceLabel}</span>}
       </div>
       <div className="course-title">{title}</div>
       <div className="course-state">
