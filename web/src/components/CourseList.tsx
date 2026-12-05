@@ -15,13 +15,17 @@ type Props = {
 /** Small-screen replacement for the graph. */
 export function CourseList({ courses, states, visible, hidden, onSelect }: Props) {
   const [query, setQuery] = useState('')
-  const shown = query.trim()
+  const hasQuery = query.trim().length > 0
+  const shown = hasQuery
     ? searchCourses(courses, query)
     : courses.filter((c) => !hidden.has(c.id) && (visible === null || visible.has(c.id)))
       .sort((a, b) => a.id.localeCompare(b.id))
   return (
     <div className="course-list">
       <input type="search" placeholder="Search courses" aria-label="Search courses" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <p className="course-list-empty" role="status">
+        {hasQuery && shown.length === 0 ? 'No courses match your search.' : null}
+      </p>
       <ul>
         {shown.map((c) => {
           const label = STATE_LABEL[states[c.id] ?? 'locked']
