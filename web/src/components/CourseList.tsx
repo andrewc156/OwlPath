@@ -9,11 +9,15 @@ type Props = { courses: NCourse[]; states: Record<string, NodeState>; visible: S
 /** Small-screen replacement for the graph. */
 export function CourseList({ courses, states, visible, onSelect }: Props) {
   const [query, setQuery] = useState('')
-  const base = query.trim() ? searchCourses(courses, query) : [...courses].sort((a, b) => a.id.localeCompare(b.id))
+  const hasQuery = query.trim().length > 0
+  const base = hasQuery ? searchCourses(courses, query) : [...courses].sort((a, b) => a.id.localeCompare(b.id))
   const shown = visible ? base.filter((c) => visible.has(c.id)) : base
   return (
     <div className="course-list">
       <input type="search" placeholder="Search courses" aria-label="Search courses" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <p className="course-list-empty" role="status">
+        {hasQuery && shown.length === 0 ? 'No courses match your search.' : null}
+      </p>
       <ul>
         {shown.map((c) => {
           const label = STATE_LABEL[states[c.id] ?? 'locked']
