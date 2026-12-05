@@ -1,4 +1,5 @@
 import type { Edge, Node } from '@xyflow/react'
+import type { NExpr } from '../data/types'
 import type { NodeState } from './eligibility'
 import type { Graph } from './graph'
 import type { Highlight } from './highlight'
@@ -19,7 +20,7 @@ export type ViewCtx = {
 }
 
 export type CourseNodeData = { courseId: string; title: string; state: NodeState; externalOnlyGroups: number; choiceLabel: string }
-export type JunctionNodeData = { op: 'and' | 'or'; externalCount: number }
+export type JunctionNodeData = { op: 'and' | 'or'; externals: NExpr[] }
 
 /** Selection wins over the Show filter. */
 function nodeClass(id: string, ctx: ViewCtx, selectedChoices: NChoice[]): string {
@@ -54,10 +55,13 @@ export function toFlow(graph: Graph, { positions, routes }: Layout, ctx: ViewCtx
         externalOnlyGroups: n.externalOnlyGroups,
         choiceLabel: choiceLabel(ctx.choices, n.courseId),
       }
-      return { id: n.id, type: 'course', position, data, className }
+      return {
+        id: n.id, type: 'course', position, data, className, ariaRole: 'button',
+        domAttributes: { 'aria-roledescription': undefined, 'aria-expanded': ctx.highlight?.selected === n.id },
+      }
     }
-    const data: JunctionNodeData = { op: n.op, externalCount: n.externals.length }
-    return { id: n.id, type: 'junction', position, data, className, selectable: false }
+    const data: JunctionNodeData = { op: n.op, externals: n.externals }
+    return { id: n.id, type: 'junction', position, data, className, selectable: false, focusable: false }
   })
 
   // Coreqs aren't in the layout, so their lines can cross unrelated courses. Show one only while one of its

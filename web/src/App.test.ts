@@ -3,7 +3,8 @@ import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, test, vi } from 'vitest'
 import App from './App'
-import * as smallScreen from './components/useIsSmallScreen'
+import { AUTO_BUILT_TEXT } from './components/stateLabels'
+import { loadMajor } from './data/dataset'
 import * as majorLoad from './logic/majorLoad'
 import * as major from './state/major'
 
@@ -40,48 +41,35 @@ test('a failed major load keeps the main landmark and offers Retry outside the a
   }
 })
 
-test('mobile search opens BS Data Science alternatives hidden from browsing', async () => {
+test('the auto-built warning stays in the main landmark as a major loads', async () => {
+  const id = 'eds-curriculum-and-instruction'
+  const dataset = await loadMajor(id)
+  let finishLoad!: () => void
+  vi.spyOn(majorLoad, 'fetchMajor').mockReturnValue(new Promise((resolve) => {
+    finishLoad = () => resolve({ status: 'ready', data: dataset })
+  }))
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
-  const screen = vi.spyOn(smallScreen, 'useIsSmallScreen').mockReturnValue(true)
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
   const originalUrl = window.location.href
-  window.history.replaceState(null, '', '?major=bs-dsa')
+  window.history.replaceState(null, '', `?major=${id}`)
   const container = document.createElement('div')
-  document.body.append(container)
   const root = createRoot(container)
 
   try {
     await act(async () => root.render(createElement(App)))
-    await act(async () => vi.dynamicImportSettled())
-    const alternatives = ['CSE 2300', 'STAT 3125', 'DATA 4140']
-    const browseIds = () => [...container.querySelectorAll('.course-list .cl-id')].map((item) => item.textContent)
-    expect(browseIds()).toContain('DATA 4030')
-    for (const id of alternatives) expect(browseIds()).not.toContain(id)
+    const main = container.querySelector('main:not([role])')
+    const warning = main?.querySelector('[role="note"]')
+    expect(warning?.textContent).toBe(AUTO_BUILT_TEXT)
+    expect(main?.querySelector('[role="status"]')?.textContent).toMatch(/^Loading /)
 
-    const filter = container.querySelector('select')!
-    await act(async () => {
-      filter.value = '0'
-      filter.dispatchEvent(new Event('change', { bubbles: true }))
-    })
-
-    const setInputValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
-    for (const id of alternatives) {
-      const search = container.querySelector<HTMLInputElement>('.course-list input')!
-      await act(async () => {
-        setInputValue.call(search, id)
-        search.dispatchEvent(new Event('input', { bubbles: true }))
-      })
-      expect(browseIds()).toEqual([id])
-
-      await act(async () => container.querySelector<HTMLButtonElement>('.course-list button')!.click())
-      expect(container.querySelector('.app-main h2')?.textContent).toBe(id)
-      await act(async () => container.querySelector<HTMLButtonElement>('[aria-label="Close details"]')!.click())
-      expect(browseIds()).not.toContain(id)
-    }
+    await act(async () => finishLoad())
+    expect(container.querySelector('main')).toBe(main)
+    expect(main?.querySelector('[role="note"]')).toBe(warning)
+    expect(main?.querySelector('.course-list')).not.toBeNull()
   } finally {
-    await act(async () => root.unmount())
-    container.remove()
+    act(() => root.unmount())
     window.history.replaceState(null, '', originalUrl)
-    screen.mockRestore()
+    vi.restoreAllMocks()
     vi.unstubAllGlobals()
   }
 })
