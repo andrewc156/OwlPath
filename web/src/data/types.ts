@@ -7,6 +7,7 @@ export type Leaf =
   | string
   | { course: string; minGrade?: Grade; minTerms?: number }
   | { external: string; minGrade?: Grade; minTerms?: number }
+  | { courseOrHigher: string; minGrade?: Grade }
 
 export type Logic = Leaf | { and: Logic[] } | { or: Logic[] }
 
@@ -52,7 +53,7 @@ export interface Dataset {
 
 // Written as a union of two object types (not kind: 'course' | 'external') so TypeScript narrows on `kind`.
 export type NLeaf = { kind: 'course'; id: string; minGrade: Grade; minTerms?: number } | { kind: 'external'; id: string; minGrade: Grade; minTerms?: number }
-export type NExpr = NLeaf | { kind: 'and' | 'or'; children: NExpr[] }
+export type NExpr = NLeaf | { kind: 'course-or-higher'; id: string; minGrade: Grade } | { kind: 'and' | 'or'; children: NExpr[] }
 export type NCourse = Omit<Course, 'prereqs' | 'coreqs'> & { prereqs: NExpr | null; coreqs: NExpr | null }
 /** One requirement, with each alternative normalized to its ordered list of courses. */
 export type NChoice = string[][]

@@ -50,6 +50,11 @@ export function validateDataset(data) {
     }
     if (typeof logic.course === 'string') {
       if (!ids.has(logic.course)) errors.push(`${owner}: unknown course "${logic.course}"`)
+    } else if ('courseOrHigher' in logic) {
+      if (typeof logic.courseOrHigher !== 'string' || !/^[A-Z]{2,4} \d{4}[A-Z]?$/.test(logic.courseOrHigher)
+          || Object.keys(logic).some((key) => key !== 'courseOrHigher' && key !== 'minGrade')) {
+        errors.push(`${owner}: invalid course-or-higher requirement ${JSON.stringify(logic)}`)
+      }
     } else if (typeof logic.external !== 'string') {
       errors.push(`${owner}: invalid requirement ${JSON.stringify(logic)}`)
     }

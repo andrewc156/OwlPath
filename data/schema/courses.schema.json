@@ -63,6 +63,10 @@
           "properties": { "external": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "minTerms": { "type": "integer", "minimum": 2 } }
         },
         {
+          "type": "object", "additionalProperties": false, "required": ["courseOrHigher"],
+          "properties": { "courseOrHigher": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" } }
+        },
+        {
           "type": "object", "additionalProperties": false, "required": ["and"],
           "properties": { "and": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/logic" } } }
         },
