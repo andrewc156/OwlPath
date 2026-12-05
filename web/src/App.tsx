@@ -10,7 +10,7 @@ import { ResetButton } from './components/ResetButton'
 import { useIsSmallScreen } from './components/useIsSmallScreen'
 import { loadIndex } from './data/dataset'
 import type { NDataset } from './data/types'
-import { choicePartners, hiddenCourses } from './logic/choices'
+import { choicesForCourse, hiddenCourses } from './logic/choices'
 import { nodeState, type Status, type StatusMap } from './logic/eligibility'
 import { filterSet, highlightSets } from './logic/highlight'
 import { fetchMajor, type LoadState } from './logic/majorLoad'
@@ -129,7 +129,7 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
   )
 
   const panel = selectedCourse && (
-    <DetailPanel course={selectedCourse} choiceWith={choicePartners(dataset.choices, selectedCourse.id)}
+    <DetailPanel course={selectedCourse} choices={choicesForCourse(dataset.choices, selectedCourse.id)}
       lessCommon={dataset.lessCommon} onSelectCourse={selectFromSearch}
       status={status} onStatus={setStatus} onClose={() => setSelected(null)} />
   )

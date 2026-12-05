@@ -22,8 +22,17 @@
       "PHYS 2211"
     ],
     [
-      "ARCH 2004",
-      "ARCH 1011"
+      [
+        "ARCH 1001",
+        "ARCH 1002",
+        "ARCH 2003",
+        "ARCH 2004"
+      ],
+      [
+        "ARCH 1011",
+        "ARCH 1012",
+        "ARCH 2013"
+      ]
     ]
   ],
   "courses": {
@@ -134,5 +143,5 @@
     "ARCH 5006",
     "ARCH 5017"
   ],
-  "draftHash": "71523365628b5b3f15fa977c8a7b810a8b9a46b251a0f6eb4476cc1248dbcfcf"
+  "draftHash": "a78350ce9fce884884b5aa25d9ec523663f18bd0dbbc0ce8efb4b200a1eb8694"
 }

@@ -1,12 +1,12 @@
-import type { NCourse, NExpr } from '../data/types'
+import type { NChoice, NCourse, NExpr } from '../data/types'
 import type { Status, StatusMap } from '../logic/eligibility'
-import { usualNote } from '../logic/choices'
+import { ProgramRequirement } from './ProgramRequirement'
 import { describeLogic } from '../logic/describe'
 
 type Props = {
   course: NCourse
-  /** Other courses that satisfy the same either/or program requirement. */
-  choiceWith: string[]
+  /** Every program choice that contains this course, in complete alternatives. */
+  choices: NChoice[]
   /** Options most students skip, so the panel can say which one is usual. */
   lessCommon: Set<string>
   /** Open another course, e.g. the other option of an either/or. */
@@ -29,7 +29,7 @@ function courseLeaves(expr: NExpr | null, out: string[] = []): string[] {
   return out
 }
 
-export function DetailPanel({ course, choiceWith, lessCommon, onSelectCourse, status, onStatus, onClose }: Props) {
+export function DetailPanel({ course, choices, lessCommon, onSelectCourse, status, onStatus, onClose }: Props) {
   const current = status[course.id] ?? 'not-taken'
   const coreqIds = [...new Set(courseLeaves(course.coreqs))]
   return (
@@ -39,19 +39,9 @@ export function DetailPanel({ course, choiceWith, lessCommon, onSelectCourse, st
       <p className="detail-title">{course.title}</p>
       <p className="muted">{course.credits} credit hours</p>
       <p>{course.description}</p>
-      {choiceWith.length > 0 && (
-        <p className="choice-note">
-          Program requirement: take one of {course.id} or{' '}
-          {choiceWith.map((id, i) => (
-            <span key={id}>
-              {i > 0 && ' or '}
-              <button className="link-button" onClick={() => onSelectCourse(id)}>{id}</button>
-            </span>
-          ))}
-          .{' '}
-          {usualNote(course.id, choiceWith, lessCommon)}
-        </p>
-      )}
+      {choices.map((choice, i) => (
+        <ProgramRequirement key={i} choice={choice} id={course.id} lessCommon={lessCommon} onSelectCourse={onSelectCourse} />
+      ))}
 
       <h3>Prerequisites</h3>
       <p>{describeLogic(course.prereqs)}</p>

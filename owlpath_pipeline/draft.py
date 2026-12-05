@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import config
-from .model import RawCourse
+from .model import ChoiceOption, RawCourse
 
 _TRAILING_HOURS = re.compile(r"\s*\([^()]*credit hours?\)\s*$", re.IGNORECASE)
 _SKIP = re.compile(r"core impacts|general education|university electives|free electives|program total|\bminor\b")
@@ -118,9 +118,42 @@ def _unnamed_group(items: list[dict]) -> str:
     return "major-elective" if _CHOOSE.search(texts) else "major-required"
 
 
+def _sequence_choice(section: dict, catalog: dict[str, RawCourse]) -> list[ChoiceOption]:
+    """Recognize a choice of whole sequences when each one fills the section's credit hours.
+
+    The catalog uses the same OR marker for a single substitution amid unrelated required courses.
+    Only group entire branches when their fixed credits each account for the full section.
+    """
+    items = section["items"]
+    hours = re.search(r"\((\d+)\s+credit hours?\)\s*$", section["heading"], re.IGNORECASE)
+    if not hours or not any(item["kind"] == "or" for item in items):
+        return []
+
+    required = int(hours[1])
+    options: list[list[str]] = [[]]
+    credits = 0
+    for item in items:
+        if item["kind"] == "or":
+            if not options[-1] or credits != required:
+                return []
+            options.append([])
+            credits = 0
+        elif item["kind"] == "course":
+            raw = catalog.get(item["id"])
+            if raw is None or not raw.credits.isdigit():
+                return []
+            options[-1].append(item["id"])
+            credits += int(raw.credits)
+        else:
+            return []
+    if not options[-1] or credits != required or all(len(option) == 1 for option in options):
+        return []
+    return [option[0] if len(option) == 1 else option for option in options]
+
+
 def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[str, RawCourse]) -> Draft:
     courses: dict[str, list[str]] = {}
-    choices: list[list[str]] = []
+    choices: list[list[ChoiceOption]] = []
     left_out: list[str] = []
     warnings: list[str] = []
     conc_labels: list[tuple[str, str]] = []  # (label, group), page order
@@ -173,6 +206,9 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
         # A heading the rules don't name ("Group A", "Teaching Field Courses") takes its parent's group;
         # at the top it is an elective list when its text says to choose, otherwise required.
         group = conc[1] if conc else own or (named[-1][1] if named else _unnamed_group(items))
+        sequence_choice = _sequence_choice(section, catalog)
+        if sequence_choice and sequence_choice not in choices:
+            choices.append(sequence_choice)
         chain: list[str] = []
         pending_or = False
 
@@ -192,13 +228,15 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
             if not pending_or:
                 flush()
             pending_or = False
-            if _is_left_out(item, catalog):
+            # Every member counts toward a complete sequence, even a permission-only practicum.
+            if not sequence_choice and _is_left_out(item, catalog):
                 add_left_out(item["id"])
                 continue
             groups = courses.setdefault(item["id"], [])
             if group not in groups:
                 groups.append(group)
-            chain.append(item["id"])
+            if not sequence_choice:
+                chain.append(item["id"])
         flush()
 
     for cid in courses:

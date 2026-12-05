@@ -38,8 +38,8 @@ export interface Dataset {
   catalogYear: string
   source: string
   program: Program
-  /** Either/or program requirements: take one course from each list. */
-  choices: string[][]
+  /** Choose one option per requirement. A course array is a sequence taken as a unit. */
+  choices: (string | string[])[][]
   /** Either/or options most students skip; hidden on the map until needed. Absent means none. */
   lessCommon?: string[]
   /** True once a person reviewed this major; absent means false (auto-built). */
@@ -53,11 +53,13 @@ export interface Dataset {
 export type NLeaf = { kind: 'course'; id: string; minGrade: Grade } | { kind: 'external'; id: string; minGrade: Grade }
 export type NExpr = NLeaf | { kind: 'and' | 'or'; children: NExpr[] }
 export type NCourse = Omit<Course, 'prereqs' | 'coreqs'> & { prereqs: NExpr | null; coreqs: NExpr | null }
+/** One requirement, with each alternative normalized to its ordered list of courses. */
+export type NChoice = string[][]
 export type NDataset = {
   catalogYear: string
   source: string
   program: Program
-  choices: string[][]
+  choices: NChoice[]
   lessCommon: Set<string>
   checked: boolean
   courses: NCourse[]

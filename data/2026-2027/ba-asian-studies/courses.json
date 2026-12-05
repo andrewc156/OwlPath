@@ -3,12 +3,21 @@
   "checked": false,
   "choices": [
     [
-      "CHIN 2002",
-      "JAPN 1002"
-    ],
-    [
-      "JAPN 2002",
-      "KOR 1002"
+      [
+        "CHIN 1002",
+        "CHIN 2001",
+        "CHIN 2002"
+      ],
+      [
+        "JAPN 1002",
+        "JAPN 2001",
+        "JAPN 2002"
+      ],
+      [
+        "KOR 1002",
+        "KOR 2001",
+        "KOR 2002"
+      ]
     ]
   ],
   "courses": [

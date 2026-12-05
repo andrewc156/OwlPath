@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import type { Group } from '../data/types'
+import type { Group, NChoice } from '../data/types'
 import { nodeState, type NodeState } from './eligibility'
 import { buildGraph } from './graph'
 import { filterSet, highlightSets } from './highlight'
@@ -11,7 +11,7 @@ const g = buildGraph(sample.courses)
 const pos = layoutGraph(g)
 const states: Record<string, NodeState> = Object.fromEntries(sample.courses.map((c) => [c.id, nodeState(c, {})]))
 
-function flow(opts: { selected?: string; filter?: Group; choices?: string[][]; hidden?: string[] }) {
+function flow(opts: { selected?: string; filter?: Group; choices?: NChoice[]; hidden?: string[] }) {
   return toFlow(g, pos, {
     highlight: opts.selected ? highlightSets(g, opts.selected) : null,
     filter: opts.filter ? filterSet(g, sample.courses, [opts.filter]) : null,
@@ -60,10 +60,10 @@ test('coreq edges are dashed and grade labels shown', () => {
 test('node carries its eligibility state', () => expect(node(flow({}), 'CSE 1321').data.state).toBe('eligible-now'))
 
 test('course nodes carry their either/or partners', () => {
-  const f = flow({ choices: [['CSE 1321', 'MATH 2345']] })
-  expect(node(f, 'CSE 1321').data.choiceWith).toEqual(['MATH 2345'])
-  expect(node(f, 'MATH 2345').data.choiceWith).toEqual(['CSE 1321'])
-  expect(node(f, 'CS 3305').data.choiceWith).toEqual([])
+  const f = flow({ choices: [[['CSE 1321'], ['MATH 2345']]] })
+  expect(node(f, 'CSE 1321').data.choiceLabel).toBe('or MATH 2345')
+  expect(node(f, 'MATH 2345').data.choiceLabel).toBe('or CSE 1321')
+  expect(node(f, 'CS 3305').data.choiceLabel).toBe('')
 })
 
 test('hidden courses and their edges are left out', () => {
@@ -73,7 +73,7 @@ test('hidden courses and their edges are left out', () => {
 })
 
 test('the other option of a selected course is marked, not dimmed', () => {
-  const f = flow({ selected: 'CS 3305', choices: [['CS 3305', 'CSE 4983']] })
+  const f = flow({ selected: 'CS 3305', choices: [[['CS 3305'], ['CSE 4983']]] })
   expect(cls(f, 'CSE 4983')).toBe('alternative')
 })
 

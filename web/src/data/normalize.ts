@@ -18,7 +18,7 @@ export function normalize(dataset: Dataset): NDataset {
     catalogYear: dataset.catalogYear,
     source: dataset.source,
     program: dataset.program,
-    choices: dataset.choices,
+    choices: dataset.choices.map((choice) => choice.map((option) => typeof option === 'string' ? [option] : option)),
     lessCommon: new Set(dataset.lessCommon ?? []),
     checked: dataset.checked ?? false,
     courses,

@@ -28,9 +28,17 @@
       }
     },
     "choices": {
-      "description": "Program either/or requirements: take one course from each list.",
+      "description": "Choose one option per requirement. An option is a single course or a complete sequence of courses listed in catalog order.",
       "type": "array",
-      "items": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/courseId" } }
+      "items": {
+        "type": "array", "minItems": 2, "uniqueItems": true,
+        "items": {
+          "oneOf": [
+            { "$ref": "#/$defs/courseId" },
+            { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/courseId" } }
+          ]
+        }
+      }
     },
     "lessCommon": {
       "description": "Either/or options most students skip. Hidden on the map until the popular option is selected or the student marks them. Optional; absent means none.",

@@ -24,12 +24,21 @@
   },
   "choices": [
     [
-      "CHIN 2002",
-      "JAPN 1002"
-    ],
-    [
-      "JAPN 2002",
-      "KOR 1002"
+      [
+        "CHIN 1002",
+        "CHIN 2001",
+        "CHIN 2002"
+      ],
+      [
+        "JAPN 1002",
+        "JAPN 2001",
+        "JAPN 2002"
+      ],
+      [
+        "KOR 1002",
+        "KOR 2001",
+        "KOR 2002"
+      ]
     ]
   ],
   "courses": {
@@ -204,5 +213,5 @@
     "ASIA 4400",
     "ASIA 4490"
   ],
-  "draftHash": "d74922ba78d76120c29231a4bd8b1cb165580ea3456f3ac5654bd7d1a55dd9d6"
+  "draftHash": "50427ad7a02eed1f35e5e5e96c5fe12f84ed845c179fe10128ce75a8a5cb5aa5"
 }

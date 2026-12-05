@@ -10,7 +10,12 @@ DEFAULT_MIN_GRADE = "C"
 #          {"course": X, "minGrade": "C"} is never written.
 Expr = dict[str, Any]
 Logic = str | dict[str, Any]
+ChoiceOption = str | list[str]
 
+
+def option_courses(option: ChoiceOption) -> list[str]:
+    """Every course needed for this program requirement alternative, in catalog order."""
+    return [option] if isinstance(option, str) else option
 
 
 @dataclass

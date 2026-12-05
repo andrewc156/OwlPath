@@ -59,43 +59,54 @@
   },
   "choices": [
     [
-      "ARED 6660",
-      "ECE 6650"
-    ],
-    [
-      "ECE 6660",
-      "EDUC 6650"
-    ],
-    [
-      "EDUC 6660",
-      "ENED 6650"
-    ],
-    [
-      "ENED 6660",
-      "HIED 6650"
-    ],
-    [
-      "HIED 6660",
-      "INED 6650"
-    ],
-    [
-      "INED 6660",
-      "INED 6651"
-    ],
-    [
-      "INED 6661",
-      "MAED 6650"
-    ],
-    [
-      "MAED 6661",
-      "SCED 6650"
-    ],
-    [
-      "SCED 6661",
-      "WLED 6650"
+      [
+        "ARED 6650",
+        "ARED 6660"
+      ],
+      [
+        "ECE 6650",
+        "ECE 6660"
+      ],
+      [
+        "EDUC 6650",
+        "EDUC 6660"
+      ],
+      [
+        "ENED 6650",
+        "ENED 6660"
+      ],
+      [
+        "HIED 6650",
+        "HIED 6660"
+      ],
+      [
+        "INED 6650",
+        "INED 6660"
+      ],
+      [
+        "INED 6651",
+        "INED 6661"
+      ],
+      [
+        "MAED 6650",
+        "MAED 6660",
+        "MAED 6661"
+      ],
+      [
+        "SCED 6650",
+        "SCED 6660",
+        "SCED 6661"
+      ],
+      [
+        "WLED 6650",
+        "WLED 6660"
+      ]
     ]
   ],
   "courses": {
+    "ARED 6650": [
+      "major-required"
+    ],
     "ARED 6660": [
       "major-required"
     ],
@@ -303,8 +314,7 @@
   },
   "draftWarnings": [],
   "leftOut": [
-    "ARED 6650",
     "text: Select 6 credit hours of advisor approved electives."
   ],
-  "draftHash": "980eaff27d65c61fe5ab992bbf89a88de3da5a72439916d97869e9e1add0afe9"
+  "draftHash": "8d3dcb2fc4db640c6f6aafd09c68c3801ff21cd43c11afe9a7633416cd75d974"
 }

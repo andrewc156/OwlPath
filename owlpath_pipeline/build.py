@@ -17,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from . import config
-from .model import Expr, Logic, ParseResult, RawCourse
+from .model import Expr, Logic, ParseResult, RawCourse, option_courses
 from .prereq_parser import parse_requirement
 from .validate import validate_dataset
 
@@ -174,12 +174,13 @@ def build_dataset(program: dict[str, list[str]], get_raw: Callable[[str], RawCou
     the catalog fully has, as prereq-only, and each pull is appended to notes_out. Afterwards every course whose
     prerequisites can't be met by courses on the map is a warning (it would never unlock). Checked majors keep
     the no-option warning instead, for a person to settle.
-    meta = {"program": {...}, "choices": [[id, ...], ...], "lessCommon": [id, ...]}, copied to the output as-is.
+    meta carries program, choices (each alternative is one id or a sequence of ids) and lessCommon as-is.
     lessCommon is optional and defaults to []; level (which catalog, for `source`) defaults to undergraduate."""
     for choice in meta["choices"]:
-        for cid in choice:
-            if cid not in program:
-                raise ValueError(f"choices: {cid} is not in program.json")
+        for option in choice:
+            for cid in option_courses(option):
+                if cid not in program:
+                    raise ValueError(f"choices: {cid} is not in program.json")
     warnings: list[str] = []
     raws: dict[str, RawCourse] = {}
     parsed: dict[str, tuple[ParseResult, ParseResult]] = {}

@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from jsonschema import Draft202012Validator
 
 from . import config
-from .model import DEFAULT_MIN_GRADE, Logic
+from .model import DEFAULT_MIN_GRADE, Logic, option_courses
 
 _validator = Draft202012Validator(json.loads(config.SCHEMA_PATH.read_text()))
 
@@ -63,7 +63,9 @@ def validate_dataset(data: dict) -> list[str]:
                 if leaf is not None and leaf.get("minGrade") == DEFAULT_MIN_GRADE:
                     errors.append(f"{c['id']}: object leaf {ref} with grade C must use short form")
         prereq_graph[c["id"]] = [ref for ref, _ in _course_leaves(c["prereqs"]) if ref in ids]
-    errors += [f"choices: unknown course {ref}" for choice in data["choices"] for ref in choice if ref not in ids]
+    for choice in data["choices"]:
+        for option in choice:
+            errors += [f"choices: unknown course {ref}" for ref in option_courses(option) if ref not in ids]
     errors += _check_less_common(data, ids)
     return errors + _find_cycles(prereq_graph)
 
@@ -87,9 +89,13 @@ def _check_less_common(data: dict, ids: set[str]) -> list[str]:
     or hiding it would hide something a student has to take."""
     hidden = set(data.get("lessCommon", []))
     errors = [f"lessCommon: unknown course {h}" for h in sorted(hidden - ids)]
-    for h in sorted(hidden & ids):
-        if not any(h in choice and any(o not in hidden for o in choice) for choice in data["choices"]):
-            errors.append(f"lessCommon: {h} needs an either/or requirement with a shown option")
+    has_shown_alternative = set()
+    for choice in data["choices"]:
+        options = [option_courses(option) for option in choice]
+        if any(hidden.isdisjoint(option) for option in options):
+            has_shown_alternative.update(cid for option in options for cid in option)
+    for h in sorted((hidden & ids) - has_shown_alternative):
+        errors.append(f"lessCommon: {h} needs an either/or requirement with a shown option")
     for c in data["courses"]:
         for field in ("prereqs", "coreqs"):
             for ref in _required_refs(c[field]):

@@ -44,7 +44,7 @@ web/                      Vite + React + TS app
 
 Each `data/2026-2027/<major>/courses.json` is `{ catalogYear, source, program, choices, lessCommon, courses: Course[] }`.
 - `program` is `{ id, name, filters: { label, groups: Group[] }[] }`; it gives the dropdown name and the "Show" filter options.
-- `choices` is `string[][]`, the major's either/or requirements (take one course from each list). Every id must be a course in the dataset.
+- `choices` is `(string | string[])[][]`. Choose one option from each requirement. A string names a single course. An array names a sequence whose courses must all be taken, listed in catalog order. Every id must be a course in the dataset.
 - `lessCommon` is `string[]` (optional in `program.json`, default `[]`): either/or options most students skip. The map hides them until the popular option is selected, the hidden one is opened from search, or the student marks it. The layout puts each one in its popular partner's column. Each must share a choice with a shown option and may only appear inside an `or` in other courses' prerequisites, so hiding it never hides a required course.
 
 ```ts
