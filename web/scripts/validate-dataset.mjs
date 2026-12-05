@@ -42,6 +42,9 @@ export function validateDataset(data) {
       children.forEach((child) => check(owner, child))
       return
     }
+    if ('minTerms' in logic && (!Number.isSafeInteger(logic.minTerms) || logic.minTerms < 2)) {
+      errors.push(`${owner}: invalid minTerms "${logic.minTerms}"`)
+    }
     if ('minGrade' in logic && !GRADES.has(logic.minGrade)) {
       errors.push(`${owner}: invalid minGrade "${logic.minGrade}"`)
     }

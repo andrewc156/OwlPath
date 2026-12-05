@@ -199,10 +199,12 @@
       ],
       "id": "MUAP 3101",
       "notes": [
-        "Must be a fully admitted music major",
-        "Must have taken and passed four semesters of MUAP 2101"
+        "Must be a fully admitted music major"
       ],
-      "prereqs": "MUAP 2101",
+      "prereqs": {
+        "course": "MUAP 2101",
+        "minTerms": 4
+      },
       "title": "Applied Lessons"
     },
     {

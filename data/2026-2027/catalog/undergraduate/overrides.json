@@ -667,11 +667,13 @@
     ]
   },
   "MUAP 3101": {
-    "reason": "MUAP 2101 is the course prerequisite (four semesters passed, a repeatable course); admission as a music major and the semester count are notes.",
-    "prereqs": "MUAP 2101",
+    "reason": "Four passed semesters of MUAP 2101 are required. Admission as a music major is a separate condition.",
+    "prereqs": {
+      "course": "MUAP 2101",
+      "minTerms": 4
+    },
     "notes": [
-      "Must be a fully admitted music major",
-      "Must have taken and passed four semesters of MUAP 2101"
+      "Must be a fully admitted music major"
     ]
   },
   "PHYS 3230": {

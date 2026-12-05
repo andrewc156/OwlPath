@@ -109,6 +109,8 @@ body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -app
 .muted { color: var(--muted); }
 .close { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--text); }
 .coreq-list { list-style: none; padding-left: 0 !important; }
+.term-progress { display: grid; gap: 6px; }
+.term-progress input[type="number"] { width: 5em; }
 .status-control { display: flex; gap: 4px; flex-wrap: wrap; }
 .status-control label { border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .status-control label.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }

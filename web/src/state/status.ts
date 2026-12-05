@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import type { Status, StatusMap } from '../logic/eligibility'
+import { currentStatus, type CourseProgress, type Status, type StatusMap } from '../logic/eligibility'
 
 export const STATUS_KEY = 'owlpath:v1:2026-2027:status'
 
@@ -17,7 +17,13 @@ export function loadStatus(storage: Storage | null): StatusMap {
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {}
     const out: StatusMap = {}
     for (const [id, value] of Object.entries(parsed)) {
-      if (COURSE_ID.test(id) && typeof value === 'string' && VALID.has(value)) out[id] = value as Status
+      if (!COURSE_ID.test(id)) continue
+      if (value && typeof value === 'object' && Number.isSafeInteger(value.passedTerms)
+          && value.passedTerms >= 0 && typeof value.inProgress === 'boolean') {
+        if (value.passedTerms > 0 || value.inProgress) {
+          out[id] = { passedTerms: value.passedTerms, inProgress: value.inProgress }
+        }
+      } else if (typeof value === 'string' && VALID.has(value)) out[id] = value as Status
     }
     return out
   } catch {
@@ -49,12 +55,12 @@ function browserStorage(): Storage | null {
   }
 }
 
-export function useStatus(): [StatusMap, (id: string, s: Status) => void, () => void] {
+export function useStatus(): [StatusMap, (id: string, s: CourseProgress) => void, () => void] {
   const [status, setStatusMap] = useState<StatusMap>(() => loadStatus(browserStorage()))
-  const setStatus = useCallback((id: string, s: Status) => {
+  const setStatus = useCallback((id: string, s: CourseProgress) => {
     setStatusMap((prev) => {
       const next = { ...prev }
-      if (s === 'not-taken') delete next[id]
+      if (currentStatus(s) === 'not-taken') delete next[id]
       else next[id] = s
       saveStatus(browserStorage(), next)
       return next

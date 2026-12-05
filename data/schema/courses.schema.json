@@ -54,12 +54,13 @@
       "oneOf": [
         { "$ref": "#/$defs/courseId", "description": "In-graph course, minimum grade C" },
         {
-          "type": "object", "additionalProperties": false, "required": ["course", "minGrade"],
-          "properties": { "course": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" } }
+          "type": "object", "additionalProperties": false, "required": ["course"],
+          "anyOf": [{ "required": ["minGrade"] }, { "required": ["minTerms"] }],
+          "properties": { "course": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "minTerms": { "type": "integer", "minimum": 2 } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["external"],
-          "properties": { "external": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" } }
+          "properties": { "external": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "minTerms": { "type": "integer", "minimum": 2 } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["and"],

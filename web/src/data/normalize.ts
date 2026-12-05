@@ -1,18 +1,22 @@
 import type { Dataset, Logic, NCourse, NDataset, NExpr } from './types'
 
-function normalizeLogic(logic: Logic): NExpr {
+function normalizeLogic(logic: Logic, requiredTerms: Map<string, number>): NExpr {
   if (typeof logic === 'string') return { kind: 'course', id: logic, minGrade: 'C' }
-  if ('and' in logic) return { kind: 'and', children: logic.and.map(normalizeLogic) }
-  if ('or' in logic) return { kind: 'or', children: logic.or.map(normalizeLogic) }
-  if ('course' in logic) return { kind: 'course', id: logic.course, minGrade: logic.minGrade ?? 'C' }
-  return { kind: 'external', id: logic.external, minGrade: logic.minGrade ?? 'C' }
+  if ('and' in logic) return { kind: 'and', children: logic.and.map((child) => normalizeLogic(child, requiredTerms)) }
+  if ('or' in logic) return { kind: 'or', children: logic.or.map((child) => normalizeLogic(child, requiredTerms)) }
+  if ('course' in logic) {
+    if (logic.minTerms) requiredTerms.set(logic.course, Math.max(requiredTerms.get(logic.course) ?? 1, logic.minTerms))
+    return { kind: 'course', id: logic.course, minGrade: logic.minGrade ?? 'C', minTerms: logic.minTerms }
+  }
+  return { kind: 'external', id: logic.external, minGrade: logic.minGrade ?? 'C', minTerms: logic.minTerms }
 }
 
 export function normalize(dataset: Dataset): NDataset {
+  const requiredTerms = new Map<string, number>()
   const courses: NCourse[] = dataset.courses.map((c) => ({
     ...c,
-    prereqs: c.prereqs === null ? null : normalizeLogic(c.prereqs),
-    coreqs: c.coreqs === null ? null : normalizeLogic(c.coreqs),
+    prereqs: c.prereqs === null ? null : normalizeLogic(c.prereqs, requiredTerms),
+    coreqs: c.coreqs === null ? null : normalizeLogic(c.coreqs, requiredTerms),
   }))
   return {
     catalogYear: dataset.catalogYear,
@@ -22,6 +26,7 @@ export function normalize(dataset: Dataset): NDataset {
     lessCommon: new Set(dataset.lessCommon ?? []),
     checked: dataset.checked ?? false,
     courses,
+    requiredTerms,
     byId: new Map(courses.map((c) => [c.id, c])),
   }
 }
