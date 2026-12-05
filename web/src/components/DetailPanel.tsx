@@ -49,7 +49,7 @@ export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSele
           <ul className="coreq-list">
             {corequisiteGroups(course.coreqs).map(({ expr, optionGroup }, index) => {
               const met = evaluate(expr, status, true)
-              const progress = met ? 'met' : expr.kind === 'or' || expr.kind === 'external' ? 'unverified' : 'take with'
+              const progress = met ? 'met' : expr.kind === 'course' ? 'take with' : 'unverified'
               return (
                 <li key={index}>
                   <span aria-hidden="true">{met ? '✓' : '○'}</span>{' '}

@@ -19,21 +19,38 @@ export function currentStatus(progress?: CourseProgress): Status {
 export type StatusMap = Record<string, CourseProgress>
 export type NodeState = 'complete' | 'in-progress' | 'eligible-now' | 'eligible-next-term' | 'conditional' | 'locked'
 
-/** Evaluate a requirement against shared course progress, including courses outside the current program. */
-export function evaluate(expr: NExpr | null, status: StatusMap, countInProgress: boolean): boolean {
+type RequirementState = boolean | 'conditional'
+
+/** Evaluate a requirement against shared progress, including courses outside the current program. */
+function evaluateRequirement(expr: NExpr | null, status: StatusMap, countInProgress: boolean): RequirementState {
   if (expr === null) return true
   switch (expr.kind) {
     case 'and':
-      return expr.children.every((e) => evaluate(e, status, countInProgress))
-    case 'or':
-      return expr.children.some((e) => evaluate(e, status, countInProgress))
+    case 'or': {
+      const decisive = expr.kind === 'or'
+      let result: RequirementState = !decisive
+      for (const child of expr.children) {
+        const state = evaluateRequirement(child, status, countInProgress)
+        if (state === decisive) return decisive
+        if (state === 'conditional') result = state
+      }
+      return result
+    }
     case 'external':
-    case 'course': {
-      const s = status[expr.id]
-      const currentTerm = countInProgress && currentStatus(s) === 'in-progress' ? 1 : 0
-      return passedTerms(s) + currentTerm >= (expr.minTerms ?? 1)
+    case 'course':
+    case 'course-or-higher': {
+      const progress = status[expr.id]
+      const currentTerm = countInProgress && currentStatus(progress) === 'in-progress' ? 1 : 0
+      const terms = passedTerms(progress) + currentTerm
+      if (expr.kind !== 'course-or-higher') return terms >= (expr.minTerms ?? 1)
+      // The named course qualifies. Higher-course substitutions require confirmation.
+      return terms >= 1 || 'conditional'
     }
   }
+}
+
+export function evaluate(expr: NExpr | null, status: StatusMap, countInProgress: boolean): boolean {
+  return evaluateRequirement(expr, status, countInProgress) === true
 }
 
 export function nodeState(course: NCourse, status: StatusMap): NodeState {
@@ -41,6 +58,8 @@ export function nodeState(course: NCourse, status: StatusMap): NodeState {
   if (own === 'complete' || own === 'in-progress') return own
   if (course.majorDependentPrereqs) return 'conditional'
   if (evaluate(course.prereqs, status, false)) return 'eligible-now'
-  if (evaluate(course.prereqs, status, true)) return 'eligible-next-term'
+  const nextTerm = evaluateRequirement(course.prereqs, status, true)
+  if (nextTerm === true) return 'eligible-next-term'
+  if (nextTerm === 'conditional') return 'conditional'
   return 'locked'
 }
