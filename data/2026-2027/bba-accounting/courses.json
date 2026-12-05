@@ -19,7 +19,9 @@
           "ENGL 1101",
           {
             "or": [
-              "MATH 1001",
+              {
+                "external": "MATH 1001"
+              },
               "MATH 1111",
               {
                 "external": "MATH 1113"
@@ -519,14 +521,7 @@
       "notes": [
         "Business majors need MATH 1111; non-business majors need MATH 1101"
       ],
-      "prereqs": {
-        "or": [
-          "MATH 1111",
-          {
-            "external": "MATH 1101"
-          }
-        ]
-      },
+      "prereqs": "MATH 1111",
       "title": "Business Statistics"
     },
     {
@@ -542,7 +537,9 @@
       "notes": [],
       "prereqs": {
         "or": [
-          "MATH 1001",
+          {
+            "external": "MATH 1001"
+          },
           "MATH 1111",
           {
             "external": "MATH 1113"
@@ -736,20 +733,6 @@
         ]
       },
       "title": "Information Systems Management"
-    },
-    {
-      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=84&coid=136978",
-      "catalogYear": "2026-2027",
-      "coreqs": null,
-      "credits": "3",
-      "description": "This course emphasizes quantitative reasoning skills needed for informed citizens to understand the world around them. Topics include logic, basic probability, data analysis and modeling from data.",
-      "groups": [
-        "prereq-only"
-      ],
-      "id": "MATH 1001",
-      "notes": [],
-      "prereqs": null,
-      "title": "Quantitative Reasoning"
     },
     {
       "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=84&coid=135059",

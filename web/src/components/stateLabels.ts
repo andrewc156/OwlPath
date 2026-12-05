@@ -6,6 +6,7 @@ export const STATE_LABEL: Record<NodeState, { symbol: string; text: string }> = 
   'in-progress': { symbol: '◐', text: 'In progress' },
   'eligible-now': { symbol: '●', text: 'Eligible' },
   'eligible-next-term': { symbol: '◔', text: 'Next term' },
+  conditional: { symbol: '?', text: 'Conditional' },
   locked: { symbol: '🔒', text: 'Locked' },
 }
 

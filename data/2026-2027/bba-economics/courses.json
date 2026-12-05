@@ -212,14 +212,7 @@
       "notes": [
         "Business majors need MATH 1111; non-business majors need MATH 1101"
       ],
-      "prereqs": {
-        "or": [
-          "MATH 1111",
-          {
-            "external": "MATH 1101"
-          }
-        ]
-      },
+      "prereqs": "MATH 1111",
       "title": "Business Statistics"
     },
     {

@@ -26,6 +26,7 @@ export interface Course {
   groups: Group[]
   prereqs: Logic | null
   coreqs: Logic | null
+  majorDependentPrereqs?: boolean
   notes: string[]
 }
 
