@@ -75,18 +75,20 @@ export default function App() {
         )}
         <ResetButton disabled={Object.keys(status).length === 0} onReset={resetStatus} />
       </header>
-      <AutoBuiltNote checked={entry.checked} />
-      {dataset ? (
-        <LoadedMajor dataset={dataset} view={view} status={status} setStatus={setStatus}
-          setSelected={setSelected} selectFromSearch={selectFromSearch} />
-      ) : (
-        <main className="app-main load-state" role="status">
-          {load.status === 'error' ? (
-            <p>Couldn't load this major.{' '}
-              <button type="button" onClick={() => reloadToMajor(entry.id, window, browserStorage())}>Retry</button></p>
-          ) : <p>Loading {entry.name}…</p>}
-        </main>
-      )}
+      <main className="app-content">
+        <AutoBuiltNote checked={entry.checked} />
+        {dataset ? (
+          <LoadedMajor dataset={dataset} view={view} status={status} setStatus={setStatus}
+            setSelected={setSelected} selectFromSearch={selectFromSearch} />
+        ) : (
+          <div className="app-main load-state" role="status">
+            {load.status === 'error' ? (
+              <p>Couldn't load this major.{' '}
+                <button type="button" onClick={() => reloadToMajor(entry.id, window, browserStorage())}>Retry</button></p>
+            ) : <p>Loading {entry.name}…</p>}
+          </div>
+        )}
+      </main>
       <Footer />
     </div>
   )
@@ -135,7 +137,7 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
   )
 
   return (
-    <main className="app-main">
+    <div className="app-main">
       {small ? (
         panel ?? <CourseList courses={dataset.courses.filter((c) => !hidden.has(c.id))} states={states} visible={visible}
           onSelect={setSelected} />
@@ -146,6 +148,6 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
           {panel}
         </>
       )}
-    </main>
+    </div>
   )
 }
