@@ -1,6 +1,7 @@
 import type { Ref } from 'react'
-import type { NChoice, NCourse, NExpr } from '../data/types'
-import { currentStatus, passedTerms, type CourseProgress, type Status, type StatusMap } from '../logic/eligibility'
+import type { NChoice, NCourse } from '../data/types'
+import { corequisiteGroups } from '../logic/corequisites'
+import { currentStatus, evaluate, passedTerms, type CourseProgress, type Status, type StatusMap } from '../logic/eligibility'
 import { ProgramRequirement } from './ProgramRequirement'
 import { describeLogic } from '../logic/describe'
 
@@ -25,19 +26,11 @@ const STATUS_OPTIONS: { value: Status; label: string }[] = [
   { value: 'complete', label: 'Complete' },
 ]
 
-function courseLeaves(expr: NExpr | null, out: string[] = []): string[] {
-  if (!expr) return out
-  if (expr.kind === 'course') out.push(expr.id)
-  else if (expr.kind === 'and' || expr.kind === 'or') expr.children.forEach((e) => courseLeaves(e, out))
-  return out
-}
-
 export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSelectCourse, status, onStatus, onClose, closeButtonRef }: Props) {
   const progress = status[course.id]
   const current = currentStatus(progress)
   const passed = passedTerms(progress)
   const inProgress = current === 'in-progress'
-  const coreqIds = [...new Set(courseLeaves(course.coreqs))]
   return (
     <aside className="detail-panel" aria-label={`${course.id} details`}>
       <button ref={closeButtonRef} className="close" onClick={onClose} aria-label="Close details">×</button>
@@ -55,12 +48,17 @@ export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSele
       {course.coreqs && (
         <>
           <h3>Take with</h3>
-          <p>{describeLogic(course.coreqs)}</p>
           <ul className="coreq-list">
-            {coreqIds.map((id) => {
-              const s = currentStatus(status[id])
-              const met = s === 'complete' || s === 'in-progress'
-              return <li key={id}>{met ? '✓' : '○'} {id} {met ? '(met)' : '(take with)'}</li>
+            {corequisiteGroups(course.coreqs).map(({ expr, optionGroup }, index) => {
+              const met = evaluate(expr, status, true)
+              const progress = met ? 'met' : expr.kind === 'course' ? 'take with' : 'unverified'
+              return (
+                <li key={index}>
+                  <span aria-hidden="true">{met ? '✓' : '○'}</span>{' '}
+                  {optionGroup && <strong>Option group {optionGroup} · </strong>}
+                  {describeLogic(expr)} ({progress})
+                </li>
+              )
             })}
           </ul>
         </>

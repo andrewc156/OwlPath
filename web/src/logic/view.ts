@@ -72,12 +72,17 @@ export function toFlow(graph: Graph, { positions, routes }: Layout, ctx: ViewCtx
     .map((e) => {
     const dimmed = classes.get(e.source) === 'dimmed' || classes.get(e.target) === 'dimmed'
     const edge: Edge = { id: e.id, source: e.source, target: e.target, className: dimmed ? 'dimmed' : '' }
-    if (e.kind === 'coreq') edge.style = { strokeDasharray: '6 4' }
-    else {
+    if (e.kind === 'coreq') {
+      edge.style = { strokeDasharray: '6 4' }
+      if (e.optionLabels.length) {
+        edge.label = e.optionLabels.join(' / ')
+        edge.ariaLabel = `${e.source} to ${e.target}, ${edge.label}`
+      }
+    } else {
       edge.type = 'routed'
       edge.data = { points: routes.get(routeKey(e.source, e.target)) ?? [] }
+      if (e.minGrade) edge.label = e.minGrade
     }
-    if (e.minGrade) edge.label = e.minGrade
     return edge
   })
 

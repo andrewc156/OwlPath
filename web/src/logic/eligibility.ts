@@ -21,7 +21,7 @@ export type NodeState = 'complete' | 'in-progress' | 'eligible-now' | 'eligible-
 
 type RequirementState = boolean | 'conditional'
 
-/** Evaluate prerequisites against shared progress, including courses outside the current program. */
+/** Evaluate a requirement against shared progress, including courses outside the current program. */
 function evaluateRequirement(expr: NExpr | null, status: StatusMap, countInProgress: boolean): RequirementState {
   if (expr === null) return true
   switch (expr.kind) {
