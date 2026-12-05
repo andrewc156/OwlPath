@@ -17,8 +17,8 @@ _TOKEN = re.compile(
   | (?P<GRADE_SUFFIX>(?P<each>(?:each|both|all)\ )?with\ (?:an?\ (?:(?:minimum\ )?grade\ of\ )?)?["'](?P<sg>[A-F])["']
       \ or\ (?:higher|better))
   | (?P<GRADE_MIN>(?P<mw>with\ )?(?:an?\ )?minimum\ grade\ of\ ["'](?P<mg>[A-F])["'](?:\ or\ (?:higher|better))?)
-  | (?P<NOTE>(?-i:[A-Z]{2,4}\ \d{4}[A-Z]?)\ or\ higher(?:[-\ ]level)?(?:\ courses?)?\b
-      |(?:by\ )?placement(?:\ (?:in)?to\ (?-i:[A-Z]{2,4}\ \d{4}[A-Z]?)(?:\ or\ higher)?)?
+  | (?P<COURSE_OR_HIGHER>(?-i:[A-Z]{2,4}\ \d{4}[A-Z]?)\ or\ higher(?:[-\ ]level)?(?:\ courses?)?\b)
+  | (?P<NOTE>(?:by\ )?placement(?:\ (?:in)?to\ (?-i:[A-Z]{2,4}\ \d{4}[A-Z]?)(?:\ or\ higher)?)?
       | (?:admission\ to|acceptance\ into)\ .*?\ program\b
       | (?:freshman|sophomore|junior|senior|graduate)\ standing
       | (?:by\ )?(?:instructor's|department's)(?:\ or\ department's)?\ permission
@@ -46,8 +46,8 @@ _REQUIREMENT_WORDS = re.compile(
     r"|(?-i:(?:B|M)(?:S|A|Ed|FA|BA|SN|AT|PA)))",
     re.IGNORECASE | re.VERBOSE)
 
-_OPERAND_END = {"COURSE", "NOTE", "RP", "GRADE_SUFFIX"}
-_OPERAND_START = {"COURSE", "NOTE", "LP", "GRADE_PREFIX"}
+_OPERAND_END = {"COURSE", "COURSE_OR_HIGHER", "NOTE", "RP", "GRADE_SUFFIX"}
+_OPERAND_START = {"COURSE", "COURSE_OR_HIGHER", "NOTE", "LP", "GRADE_PREFIX"}
 
 
 @dataclass
@@ -108,8 +108,8 @@ def _tokenize(text: str, warnings: list[str]) -> list[_Tok]:
             buf += text[pos]
             pos += 1
             continue
-        kind = next(k for k in ("GRADE_PREFIX", "GRADE_SUFFIX", "GRADE_MIN", "NOTE", "COURSE", "AND", "OR", "LP", "RP",
-                                "COMMA", "WS") if m.group(k) is not None)
+        kind = next(k for k in ("GRADE_PREFIX", "GRADE_SUFFIX", "GRADE_MIN", "NOTE", "COURSE_OR_HIGHER",
+                                "COURSE", "AND", "OR", "LP", "RP", "COMMA", "WS") if m.group(k) is not None)
         if kind in ("WS", "COMMA") and buf:
             buf += m.group(0)  # keep an unrecognized phrase together, commas included
         else:
@@ -165,7 +165,7 @@ def _name_fragment(toks: list[_Tok], i: int) -> bool:
     if len(toks[i].text.split()) > 3:
         return False
     group = [toks[j] for j in _group(toks, i)]
-    return (not any(t.kind == "COURSE" for t in group)
+    return (not any(t.kind in {"COURSE", "COURSE_OR_HIGHER"} for t in group)
             and any(t.kind == "NOTE" and (t.known or _REQUIREMENT_WORDS.search(t.text)) for t in group))
 
 
@@ -208,7 +208,7 @@ def _insert_implicit_ops(toks: list[_Tok], warnings: list[str], fallback: str = 
 
 
 def _apply_grade(expr: Expr, grade: str) -> None:
-    if "course" in expr:
+    if "course" in expr or "courseOrHigher" in expr:
         expr.setdefault("minGrade", grade)  # an inner, more specific grade wins
     for child in expr.get("and", expr.get("or", [])):
         _apply_grade(child, grade)
@@ -277,6 +277,8 @@ class _Parser:
         t = self.take()
         if t.kind == "COURSE":
             return {"course": t.text}
+        if t.kind == "COURSE_OR_HIGHER":
+            return {"courseOrHigher": " ".join(t.text.split()[:2])}
         if t.kind == "NOTE":
             return {"note": t.text}
         if t.kind == "LP":
@@ -293,7 +295,7 @@ def _finish(expr: Expr, notes: list[str]) -> Expr | None:
     if "note" in expr:
         notes.append(expr["note"])
         return None
-    if "course" in expr:
+    if "course" in expr or "courseOrHigher" in expr:
         if expr.get("minGrade") == DEFAULT_MIN_GRADE:
             del expr["minGrade"]
         return expr

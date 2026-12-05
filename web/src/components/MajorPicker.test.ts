@@ -12,9 +12,13 @@ const majors: MajorEntry[] = [
 
 let container: HTMLDivElement
 let root: ReturnType<typeof createRoot>
+const scrollIntoView = vi.fn()
+const originalScroll = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView')
 
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  scrollIntoView.mockClear()
+  Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scrollIntoView })
   container = document.createElement('div')
   document.body.append(container)
   root = createRoot(container)
@@ -23,6 +27,8 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount())
   container.remove()
+  if (originalScroll) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalScroll)
+  else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView')
   vi.unstubAllGlobals()
 })
 
@@ -59,6 +65,10 @@ test('search navigation skips headings and resets as matches change', () => {
   expect(picker.activeText()).toBe(majors[0].name)
   picker.press('ArrowDown')
   expect(picker.activeText()).toBe(majors[1].name)
+  expect(scrollIntoView).toHaveBeenLastCalledWith({ block: 'nearest' })
+  expect(scrollIntoView.mock.contexts.at(-1)).toBe(
+    document.getElementById(picker.input.getAttribute('aria-activedescendant') ?? ''),
+  )
   picker.press('ArrowDown')
   expect(picker.activeText()).toBe(majors[0].name)
   picker.type('no matching degree')
@@ -69,12 +79,23 @@ test('search navigation skips headings and resets as matches change', () => {
   expect(picker.activeText()).toBe(majors[1].name)
 })
 
+test('mouse hover activates a matching degree without scrolling', () => {
+  const picker = openPicker()
+  picker.type('dsa')
+  const option = [...container.querySelectorAll('[role="option"]')].find((row) => row.textContent === majors[1].name)!
+  scrollIntoView.mockClear()
+  act(() => option.dispatchEvent(new MouseEvent('mousemove', { bubbles: true })))
+  expect(picker.activeText()).toBe(majors[1].name)
+  expect(scrollIntoView).not.toHaveBeenCalled()
+})
+
 test('Enter still expands a heading while browsing without a query', () => {
   const picker = openPicker()
   picker.press('Escape')
   picker.press('ArrowDown')
   const heading = document.getElementById(picker.input.getAttribute('aria-activedescendant') ?? '')
   expect(heading?.textContent).toContain('Graduate')
+  expect(scrollIntoView.mock.contexts.at(-1)).toBe(heading)
   expect(heading?.getAttribute('aria-expanded')).toBe('false')
   picker.press('Enter')
   expect(heading?.getAttribute('aria-expanded')).toBe('true')
