@@ -4,13 +4,21 @@ import type { NodeState } from '../logic/eligibility'
 import { searchCourses } from '../logic/search'
 import { STATE_LABEL } from './stateLabels'
 
-type Props = { courses: NCourse[]; states: Record<string, NodeState>; visible: Set<string> | null; onSelect: (id: string) => void }
+type Props = {
+  courses: NCourse[]
+  states: Record<string, NodeState>
+  visible: Set<string> | null
+  hidden: Set<string>
+  onSelect: (id: string) => void
+}
 
 /** Small-screen replacement for the graph. */
-export function CourseList({ courses, states, visible, onSelect }: Props) {
+export function CourseList({ courses, states, visible, hidden, onSelect }: Props) {
   const [query, setQuery] = useState('')
-  const base = query.trim() ? searchCourses(courses, query) : [...courses].sort((a, b) => a.id.localeCompare(b.id))
-  const shown = visible ? base.filter((c) => visible.has(c.id)) : base
+  const shown = query.trim()
+    ? searchCourses(courses, query)
+    : courses.filter((c) => !hidden.has(c.id) && (visible === null || visible.has(c.id)))
+      .sort((a, b) => a.id.localeCompare(b.id))
   return (
     <div className="course-list">
       <input type="search" placeholder="Search courses" aria-label="Search courses" value={query} onChange={(e) => setQuery(e.target.value)} />
