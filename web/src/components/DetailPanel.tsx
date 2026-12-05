@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import type { NChoice, NCourse, NExpr } from '../data/types'
 import { currentStatus, passedTerms, type CourseProgress, type Status, type StatusMap } from '../logic/eligibility'
 import { ProgramRequirement } from './ProgramRequirement'
@@ -15,6 +16,7 @@ type Props = {
   status: StatusMap
   onStatus: (id: string, s: CourseProgress) => void
   onClose: () => void
+  closeButtonRef: Ref<HTMLButtonElement>
 }
 
 const STATUS_OPTIONS: { value: Status; label: string }[] = [
@@ -30,7 +32,7 @@ function courseLeaves(expr: NExpr | null, out: string[] = []): string[] {
   return out
 }
 
-export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSelectCourse, status, onStatus, onClose }: Props) {
+export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSelectCourse, status, onStatus, onClose, closeButtonRef }: Props) {
   const progress = status[course.id]
   const current = currentStatus(progress)
   const passed = passedTerms(progress)
@@ -38,7 +40,7 @@ export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSele
   const coreqIds = [...new Set(courseLeaves(course.coreqs))]
   return (
     <aside className="detail-panel" aria-label={`${course.id} details`}>
-      <button className="close" onClick={onClose} aria-label="Close details">×</button>
+      <button ref={closeButtonRef} className="close" onClick={onClose} aria-label="Close details">×</button>
       <h2>{course.id}</h2>
       <p className="detail-title">{course.title}</p>
       <p className="muted">{course.credits} credit hours</p>

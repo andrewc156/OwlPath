@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AutoBuiltNote } from './components/AutoBuiltNote'
 import { CourseList } from './components/CourseList'
 import { DetailPanel } from './components/DetailPanel'
@@ -104,6 +104,9 @@ type LoadedProps = {
 function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFromSearch }: LoadedProps) {
   const { graph, layout } = programView(dataset)
   const small = useIsSmallScreen()
+  const main = useRef<HTMLElement>(null)
+  const graphActivation = useRef<{ courseId: string; trigger: HTMLElement; focusPanel: boolean } | null>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
   const titles = useMemo(() => Object.fromEntries(dataset.courses.map((c) => [c.id, c.title])), [dataset])
 
   const filterOption = view.filter === null ? undefined : dataset.program.filters[view.filter]
@@ -120,6 +123,20 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
     () => hiddenCourses(dataset.lessCommon, dataset.choices, status, selectedCourse?.id ?? null),
     [dataset, status, selectedCourse],
   )
+  useLayoutEffect(() => {
+    const activation = graphActivation.current
+    if (!activation) return
+    if (!selectedCourse) {
+      graphActivation.current = null
+      // An uncommon course can disappear from the graph when its details close.
+      const returnTarget = activation.trigger.isConnected && !hidden.has(activation.courseId)
+        ? activation.trigger : main.current
+      returnTarget?.focus()
+    } else if (activation.focusPanel) {
+      activation.focusPanel = false
+      closeButton.current?.focus()
+    }
+  }, [hidden, selectedCourse, view])
   const ctx: ViewCtx = useMemo(
     () => ({
       highlight: selectedCourse ? highlightSets(graph, selectedCourse.id) : null,
@@ -131,18 +148,24 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
   const panel = selectedCourse && (
     <DetailPanel requiredTerms={dataset.requiredTerms.get(selectedCourse.id)} course={selectedCourse} choices={choicesForCourse(dataset.choices, selectedCourse.id)}
       lessCommon={dataset.lessCommon} onSelectCourse={selectFromSearch}
-      status={status} onStatus={setStatus} onClose={() => setSelected(null)} />
+      status={status} onStatus={setStatus} closeButtonRef={closeButton} onClose={() => setSelected(null)} />
   )
 
   return (
-    <main className="app-main">
+    <main className="app-main" ref={main} tabIndex={-1}>
       {small ? (
         panel ?? <CourseList courses={dataset.courses.filter((c) => !hidden.has(c.id))} states={states} visible={visible}
           onSelect={setSelected} />
       ) : (
         <>
           <GraphView key={dataset.program.id} graph={graph} layout={layout} ctx={ctx} focus={view.focus}
-            onSelect={setSelected} />
+            onSelect={(id, trigger) => {
+              graphActivation.current = { courseId: id, trigger, focusPanel: true }
+              setSelected(id)
+            }} onClear={() => {
+              graphActivation.current = null
+              setSelected(null)
+            }} />
           {panel}
         </>
       )}
