@@ -8,6 +8,7 @@ function normalizeLogic(logic: Logic, requiredTerms: Map<string, number>): NExpr
     if (logic.minTerms) requiredTerms.set(logic.course, Math.max(requiredTerms.get(logic.course) ?? 1, logic.minTerms))
     return { kind: 'course', id: logic.course, minGrade: logic.minGrade ?? 'C', minTerms: logic.minTerms }
   }
+  if ('courseOrHigher' in logic) return { kind: 'course-or-higher', id: logic.courseOrHigher, minGrade: logic.minGrade ?? 'C' }
   return { kind: 'external', id: logic.external, minGrade: logic.minGrade ?? 'C', minTerms: logic.minTerms }
 }
 

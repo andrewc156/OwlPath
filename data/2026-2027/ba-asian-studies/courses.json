@@ -507,10 +507,10 @@
         "prereq-only"
       ],
       "id": "ECON 2105",
-      "notes": [
-        "MATH 1001 or higher"
-      ],
-      "prereqs": null,
+      "notes": [],
+      "prereqs": {
+        "courseOrHigher": "MATH 1001"
+      },
       "title": "Principles of Macroeconomics"
     },
     {
@@ -523,10 +523,10 @@
         "prereq-only"
       ],
       "id": "ECON 2106",
-      "notes": [
-        "MATH 1001 or higher"
-      ],
-      "prereqs": null,
+      "notes": [],
+      "prereqs": {
+        "courseOrHigher": "MATH 1001"
+      },
       "title": "Principles of Microeconomics"
     },
     {

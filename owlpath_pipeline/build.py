@@ -27,7 +27,7 @@ def source(level: str) -> str:
 
 
 def _required_ids(expr: Expr | None, under_or: bool = False) -> list[str]:
-    if expr is None:
+    if expr is None or "courseOrHigher" in expr:
         return []
     if "course" in expr:
         return [] if under_or else [expr["course"]]
@@ -40,21 +40,23 @@ def _classify(expr: Expr | None, graph: set[str], owner: str, warnings: list[str
     """Turn leaves into course (in graph) or external; warn on an OR with no in-graph alternative."""
     if expr is None:
         return None
+    if "courseOrHigher" in expr:
+        return expr
     if "course" in expr:
         kind = "course" if expr["course"] in graph else "external"
         return {kind: expr["course"], **{k: v for k, v in expr.items() if k != "course"}}
     op = "and" if "and" in expr else "or"
     children = [_classify(c, graph, owner, warnings) for c in expr[op]]
     out = {op: children}
-    if op == "or" and not _has_course(out):
+    if op == "or" and not _has_available_option(out):
         names = ", ".join(_leaf_ids(out))
         warnings.append(f"{owner}: no in-program alternative in ({names})")
     return out
 
 
 def _met(expr: Expr | None, graph: set[str]) -> bool:
-    """Whether expr can be met with every course on the map complete; a course shown as text never counts."""
-    if expr is None:
+    """Whether a requirement can be met with map courses or a course-level rule confirmed separately."""
+    if expr is None or "courseOrHigher" in expr:
         return True
     if "course" in expr:
         return expr["course"] in graph
@@ -65,6 +67,8 @@ def _met(expr: Expr | None, graph: set[str]) -> bool:
 
 def _pullable(expr: Expr, exists: Callable[[str], bool]) -> bool:
     """Whether the catalog has what expr needs: every course of an AND, one option of an OR."""
+    if "courseOrHigher" in expr:
+        return True
     if "course" in expr:
         return exists(expr["course"])
     if "and" in expr:
@@ -91,17 +95,18 @@ def _pulls(expr: Expr | None, graph: set[str], exists: Callable[[str], bool],
     return added
 
 
-def _has_course(expr: Expr) -> bool:
-    if "course" in expr:
+def _has_available_option(expr: Expr) -> bool:
+    if "course" in expr or "courseOrHigher" in expr:
         return True
     if "external" in expr:
         return False
-    return any(_has_course(c) for c in expr.get("and", expr.get("or", [])))
+    return any(_has_available_option(c) for c in expr.get("and", expr.get("or", [])))
 
 
 def _leaf_ids(expr: Expr) -> list[str]:
-    if "course" in expr or "external" in expr:
-        return [expr.get("course") or expr["external"]]
+    for key in ("course", "external", "courseOrHigher"):
+        if key in expr:
+            return [expr[key]]
     return [i for c in expr.get("and", expr.get("or", [])) for i in _leaf_ids(c)]
 
 
@@ -109,7 +114,7 @@ def to_output(expr: Expr) -> Logic:
     """Short form: an in-graph course with grade C becomes a plain string."""
     if "course" in expr:
         return expr["course"] if len(expr) == 1 else dict(expr)
-    if "external" in expr:
+    if "external" in expr or "courseOrHigher" in expr:
         return dict(expr)
     op = "and" if "and" in expr else "or"
     return {op: [to_output(c) for c in expr[op]]}
@@ -122,7 +127,7 @@ def _has_external(logic) -> bool:
 
 
 def check_overrides(overrides: dict, known: set[str]) -> None:
-    """Overrides are written in catalog terms: course leaves only (each major's build decides node or text)."""
+    """Overrides use catalog terms (each major's build decides which specific courses belong on the map)."""
     for cid, o in overrides.items():
         if cid not in known:
             raise ValueError(f"override for {cid}: stale override, the course is not in the catalog")
@@ -147,7 +152,7 @@ def _from_override(logic) -> Expr | None:
         return None
     if isinstance(logic, str):
         return {"course": logic}
-    if "course" in logic:
+    if "course" in logic or "courseOrHigher" in logic:
         return dict(logic)
     op = "and" if "and" in logic else "or"
     return {op: [_from_override(c) for c in logic[op]]}
