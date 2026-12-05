@@ -1,13 +1,14 @@
 import { useId, useMemo, useState } from 'react'
 import type { MajorEntry } from '../data/dataset'
 import { collegeKey, groupMajors, levelKey, pickerRows } from '../logic/majorSearch'
+import type { PickerRow } from '../logic/majorSearch'
 
 type Props = { majors: MajorEntry[]; value: string; onChange: (id: string) => void }
 
 /**
  * A combobox grouped by level, then college. Each level and each college is a row that opens and closes what's
  * under it (the current major's level and college start open); typing searches every major and opens everything
- * with a match. Keys: ↑/↓ move, Enter opens a level or college or chooses a major, Escape closes.
+ * with a match. During search, only majors can be activated. Escape closes the picker.
  */
 export function MajorPicker({ majors, value, onChange }: Props) {
   const uid = useId()
@@ -15,11 +16,14 @@ export function MajorPicker({ majors, value, onChange }: Props) {
   const current = majors.find((m) => m.id === value)
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(0)
+  const [activeKey, setActiveKey] = useState<string>()
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set())
 
   const searching = query.trim() !== ''
   const flat = useMemo(() => pickerRows(groupMajors(majors, query), expanded, searching), [majors, query, expanded, searching])
+  const navigable = searching ? flat.filter((row) => row.kind === 'major') : flat
+  const activeIndex = Math.max(0, navigable.findIndex((row) => row.key === activeKey))
+  const active = navigable[activeIndex]
   const rowId = (key: string) => `${uid}-row-${key.replace(/[^a-z0-9-]/gi, '_')}`
 
   const close = () => { setOpen(false); setQuery('') }
@@ -30,7 +34,7 @@ export function MajorPicker({ majors, value, onChange }: Props) {
     else next.add(key)
     return next
   })
-  const show = () => {
+  const show = (delta = 0) => {
     if (open) return
     setOpen(true)
     // Open the current major's level and college and put the cursor on the current major.
@@ -38,23 +42,28 @@ export function MajorPicker({ majors, value, onChange }: Props) {
       ? new Set([...expanded, levelKey(current.level), collegeKey(current.level, current.college)]) : expanded
     setExpanded(start)
     const rows = pickerRows(groupMajors(majors, ''), start, false)
-    setActive(Math.max(0, rows.findIndex((r) => r.kind === 'major' && r.major.id === value)))
+    const index = Math.max(0, rows.findIndex((r) => r.kind === 'major' && r.major.id === value))
+    setActiveKey(rows.length ? rows[(index + delta + rows.length) % rows.length].key : undefined)
   }
   const move = (delta: number) => {
-    show()
-    if (flat.length > 0) setActive((i) => (Math.min(i, flat.length - 1) + delta + flat.length) % flat.length)
+    if (!open) {
+      show(delta)
+      return
+    }
+    if (navigable.length > 0) {
+      const next = (activeIndex + delta + navigable.length) % navigable.length
+      setActiveKey(navigable[next].key)
+    }
   }
-  const activate = (i: number) => {
-    const row = flat[i]
-    if (!row) return
-    if (row.kind !== 'major') { if (!searching) toggle(row.key) }
-    else choose(row.major.id)
+  const activate = (row: PickerRow) => {
+    if (row.kind === 'major') choose(row.major.id)
+    else if (!searching) toggle(row.key)
   }
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); move(1) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1) }
-    else if (e.key === 'Enter' && open && flat[active]) { e.preventDefault(); activate(active) }
+    else if (e.key === 'Enter' && open && active) { e.preventDefault(); activate(active) }
     else if (e.key === 'Escape' && open) { e.preventDefault(); close() }
   }
 
@@ -63,27 +72,27 @@ export function MajorPicker({ majors, value, onChange }: Props) {
       <label htmlFor={`${uid}-input`}>Major</label>
       <input id={`${uid}-input`} type="text" role="combobox" autoComplete="off" spellCheck={false}
         aria-expanded={open} aria-controls={open ? listId : undefined} aria-autocomplete="list"
-        aria-activedescendant={open && flat[active] ? rowId(flat[active].key) : undefined}
+        aria-activedescendant={open && active ? rowId(active.key) : undefined}
         placeholder="Search majors or colleges"
         value={open ? query : current?.name ?? ''}
         onFocus={(e) => { show(); e.currentTarget.select() }}
-        onClick={show}
-        onChange={(e) => { setOpen(true); setQuery(e.target.value); setActive(0) }}
+        onClick={() => show()}
+        onChange={(e) => { setOpen(true); setQuery(e.target.value); setActiveKey(undefined) }}
         onBlur={close} onKeyDown={onKeyDown} />
       {open && (
         <div id={listId} role="listbox" aria-label="Majors" className="major-list">
           {flat.length === 0 && <div className="major-empty">No majors match.</div>}
-          {flat.map((r, i) => {
+          {flat.map((r) => {
             const common = {
               id: rowId(r.key),
               onMouseDown: (e: React.MouseEvent) => e.preventDefault(),
-              onMouseMove: () => setActive(i),
-              onClick: () => activate(i),
+              onMouseMove: () => { if (!searching || r.kind === 'major') setActiveKey(r.key) },
+              onClick: () => activate(r),
             }
             if (r.kind === 'major') {
               return (
                 <div key={r.key} {...common} role="option" aria-selected={r.major.id === value}
-                  className={`major-option${i === active ? ' active' : ''}`}>
+                  className={`major-option${r.key === active?.key ? ' active' : ''}`}>
                   {r.major.name}
                   {!r.major.checked && <span className="major-tag">not yet checked</span>}
                 </div>
@@ -91,7 +100,8 @@ export function MajorPicker({ majors, value, onChange }: Props) {
             }
             return (
               <div key={r.key} {...common} role="option" aria-selected={false} aria-expanded={r.open}
-                className={`major-${r.kind}${i === active ? ' active' : ''}`}>
+                aria-disabled={searching || undefined}
+                className={`major-${r.kind}${r.key === active?.key ? ' active' : ''}`}>
                 <span className="major-caret" aria-hidden="true">{r.open ? '▾' : '▸'}</span>
                 {r.name}
                 <span className="major-count">{r.count}</span>
