@@ -16,7 +16,7 @@ type Props = {
   status: StatusMap
   onStatus: (id: string, s: CourseProgress) => void
   onClose: () => void
-  closeButtonRef: Ref<HTMLButtonElement>
+  closeButtonRef?: Ref<HTMLButtonElement>
 }
 
 const STATUS_OPTIONS: { value: Status; label: string }[] = [
