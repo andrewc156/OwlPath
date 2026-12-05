@@ -386,14 +386,7 @@
       "notes": [
         "Business majors need MATH 1111; non-business majors need MATH 1101"
       ],
-      "prereqs": {
-        "or": [
-          "MATH 1111",
-          {
-            "external": "MATH 1101"
-          }
-        ]
-      },
+      "prereqs": "MATH 1101",
       "title": "Business Statistics"
     },
     {
@@ -665,6 +658,20 @@
         ]
       },
       "title": "System Modeling & Simulation"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=84&coid=135056",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course is an introduction to mathematical modeling using graphical, numerical, symbolic, and verbal techniques to describe and explore real-world data and phenomena. Emphasis is on the use of elementary functions to investigate and analyze applied problems and questions, supported by the use of appropriate technology, and on effective communication of quantitative concepts and results.",
+      "groups": [
+        "prereq-only"
+      ],
+      "id": "MATH 1101",
+      "notes": [],
+      "prereqs": null,
+      "title": "Introduction to Mathematical Modeling"
     },
     {
       "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=84&coid=135059",

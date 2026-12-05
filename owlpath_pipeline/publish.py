@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import config
-from .build import build_major, major_report
+from .build import build_major, major_report, program_colleges, program_college
 from .draft import assign_ids, draft_diff, draft_hash, draft_program, write_draft
 from .model import RawCourse
 
@@ -62,18 +62,6 @@ class Retirement:
     retired: list[tuple[str, str, str]] = field(default_factory=list)  # (id, level, why): folder deleted
     orphaned: dict[str, tuple[str, str]] = field(default_factory=dict)  # id -> (level, why): edited, held
     missing_checked: list[tuple[str, str, str]] = field(default_factory=list)  # (id, level, why)
-
-
-def _colleges(data_dir: Path) -> dict[tuple[int, int], str]:
-    """(catoid, poid) -> the picker's college name, from each level's snapshot programs.json."""
-    out: dict[tuple[int, int], str] = {}
-    for level in config.CATALOGS:
-        f = data_dir / "catalog" / level / "programs.json"
-        if f.exists():
-            snap = json.loads(f.read_text(encoding="utf-8"))
-            for p in snap.get("programs", []):
-                out[(snap.get("catoid", config.catoid(level)), p["poid"])] = config.college_name(p.get("college", ""))
-    return out
 
 
 def _write_json(path: Path, data) -> None:
@@ -191,8 +179,7 @@ def publish(data_dir: Path = config.DATA_DIR, source: str = "snapshot",
     drafting = _draft_levels(data_dir) if source == "snapshot" else Drafting()
     retirement = _retire_drafts(data_dir, drafting)
 
-    colleges = _colleges(data_dir)
-    known = {mid: key for key, mid in config.KNOWN_PROGRAM_IDS.items()}
+    colleges = program_colleges(data_dir)
     results: list[MajorResult] = []
     details: dict[str, dict] = {}  # changed checked majors: id -> {course id: (before, after)}
     for mid in config.programs(data_dir):
@@ -205,8 +192,7 @@ def publish(data_dir: Path = config.DATA_DIR, source: str = "snapshot",
             spec = json.loads((folder / "program.json").read_text(encoding="utf-8"))
             result.checked = bool(spec.get("checked"))
             result.name, result.level = spec["program"]["name"], spec["level"]
-            key = (spec["catoid"], spec["poid"]) if "poid" in spec and "catoid" in spec else known.get(mid)
-            result.college = colleges.get(key, config.OTHER_COLLEGE)
+            result.college = program_college(spec, mid, colleges)
             result.draft_warnings, left_out = list(spec.get("draftWarnings", [])), spec.get("leftOut", [])
         except Exception as e:  # can't tell whether the major was checked: touch nothing, block the publish
             result.unreadable = True
@@ -214,7 +200,7 @@ def publish(data_dir: Path = config.DATA_DIR, source: str = "snapshot",
         result.orphaned = retirement.orphaned.get(mid, ("", ""))[1]
         if not result.unreadable:
             try:
-                _, dataset, result.warnings, result.errors, notes = build_major(folder, source, data_dir, get_raw_for)
+                _, dataset, result.warnings, result.errors, notes = build_major(folder, source, data_dir, get_raw_for, college=result.college)
                 result.courses = {c["id"] for c in dataset["courses"]}
             except Exception as e:  # one bad major must not stop the others or leave the index stale
                 dataset, result.errors = None, [f"build failed: {type(e).__name__}: {e}"]

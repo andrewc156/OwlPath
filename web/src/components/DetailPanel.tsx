@@ -44,7 +44,7 @@ export function DetailPanel({ course, choices, lessCommon, onSelectCourse, statu
       ))}
 
       <h3>Prerequisites</h3>
-      <p>{describeLogic(course.prereqs)}</p>
+      <p>{course.majorDependentPrereqs ? 'Depends on your major. See the rules below.' : describeLogic(course.prereqs)}</p>
 
       {course.coreqs && (
         <>

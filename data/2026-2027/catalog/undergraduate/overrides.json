@@ -39,12 +39,10 @@
     ]
   },
   "ECON 2300": {
-    "reason": "Per-major prerequisite: 'Business Majors: MATH 1111; Non-business Majors: MATH 1101'. The map can't tell which applies, so either course unlocks it and a note says which one the student's major needs.",
-    "prereqs": {
-      "or": [
-        "MATH 1111",
-        "MATH 1101"
-      ]
+    "reason": "The catalog specifies different math prerequisites for business and non-business majors.",
+    "prereqByMajor": {
+      "business": "MATH 1111",
+      "nonbusiness": "MATH 1101"
     },
     "notes": [
       "Business majors need MATH 1111; non-business majors need MATH 1101"

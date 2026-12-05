@@ -128,9 +128,14 @@ def check_overrides(overrides: dict, known: set[str]) -> None:
             raise ValueError(f"override for {cid}: stale override, the course is not in the catalog")
         if not isinstance(o, dict) or not str(o.get("reason", "")).strip():
             raise ValueError(f"override for {cid}: a non-empty reason is required")
-        unknown = set(o) - {"reason", "prereqs", "coreqs", "notes"}
+        unknown = set(o) - {"reason", "prereqs", "coreqs", "notes", "prereqByMajor"}
         if unknown:
             raise ValueError(f"override for {cid}: unknown fields {sorted(unknown)}")
+        if "prereqByMajor" in o:
+            branches = o["prereqByMajor"]
+            if ("prereqs" in o or not isinstance(branches, dict) or set(branches) != {"business", "nonbusiness"}
+                    or not all(isinstance(cid, str) and cid.strip() for cid in branches.values())):
+                raise ValueError(f"override for {cid}: expected one prerequisite course per major type")
         if _has_external(o.get("prereqs")) or _has_external(o.get("coreqs")):
             raise ValueError(f"override for {cid}: external leaf; overrides use course leaves, "
                              "each major's build decides node or text")
@@ -169,7 +174,7 @@ def _in_catalog(get_raw: Callable[[str], RawCourse], cid: str) -> bool:
 
 def build_dataset(program: dict[str, list[str]], get_raw: Callable[[str], RawCourse],
                   overrides: dict, meta: dict, *, auto: bool = False,
-                  notes_out: list[str] | None = None) -> tuple[dict, list[str]]:
+                  notes_out: list[str] | None = None, college: str | None = None) -> tuple[dict, list[str]]:
     """auto=True (auto-built majors): an OR with no option on the map pulls in every course of its first option
     the catalog fully has, as prereq-only, and each pull is appended to notes_out. Afterwards every course whose
     prerequisites can't be met by courses on the map is a warning (it would never unlock). Checked majors keep
@@ -189,6 +194,14 @@ def build_dataset(program: dict[str, list[str]], get_raw: Callable[[str], RawCou
     check_overrides(overrides, {cid for cid in overrides if _in_catalog(get_raw, cid)})
 
     # Pass 1: closure over required leaves.
+    major_type = None
+    if meta["program"]["name"].startswith("BBA "):
+        major_type = "business"
+    elif college in {name for _, name in config.COLLEGES if name != "Coles College of Business"}:
+        major_type = "nonbusiness"
+    # A non-BBA program housed in Coles does not establish business-major status by itself.
+    conditional = set()
+
     def close(worklist: list[str]) -> None:
         while worklist:
             cid = worklist.pop(0)
@@ -206,6 +219,10 @@ def build_dataset(program: dict[str, list[str]], get_raw: Callable[[str], RawCou
             catalog_co = parse_requirement(r.coreq_text) if r.coreq_text else ParseResult(None)
             pre = ParseResult(_from_override(o["prereqs"])) if "prereqs" in o else catalog_pre
             co = ParseResult(_from_override(o["coreqs"])) if "coreqs" in o else catalog_co
+            if "prereqByMajor" in o:
+                pre = ParseResult(_from_override(o["prereqByMajor"].get(major_type)))
+                if major_type is None:
+                    conditional.add(cid)
             parsed[cid] = (pre, co)
             # An override that replaces the prerequisites keeps the catalog's notes unless it sets its own.
             notes_of[cid] = list(o["notes"]) if "notes" in o else list(dict.fromkeys(catalog_pre.notes + catalog_co.notes))
@@ -257,6 +274,8 @@ def build_dataset(program: dict[str, list[str]], get_raw: Callable[[str], RawCou
             "notes": notes,
         }
         courses.append(c)
+        if cid in conditional:
+            c["majorDependentPrereqs"] = True
 
     # An override settles its course's parse warnings, but never hides a course that can't unlock.
     warnings = [w for w in warnings if w.split(":", 1)[0] not in overrides] + unreachable
@@ -332,8 +351,29 @@ def major_report(warnings: list[str], errors: list[str], notes: list[str],
     return text
 
 
+def program_colleges(data_dir: Path) -> dict[tuple[int, int], str]:
+    """(catoid, poid) -> the picker's college name, from each level's snapshot programs.json."""
+    out: dict[tuple[int, int], str] = {}
+    for level in config.CATALOGS:
+        f = data_dir / "catalog" / level / "programs.json"
+        if f.exists():
+            snap = json.loads(f.read_text(encoding="utf-8"))
+            for p in snap.get("programs", []):
+                out[(snap.get("catoid", config.catoid(level)), p["poid"])] = config.college_name(p.get("college", ""))
+    return out
+
+
+def program_college(spec: dict, mid: str, colleges: dict) -> str:
+    if "catoid" in spec and "poid" in spec:
+        key = spec["catoid"], spec["poid"]
+    else:
+        key = next((key for key, name in config.KNOWN_PROGRAM_IDS.items() if name == mid), None)
+    return colleges.get(key, config.OTHER_COLLEGE)
+
+
 def build_major(folder: Path, source: str = "snapshot", data_dir: Path | None = None,
-                get_raw_for: Callable[[str], Callable[[str], RawCourse]] | None = None):
+                get_raw_for: Callable[[str], Callable[[str], RawCourse]] | None = None, *,
+                college: str | None = None):
     """Build one major from its program.json: the one path shared by the build CLI and publish.
     Unchecked majors build with auto=True. Returns (spec, dataset, warnings, errors, notes); the spec's
     draftWarnings count as unresolved warnings for the caller (they hold a major) but stay in spec."""
@@ -344,9 +384,11 @@ def build_major(folder: Path, source: str = "snapshot", data_dir: Path | None = 
     meta = {"program": spec["program"], "choices": spec["choices"], "lessCommon": spec.get("lessCommon", []),
             "level": level}
     get_raw = get_raw_for(level) if get_raw_for else level_get_raw(level, source, data_dir)
+    if college is None:
+        college = program_college(spec, folder.name, program_colleges(data_dir or config.DATA_DIR))
     notes: list[str] = []
     dataset, warnings = build_dataset(spec["courses"], get_raw, load_overrides(level, data_dir), meta,
-                                      auto=not checked, notes_out=notes)
+                                      auto=not checked, notes_out=notes, college=college)
     dataset["checked"] = checked
     return spec, dataset, warnings, validate_dataset(dataset), notes
 
