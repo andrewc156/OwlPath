@@ -10,14 +10,31 @@
       {
         "label": "Required courses",
         "groups": [
-          "core-field",
           "major-required"
         ]
       },
       {
-        "label": "Electives",
+        "label": "Language Arts Teaching Field",
         "groups": [
-          "major-elective"
+          "conc-language-arts-teaching-field"
+        ]
+      },
+      {
+        "label": "Mathematics Teaching Field",
+        "groups": [
+          "conc-mathematics-teaching-field"
+        ]
+      },
+      {
+        "label": "Science Teaching Field",
+        "groups": [
+          "conc-science-teaching-field"
+        ]
+      },
+      {
+        "label": "Social Studies Teaching Field",
+        "groups": [
+          "conc-social-studies-teaching-field"
         ]
       }
     ]
@@ -25,7 +42,7 @@
   "choices": [],
   "courses": {
     "ASTR 1000K": [
-      "core-field"
+      "conc-science-teaching-field"
     ],
     "EDMG 3300": [
       "major-required"
@@ -58,7 +75,7 @@
       "major-required"
     ],
     "EDSM 3000K": [
-      "major-required"
+      "conc-science-teaching-field"
     ],
     "EDSM 3360": [
       "major-required"
@@ -76,75 +93,73 @@
       "major-required"
     ],
     "ENGL 2271": [
-      "core-field"
+      "conc-language-arts-teaching-field"
     ],
     "ENGL 2390": [
-      "core-field",
-      "major-required"
+      "conc-language-arts-teaching-field"
     ],
     "ENGL 3250": [
-      "major-required"
+      "conc-language-arts-teaching-field"
     ],
     "ENGL 3270": [
-      "major-required"
+      "conc-language-arts-teaching-field"
     ],
     "GEOG 1130": [
-      "core-field"
+      "conc-social-studies-teaching-field"
     ],
     "GEOG 3312": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "GEOG 3340": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "GEOG 3350": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "GEOG 3360": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "GEOG 3370": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "GEOG 4380": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 2111": [
-      "core-field",
-      "major-required"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 2206": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3304": [
-      "major-required"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3305": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3366": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3367": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3373": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3374": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3382": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3391": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 3392": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "HIST 4391": [
-      "major-elective"
+      "conc-social-studies-teaching-field"
     ],
     "INED 3300": [
       "major-required"
@@ -153,45 +168,35 @@
       "major-required"
     ],
     "ISCI 2002": [
-      "core-field",
-      "major-required"
+      "conc-science-teaching-field"
     ],
     "ITEC 3200": [
       "major-required"
     ],
     "LING 3025": [
-      "major-required"
+      "conc-language-arts-teaching-field"
     ],
     "MAED 1190": [
-      "core-field"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 2390": [
-      "core-field",
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 3295": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 3395": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 3495": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "SCI 3360": [
-      "major-required"
+      "conc-science-teaching-field"
     ]
   },
   "draftWarnings": [],
   "leftOut": [
-    "text: Language Arts Teaching Field:",
-    "text: Mathematics Teaching Field:",
-    "text: Science Teaching Field:",
-    "text: Social Studies Teaching Field:",
-    "text: Language Arts:",
-    "text: Math:",
-    "text: Science:",
-    "text: Social Science:",
     "text: Candidates demonstrate knowledge of English language arts subject matter content that specifically includes literature and multimedia texts as well as knowledge of the nature of adolescents as readers.",
     "text: Candidates demonstrate knowledge of English language arts subject matter content that specifically includes language and writing as well as knowledge of adolescents as language users.",
     "text: Candidates plan instruction and design assessments for reading and the study of literature to promote learning for all students.",
@@ -222,5 +227,5 @@
     "text: The study of global connections and interdependence; and",
     "text: The study of civic ideals and practices."
   ],
-  "draftHash": "53f1c48669e94319692690f9640b7a8a8f0348251d98d48f22a5e7ec50bee148"
+  "draftHash": "bf8a15273c2e29bbf5e9635887c77985f6084b3abe4571185b616cf928e910fb"
 }

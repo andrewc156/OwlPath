@@ -13,6 +13,7 @@ from .model import ChoiceOption, RawCourse
 _TRAILING_HOURS = re.compile(r"\s*\([^()]*credit hours?\)\s*$", re.IGNORECASE)
 _SKIP = re.compile(r"core impacts|general education|university electives|free electives|program total|\bminor\b")
 _CONC_END = re.compile(r"\b(concentration|track|option|emphasis)$")
+_TEACHING_FIELD_CONTAINER = re.compile(r"\bconcentrations?\s*[-–—]\s*teaching field requirements$")
 _LEFT_OUT_TITLE = re.compile(
     r"\b(internship|co-?op|cooperative (study|education)|special topics|advanced topics|selected topics"
     r"|(undergraduate|graduate|directed|doctoral|dissertation|thesis) research"
@@ -151,6 +152,41 @@ def _sequence_choice(section: dict, catalog: dict[str, RawCourse]) -> list[Choic
     return [option[0] if len(option) == 1 else option for option in options]
 
 
+def _teaching_field_groups(sections: list[dict]) -> dict[str, str]:
+    # Inline field lists can precede the formal concentrations. Use their catalog headings
+    # for group ids, including "Broad Field Science (Emphasis in Biology)" for "Biology".
+    groups = {}
+    parent = None
+    for section in sections:
+        heading = _clean_heading(section["heading"]).lower()
+        level = section["level"]
+        if parent is not None and level <= parent:
+            parent = None
+        if _TEACHING_FIELD_CONTAINER.search(heading):
+            parent = level
+        elif parent is not None and level == parent + 1:
+            emphasis = re.search(r"\(emphasis in ([^()]+)\)$", heading)
+            subject = emphasis[1] if emphasis else heading.removesuffix(" teaching field")
+            groups[subject] = f"conc-{_slug(heading)}"
+    return groups
+
+
+def _inline_field_groups(text: str, heading: str, fields: dict[str, str]) -> list[str]:
+    caption = text.strip().lower()
+    if not fields or not caption.endswith(":"):
+        return []
+    names = caption[:-1].strip()
+    marker = re.fullmatch(r"(.+) teaching fields?", names)
+    if marker:
+        subjects = re.split(r",\s*(?:and\s+)?|\s+and\s+", marker[1])
+    elif heading == "secondary field":
+        # The middle grades catalog shortens these names in its secondary-field list.
+        subjects = [{"math": "mathematics", "social science": "social studies"}.get(names, names)]
+    else:
+        return []
+    return [fields[s] for s in subjects] if all(s in fields for s in subjects) else []
+
+
 def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[str, RawCourse]) -> Draft:
     courses: dict[str, list[str]] = {}
     choices: list[list[ChoiceOption]] = []
@@ -159,7 +195,8 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
     conc_labels: list[tuple[str, str]] = []  # (label, group), page order
     conc: tuple[int, str] | None = None  # (heading level, group)
     skipped: int | None = None  # level of the skipped heading whose subtree we are in
-    container: int | None = None  # level of a bare "Concentration" heading whose subheadings are concentrations
+    container: int | None = None  # parent level of headings that name concentrations
+    teaching_fields = _teaching_field_groups(page["sections"])
     named: list[tuple[int, str]] = []  # (heading level, group) of the recognized headings above this one
 
     def add_left_out(entry: str) -> None:
@@ -183,8 +220,8 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
             container = None
         ends = _CONC_END.search(heading)
         label = raw_heading[:ends.start()].strip() if ends else ""
-        if ends and "elective" not in heading and not _slug(label):
-            # A bare "Concentration (12 Credit Hours)" holds the concentrations: each heading under it is one.
+        if _TEACHING_FIELD_CONTAINER.search(heading) or (ends and "elective" not in heading and not _slug(label)):
+            # Each immediate child names a concentration. Deeper headings inherit that field.
             container, conc = level_no, None
         elif (ends and "elective" not in heading) or (container is not None and level_no == container + 1):
             label = label if ends else raw_heading
@@ -193,9 +230,14 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
             if (label, group) not in conc_labels:
                 conc_labels.append((label, group))
         items = section["items"]
+        field_markers = {}
         for item in items:
             if item["kind"] == "text":
-                add_left_out(f"text: {item['text']}")
+                text = item["text"]
+                if fields := _inline_field_groups(text, heading, teaching_fields):
+                    field_markers[text] = fields
+                else:
+                    add_left_out(f"text: {text}")
         while named and named[-1][0] >= level_no:
             named.pop()
         own = _group_for(heading)
@@ -205,7 +247,8 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
             continue
         # A heading the rules don't name ("Group A", "Teaching Field Courses") takes its parent's group;
         # at the top it is an elective list when its text says to choose, otherwise required.
-        group = conc[1] if conc else own or (named[-1][1] if named else _unnamed_group(items))
+        section_group = conc[1] if conc else own or (named[-1][1] if named else _unnamed_group(items))
+        active_groups = [section_group]
         sequence_choice = _sequence_choice(section, catalog)
         if sequence_choice and sequence_choice not in choices:
             choices.append(sequence_choice)
@@ -224,6 +267,8 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
             if item["kind"] == "text":
                 flush()
                 pending_or = False
+                if item["text"] in field_markers:
+                    active_groups = field_markers[item["text"]]
                 continue
             if not pending_or:
                 flush()
@@ -233,8 +278,9 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
                 add_left_out(item["id"])
                 continue
             groups = courses.setdefault(item["id"], [])
-            if group not in groups:
-                groups.append(group)
+            for group in active_groups:
+                if group not in groups:
+                    groups.append(group)
             if not sequence_choice:
                 chain.append(item["id"])
         flush()

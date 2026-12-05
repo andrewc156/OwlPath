@@ -276,3 +276,45 @@ def test_bare_concentration_heading_makes_each_subheading_a_concentration():
                                          "AAA 3000": ["major-required"]}
     labels = [f["label"] for f in d.program_json["program"]["filters"]]
     assert "Leading Independent & Charter Schools" in labels and "" not in labels and d.warnings == []
+
+
+def test_secondary_education_groups_nested_courses_and_inline_field_lists():
+    page = next(p for p in load_programs("undergraduate") if p["poid"] == 11812)
+    d = run(page, load_courses("undergraduate"))
+    assert d.warnings == []
+    filters = d.program_json["program"]["filters"]
+    assert len(filters) == 5
+    courses = d.program_json["courses"]
+
+    required = next(f["groups"] for f in filters if f["label"] == "Required courses")
+    assert {cid for cid, groups in courses.items() if set(required).intersection(groups)} == {
+        "EDUC 2110", "EDUC 2120", "EDUC 2130", "EDUC 4610", "INED 3300", "INED 4431", "ITEC 3300"}
+
+    fields = {}
+    for field, course in [("Biology", "BIOL 3370"), ("Chemistry", "CHEM 3601"),
+                          ("Mathematics", "MATH 4361"), ("Physics", "PHYS 4230")]:
+        [field_filter] = [f for f in filters if field in f["label"]]
+        [group] = field_filter["groups"]
+        assert courses[course] == [group]
+        fields[field] = group
+    assert len(set(fields.values())) == 4
+
+    # Introductory chemistry is also part of biology, while science pedagogy spans three fields.
+    assert set(courses["CHEM 1211"]) == {fields["Biology"], fields["Chemistry"]}
+    assert set(courses["SCED 4414"]) == {fields["Biology"], fields["Chemistry"], fields["Physics"]}
+    assert courses["MAED 4414"] == [fields["Mathematics"]]
+
+
+def test_middle_grades_primary_and_secondary_labels_share_each_teaching_field():
+    page = next(p for p in load_programs("undergraduate") if p["poid"] == 11717)
+    d = run(page, load_courses("undergraduate"))
+    filters = d.program_json["program"]["filters"]
+    courses = d.program_json["courses"]
+    # Each introductory course also appears under a shorter label in the Secondary Field list.
+    for field, intro, upper in [
+        ("Language Arts", "ENGL 2271", "ENGL 3250"), ("Mathematics", "MAED 1190", "MAED 3295"),
+        ("Science", "ASTR 1000K", "SCI 3360"), ("Social Studies", "GEOG 1130", "HIST 3304"),
+    ]:
+        [field_filter] = [f for f in filters if field in f["label"]]
+        [group] = field_filter["groups"]
+        assert courses[intro] == courses[upper] == [group]

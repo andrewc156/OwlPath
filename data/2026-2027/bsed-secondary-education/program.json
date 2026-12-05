@@ -10,8 +10,31 @@
       {
         "label": "Required courses",
         "groups": [
-          "core-field",
           "major-required"
+        ]
+      },
+      {
+        "label": "Broad Field Science (Emphasis in Biology)",
+        "groups": [
+          "conc-broad-field-science-emphasis-in-biology"
+        ]
+      },
+      {
+        "label": "Chemistry Teaching Field",
+        "groups": [
+          "conc-chemistry-teaching-field"
+        ]
+      },
+      {
+        "label": "Mathematics Teaching Field",
+        "groups": [
+          "conc-mathematics-teaching-field"
+        ]
+      },
+      {
+        "label": "Physics Teaching Field",
+        "groups": [
+          "conc-physics-teaching-field"
         ]
       }
     ]
@@ -19,77 +42,77 @@
   "choices": [],
   "courses": {
     "BIOL 1107": [
-      "core-field"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 1107L": [
-      "core-field"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 1108": [
-      "core-field"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 1108L": [
-      "core-field"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 3300": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 3300L": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 3340": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 3340L": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 3370": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "BIOL 3370L": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "CHEM 1211": [
-      "core-field",
-      "major-required"
+      "conc-chemistry-teaching-field",
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "CHEM 1211L": [
-      "core-field",
-      "major-required"
+      "conc-chemistry-teaching-field",
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "CHEM 1212": [
-      "core-field",
-      "major-required"
+      "conc-chemistry-teaching-field",
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "CHEM 1212L": [
-      "core-field",
-      "major-required"
+      "conc-chemistry-teaching-field",
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "CHEM 2800": [
-      "major-required"
+      "conc-chemistry-teaching-field"
     ],
     "CHEM 2800L": [
-      "major-required"
+      "conc-chemistry-teaching-field"
     ],
     "CHEM 3361": [
-      "major-required"
+      "conc-chemistry-teaching-field"
     ],
     "CHEM 3361L": [
-      "major-required"
+      "conc-chemistry-teaching-field"
     ],
     "CHEM 3362": [
-      "major-required"
+      "conc-chemistry-teaching-field"
     ],
     "CHEM 3362L": [
-      "major-required"
+      "conc-chemistry-teaching-field"
     ],
     "CHEM 3601": [
-      "major-required"
+      "conc-chemistry-teaching-field"
     ],
     "CHEM 3700": [
-      "major-required"
+      "conc-chemistry-teaching-field"
     ],
     "EDSM 3360": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "EDUC 2110": [
       "major-required"
@@ -113,148 +136,160 @@
       "major-required"
     ],
     "MAED 3295": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 3395": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 3475": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 3495": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 3713": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4414": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4416": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4418": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4424": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4426": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4495": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4650": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4660": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MAED 4661": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MATH 2202": [
-      "core-field",
-      "major-required"
+      "conc-mathematics-teaching-field",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "MATH 2203": [
-      "core-field",
-      "major-required"
+      "conc-mathematics-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "MATH 2306": [
-      "major-required"
+      "conc-physics-teaching-field"
     ],
     "MATH 2390": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MATH 3260": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "MATH 4361": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "PHYS 2211": [
-      "core-field",
-      "major-required"
+      "conc-physics-teaching-field",
+      "conc-chemistry-teaching-field"
     ],
     "PHYS 2211L": [
-      "core-field",
-      "major-required"
+      "conc-physics-teaching-field",
+      "conc-chemistry-teaching-field"
     ],
     "PHYS 2212": [
-      "core-field",
-      "major-required"
+      "conc-physics-teaching-field",
+      "conc-chemistry-teaching-field"
     ],
     "PHYS 2212L": [
-      "core-field",
-      "major-required"
+      "conc-physics-teaching-field",
+      "conc-chemistry-teaching-field"
     ],
     "PHYS 2213": [
-      "major-required"
+      "conc-physics-teaching-field"
     ],
     "PHYS 3210": [
-      "major-required"
+      "conc-physics-teaching-field"
     ],
     "PHYS 3220": [
-      "major-required"
+      "conc-physics-teaching-field"
     ],
     "PHYS 3260": [
-      "major-required"
+      "conc-physics-teaching-field"
     ],
     "PHYS 3710": [
-      "major-required"
+      "conc-physics-teaching-field"
     ],
     "PHYS 3720L": [
-      "major-required"
+      "conc-physics-teaching-field"
     ],
     "PHYS 4230": [
-      "major-required"
+      "conc-physics-teaching-field"
     ],
     "SCED 4414": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "SCED 4416": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "SCED 4424": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "SCED 4426": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "SCED 4650": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "SCED 4651": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "SCED 4660": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "SCED 4661": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology",
+      "conc-chemistry-teaching-field",
+      "conc-physics-teaching-field"
     ],
     "SCI 3360": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology"
     ],
     "STAT 2332": [
-      "major-required"
+      "conc-mathematics-teaching-field"
     ],
     "STAT 3125": [
-      "major-required"
+      "conc-broad-field-science-emphasis-in-biology"
     ]
   },
   "draftWarnings": [],
   "leftOut": [
     "text: One (1) credit hour carried over from Technology, Mathematics, and Sciences.",
-    "text: Biology Teaching Field:",
-    "text: Chemistry Teaching Field:",
-    "text: Mathematics Teaching Field:",
-    "text: Physics Teaching Field:",
-    "text: Biology, Chemistry, and Physics Teaching Fields:",
     "text: Select 3 credit hours of 3000-4000 level BIOL coursework",
     "CHEM 4400"
   ],
-  "draftHash": "a87f7592bebad54d3b992571de10179c3d00a5aa6da9ab6d80210ec58945744d"
+  "draftHash": "63ee7da7a4b32140777bddca2a175714081181895d5120def8317a250744e862"
 }
