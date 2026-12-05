@@ -141,7 +141,7 @@ Clicking empty space clears the selection.
 
 **Status and eligibility.**
 - Each course is **not taken**, **in progress** or **complete**. The status is stored in `localStorage` under `owlpath:v1:2026-2027:status`, wrapped in try/catch, and defaults to all not taken.
-- A course leaf counts as satisfied when it's complete, or, for the "next term" check, when it's complete or in progress. An external leaf never counts as satisfied. `and` and `or` are evaluated normally.
+- Course and external leaves both use shared course progress. A completed course counts toward current eligibility, and an in-progress course also counts for the "next term" check. `and` and `or` are evaluated normally.
 - Node states:
   - **complete**
   - **in progress**
