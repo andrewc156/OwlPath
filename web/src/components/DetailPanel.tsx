@@ -42,7 +42,7 @@ export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSele
       <h2>{course.id}</h2>
       <p className="detail-title">{course.title}</p>
       <p className="muted">{course.credits} credit hours</p>
-      <p>{course.description}</p>
+      <p>{course.description.trim() ? course.description : 'No catalog description available.'}</p>
       {choices.map((choice, i) => (
         <ProgramRequirement key={i} choice={choice} id={course.id} lessCommon={lessCommon} onSelectCourse={onSelectCourse} />
       ))}
