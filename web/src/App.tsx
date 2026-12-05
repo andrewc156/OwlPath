@@ -159,7 +159,7 @@ function LoadedMajor({ main, dataset, view, status, setStatus, setSelected, sele
   return (
     <div className="app-main">
       {small ? (
-        panel ?? <CourseList courses={dataset.courses.filter((c) => !hidden.has(c.id))} states={states} visible={visible}
+        panel ?? <CourseList courses={dataset.courses} states={states} visible={visible} hidden={hidden}
           onSelect={setSelected} />
       ) : (
         <>
