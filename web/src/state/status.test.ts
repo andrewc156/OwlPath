@@ -1,5 +1,8 @@
-import { expect, test } from 'vitest'
-import { STATUS_KEY, loadStatus, resetStatus, saveStatus } from './status'
+// @vitest-environment jsdom
+import { act, createElement } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, expect, test, vi } from 'vitest'
+import { STATUS_KEY, loadStatus, saveStatus, useStatus } from './status'
 
 class MemoryStorage implements Storage {
   private m = new Map<string, string>()
@@ -61,16 +64,6 @@ test('progress saved before majors existed still loads under the same key', () =
   expect(loadStatus(s)).toEqual({ 'CS 3305': 'complete', 'CSE 1321': 'in-progress' })
 })
 
-test('reset clears every course and persists the empty map', () => {
-  const s = new MemoryStorage()
-  saveStatus(s, { 'CS 3305': 'complete', 'DATA 3010': 'in-progress' })
-  expect(resetStatus(s)).toEqual({})
-  expect(s.getItem(STATUS_KEY)).toBe('{}')
-  expect(loadStatus(s)).toEqual({})
-})
-
-test('reset never throws', () => expect(() => resetStatus(throwing)).not.toThrow())
-
 test('restores passed semesters alongside older progress and drops malformed counts', () => {
   const s = new MemoryStorage()
   const progress = { 'MUAP 2101': { passedTerms: 3, inProgress: true }, 'CS 3305': 'complete' } as const
@@ -78,6 +71,86 @@ test('restores passed semesters alongside older progress and drops malformed cou
   expect(loadStatus(s)).toEqual(progress)
   s.setItem(STATUS_KEY, JSON.stringify({ ...progress, 'CS 1000': { passedTerms: -1, inProgress: true } }))
   expect(loadStatus(s)).toEqual(progress)
-  resetStatus(s)
-  expect(loadStatus(s)).toEqual({})
+})
+
+const roots: Root[] = []
+
+afterEach(() => {
+  act(() => roots.splice(0).forEach((root) => root.unmount()))
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+function mountStatus(storage: Storage) {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  vi.stubGlobal('localStorage', storage)
+  let state!: ReturnType<typeof useStatus>
+  function Tab() {
+    state = useStatus()
+    return null
+  }
+  const root = createRoot(document.createElement('div'))
+  roots.push(root)
+  act(() => root.render(createElement(Tab)))
+  return () => state
+}
+
+function notifyStorageChange(storage: Storage, newValue: string) {
+  const event = Object.assign(new Event('storage'), { key: STATUS_KEY, storageArea: storage, newValue })
+  act(() => window.dispatchEvent(event))
+}
+
+test('two tabs with stale state persist both edits before receiving storage events', async () => {
+  const storage = new MemoryStorage()
+  saveStatus(storage, { 'DATA 3010': 'in-progress' })
+  let queue = Promise.resolve()
+  const request = vi.fn((_name: string, write: () => void) => {
+    queue = queue.then(write)
+    return queue
+  })
+  vi.spyOn(window, 'navigator', 'get').mockReturnValue({ locks: { request } } as unknown as Navigator)
+  const firstTab = mountStatus(storage)
+  const secondTab = mountStatus(storage)
+
+  await act(async () => {
+    firstTab()[1]('CSE 1321', 'complete')
+    secondTab()[1]('CSE 1321L', 'complete')
+    expect(loadStatus(storage)).toEqual({ 'DATA 3010': 'in-progress' })
+    await queue
+  })
+
+  expect(request.mock.calls.map(([name]) => name)).toEqual([STATUS_KEY, STATUS_KEY])
+  const latest = { 'DATA 3010': 'in-progress', 'CSE 1321': 'complete', 'CSE 1321L': 'complete' }
+  expect(loadStatus(storage)).toEqual(latest)
+  expect(secondTab()[0]).toEqual(latest)
+
+  notifyStorageChange(storage, '{"CSE 1321":"complete"}')
+  expect(firstTab()[0]).toEqual(latest)
+
+  await act(async () => {
+    firstTab()[1]('CSE 1321', 'not-taken')
+    await queue
+  })
+  expect(loadStatus(storage)).toEqual({ 'DATA 3010': 'in-progress', 'CSE 1321L': 'complete' })
+
+  await act(async () => {
+    secondTab()[2]()
+    await queue
+  })
+  expect(request).toHaveBeenLastCalledWith(STATUS_KEY, expect.any(Function))
+  expect(storage.getItem(STATUS_KEY)).toBe('{}')
+  notifyStorageChange(storage, '{}')
+  expect(firstTab()[0]).toEqual({})
+})
+
+test('progress and reset still work in memory when storage writes fail', () => {
+  vi.spyOn(window, 'navigator', 'get').mockReturnValue({} as Navigator)
+  const tab = mountStatus(throwing)
+  act(() => {
+    tab()[1]('CSE 1321', 'complete')
+    tab()[1]('CSE 1321L', 'in-progress')
+  })
+  expect(tab()[0]).toEqual({ 'CSE 1321': 'complete', 'CSE 1321L': 'in-progress' })
+  act(() => tab()[2]())
+  expect(tab()[0]).toEqual({})
 })
