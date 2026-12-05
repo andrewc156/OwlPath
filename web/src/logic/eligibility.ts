@@ -19,7 +19,7 @@ export function currentStatus(progress?: CourseProgress): Status {
 export type StatusMap = Record<string, CourseProgress>
 export type NodeState = 'complete' | 'in-progress' | 'eligible-now' | 'eligible-next-term' | 'conditional' | 'locked'
 
-/** null is satisfied; external leaves never are. Coreqs and notes are not inputs here. */
+/** Evaluate prerequisites against shared course progress, including courses outside the current program. */
 export function evaluate(expr: NExpr | null, status: StatusMap, countInProgress: boolean): boolean {
   if (expr === null) return true
   switch (expr.kind) {
@@ -28,7 +28,6 @@ export function evaluate(expr: NExpr | null, status: StatusMap, countInProgress:
     case 'or':
       return expr.children.some((e) => evaluate(e, status, countInProgress))
     case 'external':
-      return false
     case 'course': {
       const s = status[expr.id]
       const currentTerm = countInProgress && currentStatus(s) === 'in-progress' ? 1 : 0

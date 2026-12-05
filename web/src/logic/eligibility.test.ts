@@ -10,9 +10,20 @@ test('in-progress prereqs -> eligible-next-term', () =>
   expect(nodeState(c('CSE 1322'), { 'CSE 1321': 'in-progress', 'CSE 1321L': 'complete' })).toBe('eligible-next-term'))
 test('OR satisfied by one in-graph branch', () =>
   expect(nodeState(c('CS 3305'), { 'MATH 2345': 'complete', 'CSE 1322': 'complete', 'CSE 1322L': 'complete' })).toBe('eligible-now'))
-test('external leaf never satisfies', () => expect(nodeState(c('CSE 4983'), {})).toBe('locked'))
+test('unmarked external prerequisite stays locked', () => expect(nodeState(c('CSE 4983'), {})).toBe('locked'))
 test('coreqs do not block', () => expect(nodeState(c('CSE 1321'), {})).toBe('eligible-now'))
 test('notes do not block', () => expect(nodeState(c('MATH 1190'), { 'MATH 1113': 'complete' })).toBe('eligible-now'))
+
+test('AI 3642 in Computer Science counts AI 2000 progress from another major', async () => {
+  const major = await loadMajor('bs-cs')
+  const course = major.byId.get('AI 3642')!
+
+  expect(major.byId.has('AI 2000')).toBe(false)
+  expect(nodeState(course, {})).toBe('locked')
+  expect(nodeState(course, { 'AI 2000': 'in-progress' })).toBe('eligible-next-term')
+  expect(nodeState(course, { 'AI 2000': 'complete' })).toBe('eligible-now')
+  expect(nodeState(course, { 'AI 2000': { passedTerms: 1, inProgress: false } })).toBe('eligible-now')
+})
 
 test('EDMG 4660 requires EDMG 4650 and any two distinct teaching methods courses', async () => {
   const major = await loadMajor('bs-middle-grades-education')
