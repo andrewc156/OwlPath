@@ -81,11 +81,13 @@ export default function App() {
           <LoadedMajor dataset={dataset} view={view} status={status} setStatus={setStatus}
             setSelected={setSelected} selectFromSearch={selectFromSearch} />
         ) : (
-          <div className="app-main load-state" role="status">
-            {load.status === 'error' ? (
-              <p>Couldn't load this major.{' '}
-                <button type="button" onClick={() => reloadToMajor(entry.id, window, browserStorage())}>Retry</button></p>
-            ) : <p>Loading {entry.name}…</p>}
+          <div className="app-main load-state">
+            <p>
+              <span role="status">{load.status === 'error' ? "Couldn't load this major." : `Loading ${entry.name}…`}</span>
+              {load.status === 'error' && (
+                <>{' '}<button type="button" onClick={() => reloadToMajor(entry.id, window, browserStorage())}>Retry</button></>
+              )}
+            </p>
           </div>
         )}
       </main>

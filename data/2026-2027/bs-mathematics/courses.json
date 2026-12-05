@@ -351,10 +351,10 @@
         "prereq-only"
       ],
       "id": "ECON 2105",
-      "notes": [
-        "MATH 1001 or higher"
-      ],
-      "prereqs": null,
+      "notes": [],
+      "prereqs": {
+        "courseOrHigher": "MATH 1001"
+      },
       "title": "Principles of Macroeconomics"
     },
     {
@@ -367,10 +367,10 @@
         "prereq-only"
       ],
       "id": "ECON 2106",
-      "notes": [
-        "MATH 1001 or higher"
-      ],
-      "prereqs": null,
+      "notes": [],
+      "prereqs": {
+        "courseOrHigher": "MATH 1001"
+      },
       "title": "Principles of Microeconomics"
     },
     {
@@ -452,10 +452,15 @@
         "prereq-only"
       ],
       "id": "IS 2200",
-      "notes": [
-        "MATH 1001 or higher"
-      ],
-      "prereqs": "ENGL 1101",
+      "notes": [],
+      "prereqs": {
+        "and": [
+          "ENGL 1101",
+          {
+            "courseOrHigher": "MATH 1001"
+          }
+        ]
+      },
       "title": "Information Systems and Communication"
     },
     {

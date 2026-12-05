@@ -19,6 +19,10 @@ function hasInGraphCourse(expr: NExpr, known: Set<string>): boolean {
   return expr.kind === 'course' && known.has(expr.id)
 }
 
+function hasCourseOrHigher(expr: NExpr): boolean {
+  return isGroup(expr) ? expr.children.some(hasCourseOrHigher) : expr.kind === 'course-or-higher'
+}
+
 function collectExternals(expr: NExpr, out: NLeaf[]): void {
   if (isGroup(expr)) expr.children.forEach((e) => collectExternals(e, out))
   else if (expr.kind === 'external') out.push(expr)
@@ -52,8 +56,10 @@ export function buildGraph(courses: NCourse[]): Graph {
       if (!isGroup(expr)) {
         if (expr.kind === 'course') {
           if (known.has(expr.id)) link(expr.id, parentId, path, expr.minGrade)
-        } else if (parent) parent.externals.push(expr)
-        else courseNode.externalOnlyGroups += 1
+        } else if (expr.kind === 'external') {
+          if (parent) parent.externals.push(expr)
+          else courseNode.externalOnlyGroups += 1
+        }
         return
       }
       const needsJunction = expr.kind === 'or' || underOr
@@ -65,7 +71,7 @@ export function buildGraph(courses: NCourse[]): Graph {
         // Under a junction it's one alternative among others: list it there.
         // Only a required all-external group makes the course need an outside course.
         if (parent) collectExternals(expr, parent.externals)
-        else courseNode.externalOnlyGroups += 1
+        else if (!hasCourseOrHigher(expr)) courseNode.externalOnlyGroups += 1
         return
       }
       const junction: Extract<GNode, { kind: 'junction' }> = {
