@@ -10,7 +10,7 @@
       "credits": "3",
       "description": "Lecture part of a sequence designed for science majors. The course is an introduction to cell and molecular biology as well as molecular and population genetics. Students who successfully complete the class should be able to describe the fundamental biology of the cell, including cellular anatomy and cellular metabolic processes in both plants and animals. Students will also use molecular genetics to describe the basis for heredity and how this is expressed in populations as well as how it informs evolutionary principles.",
       "groups": [
-        "core-field"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 1107",
       "notes": [],
@@ -24,7 +24,7 @@
       "credits": "1",
       "description": "Laboratory exercises supplement the lecture material of BIOL 1107. Students will learn how to use scientific equipment to explore the cell and molecular biology in plant and animals as well as the biochemistry of life. Students will learn about experimental design and how to generate and interpret scientific data.",
       "groups": [
-        "core-field"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 1107L",
       "notes": [],
@@ -38,7 +38,7 @@
       "credits": "3",
       "description": "Lecture part of a sequence designed for science majors. Students will explore the evolution and diversity of life in this course. Students will have additional focus on organismal anatomy and physiology as well as learning basic principles of ecology.",
       "groups": [
-        "core-field"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 1108",
       "notes": [],
@@ -52,7 +52,7 @@
       "credits": "1",
       "description": "Laboratory exercises supplement the lecture material of BIOL 1108. Students will examine phylogenetics, organismal diversity, ecological principles, and physiology through a combination of lab observations and hypothesis-testing experiments. Students are also expected to perform a fetal pig dissection in order to explore vertebrate anatomy. Application of the methods of experimental design, data analysis, and data presentation will be a major component of this course.",
       "groups": [
-        "core-field"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 1108L",
       "notes": [],
@@ -66,7 +66,7 @@
       "credits": "3",
       "description": "This course presents fundamental principles and applications in genetics. Students learn how traits are inherited and to use this information in predicting and analyzing genetic outcomes. Students study nucleic acid structure, learn how DNA replicates and how genes are expressed. Mutation at the gene and chromosomal levels will be surveyed, and their effect on gene structure and function examined. Finally, students will explore various genetic methods, including pedigrees, mapping, and molecular techniques.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 3300",
       "notes": [],
@@ -87,7 +87,7 @@
       "credits": "1",
       "description": "This course is designed to reinforce principles and applications of transmission genetics, cytogenetics, and molecular genetics. Students will learn to use problem-solving, data analysis and quantitative methods to explore genetics. Exercises in molecular biology will expose students to methods of recombinant DNA technology.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 3300L",
       "notes": [],
@@ -101,7 +101,7 @@
       "credits": "3",
       "description": "This course is a study of prokaryotes, unicellular eukaryotes and viruses. Students will learn about the nature of microorganisms and the techniques used to study microbes. Students will explore the morphology, metabolism, growth, and genetics of various microbes.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 3340",
       "notes": [],
@@ -122,7 +122,7 @@
       "credits": "1",
       "description": "This course emphasizes basic microbiology methods. Students will learn to culture, identify and quantify microorganisms. Students will also explore applications of microbiology, including food and environmental microbiology",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 3340L",
       "notes": [],
@@ -143,7 +143,7 @@
       "credits": "3",
       "description": "Students will learn about the relationships among living organisms and their environments at the individual, population, community and ecosystem level. Students will learn how and why traits evolve over time and how to evaluate scientific information.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 3370",
       "notes": [],
@@ -175,7 +175,7 @@
       "credits": "1",
       "description": "In laboratory and field activities students will utilize inquiry-based activities that emphasize environmental sampling procedures and statistical analysis of data to explore the role of variability and uncertainty in scientific decision-making as related to ecological processes.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "BIOL 3370L",
       "notes": [],
@@ -199,8 +199,8 @@
       "credits": "3",
       "description": "First course in a two-semester sequence covering the fundamental principles and applications of chemistry designed for science majors. Topics to be covered include composition of matter, stoichiometry, periodic relations, and nomenclature.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-chemistry-teaching-field",
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "CHEM 1211",
       "notes": [
@@ -231,8 +231,8 @@
       "credits": "1",
       "description": "Laboratory exercises designed to supplement the lecture material of CHEM 1211.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-chemistry-teaching-field",
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "CHEM 1211L",
       "notes": [
@@ -248,8 +248,8 @@
       "credits": "3",
       "description": "Second course in a two-semester sequence covering the fundamental principles and applications of chemistry designed for science majors.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-chemistry-teaching-field",
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "CHEM 1212",
       "notes": [
@@ -280,8 +280,8 @@
       "credits": "1",
       "description": "Laboratory exercises designed to supplement the lecture material of CHEM 1212.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-chemistry-teaching-field",
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "CHEM 1212L",
       "notes": [],
@@ -300,7 +300,7 @@
       "credits": "3",
       "description": "This course introduces students to statistics; the use of spreadsheets; principles of gravimetric and volumetric analysis; concepts of chemical equilibria as applied to acid-base, precipitation and complex ion reactions; electrochemistry and potentiometry; ultraviolet-visible spectroscopy; and an introduction to modern chromatographic separations.",
       "groups": [
-        "major-required"
+        "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 2800",
       "notes": [],
@@ -328,7 +328,7 @@
       "credits": "1",
       "description": "Laboratory experiments include: gravimetric analysis, precipitation, complexometric, and reduction-oxidation titrations; potentiometric applications; calibration techniques using ultraviolet - visible spectroscopy. Tutorials on the application of spreadsheets.",
       "groups": [
-        "major-required"
+        "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 2800L",
       "notes": [],
@@ -342,7 +342,7 @@
       "credits": "3",
       "description": "This course is the first of a two-semester sequence in modern organic chemistry. The course includes a study of structure, properties, synthesis, and reactions of basic organic compounds using modern structural and mechanical theories.",
       "groups": [
-        "major-required"
+        "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 3361",
       "notes": [],
@@ -361,7 +361,7 @@
       "credits": "1",
       "description": "Laboratory experiments designed to introduce the students to modern experimental method used in organic chemistry for separation of mixture, purification of compounds, and reactions illustrating single functional group transformation.",
       "groups": [
-        "major-required"
+        "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 3361L",
       "notes": [],
@@ -375,7 +375,7 @@
       "credits": "3",
       "description": "This course is the second of a two-semester sequence in modern organic chemistry. The course includes a study of structure, properties, synthesis, and reactions of basic organic compounds using modern structural and mechanical theories.",
       "groups": [
-        "major-required"
+        "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 3362",
       "notes": [],
@@ -389,7 +389,7 @@
       "credits": "1",
       "description": "Laboratory experiments designed to introduce the students to modern experimental methods used in organic chemistry synthesis, characterization of compounds, and multi-step synthesis of useful target-compounds from readily available starting material.",
       "groups": [
-        "major-required"
+        "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 3362L",
       "notes": [],
@@ -403,7 +403,7 @@
       "credits": "3",
       "description": "This course provides an introduction to quantum mechanics and its application to selected chemical systems, atomic structure, chemical bonding, atomic, rotational, vibrational, and electronic spectroscopy.",
       "groups": [
-        "major-required"
+        "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 3601",
       "notes": [],
@@ -417,7 +417,7 @@
       "credits": "3",
       "description": "This course will cover the environmental chemistry involving the transport, distribution, reactions, and speciation of inorganic, organometallic and organic chemicals occurring in the air, soil and water environments at the local, national and global scale. Environmental transformations and degradation processes, toxicology, pollution and hazardous substances will be discussed.",
       "groups": [
-        "major-required"
+        "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 3700",
       "notes": [],
@@ -431,7 +431,7 @@
       "credits": "2",
       "description": "This course prepares prospective middle grades and secondary math or science teacher candidates to create and manage positive, productive classroom environments with learners. Candidates will develop a comprehensive understanding of the learning and behavior principles that underlie effective classroom management and acquire the strategies and skills needed to implement an effective management program.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "EDSM 3360",
       "notes": [],
@@ -649,7 +649,7 @@
       "credits": "3",
       "description": "This course is designed for the preservice teacher of mathematics for adolescents. Content strands to be explored include number and operation, algebra, and measurement. The process standards of communication, connections, problem solving, reasoning and proof, and representation will be emphasized. Appropriate use of manipulatives, calculators, and software will be integrated in course materials.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 3295",
       "notes": [],
@@ -680,7 +680,7 @@
       "credits": "3",
       "description": "This course is designed to prepare prospective 5-8 teachers and 6-12 teachers to become effective facilitators in teaching geometry. This course develops geometry as an axiomatic mathematical system and approaches it from synthetic, transformational, and algebraic perspectives (including higher dimensions). Various geometries are studied including finite, infinite, projective, Euclidean and Non-Euclidean.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 3395",
       "notes": [],
@@ -701,7 +701,7 @@
       "credits": "2",
       "description": "Students investigate classical and modern mathematics through problem-solving and mathematics-specific technologies. Students have opportunities to connect course content with the middle and secondary school curriculum.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 3475",
       "notes": [
@@ -718,7 +718,7 @@
       "credits": "3",
       "description": "Students\u2019 understanding of the mathematics taught in middle school and the first few years of high school will be deepened and broadened through the study of key topics including algebra, linear functions, exponential functions, quadratic functions, number theory, discrete mathematics, and mathematical modeling. This course is designed so that students can revisit key ideas in school mathematics, bringing with them the skills and understandings of college course work in mathematics, deepening and broadening their understanding, and connecting more advanced ideas to the topics they will teach in middle school and high school.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 3495",
       "notes": [],
@@ -744,7 +744,7 @@
       "credits": "3",
       "description": "The course focuses on applying data science and the statistical problem-solving process to real-world modern data investigations (or studies) in various fields such as education, science, business, and the social sciences. Various pedagogical approaches for teaching and technology integration are presented for developing praxis in statistics and data science for secondary grade learners. Students learn and apply the course content during a semester-long, community-based project.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 3713",
       "notes": [],
@@ -758,7 +758,7 @@
       "credits": "2",
       "description": "This is the first of three courses in a professional sequence toward becoming a well-prepared beginning secondary mathematics teacher. Topics include introductory ideas about mathematics education, including current mathematics standards and policy documents, cognitive learning theories, and teaching frameworks. Students will explore how secondary students think about and learn mathematics, examine how to select and modify tasks, use appropriate manipulatives and technology, differentiate instruction, and apply their learning in an accompanying field experience.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4414",
       "notes": [
@@ -801,7 +801,7 @@
       "credits": "2",
       "description": "This is the second of three courses in a professional sequence toward becoming a well-prepared beginning secondary mathematics teacher. Topics include social learning theories, equity issues, and specific teaching strategies. Students will explore how to support discourse in the secondary mathematics classroom, develop questioning techniques, examine how to plan for learning sequences, and apply their learning in an accompanying field experience.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4416",
       "notes": [],
@@ -815,7 +815,7 @@
       "credits": "2",
       "description": "This is the third of three courses in a professional sequence toward becoming a well-prepared beginning secondary mathematics teacher. Topics include enhanced assessment and feedback strategies, developing classroom culture, and refining notions of learning, teaching, and equity. Students will apply their learning in an accompanying clinical experience.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4418",
       "notes": [],
@@ -835,7 +835,7 @@
       "credits": "1",
       "description": "",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4424",
       "notes": [
@@ -851,7 +851,7 @@
       "credits": "1",
       "description": "Under the guidance of a collaborating teaching and a university instructor, the teacher candidate will complete a field experience in a designated school. This experience requires working in a co-teaching environment with learners and focuses on supporting learners\u2019 mathematical discourse.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4426",
       "notes": [],
@@ -865,7 +865,7 @@
       "credits": "3",
       "description": "Students understanding of secondary mathematics will be deepened and broadened through the study of algebraic structures, analytic geometry, and trigonometry, including conic sections, complex numbers, polynomials and functions. This course is designed so that students can revisit key ideas in high school mathematics, bringing with them the skills and understandings of college course work in mathematics, deepening and broadening their understanding, and connecting more advanced ideas to the topics they will teach in high school.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4495",
       "notes": [],
@@ -884,7 +884,7 @@
       "credits": "3",
       "description": "This course is the first semester of an intensive and extensive co-teaching yearlong clinical practice in mathematics education. Under the guidance of a collaborating teacher and university supervisor and working in an environment that includes students with exceptionalities and English learners, candidates practice professional competencies that impact student achievement. This experience includes regularly scheduled professional seminars.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4650",
       "notes": [
@@ -900,7 +900,7 @@
       "credits": "7",
       "description": "This course is the second semester of an intensive and extensive co-teaching yearlong clinical experience in mathematics education. Under the guidance of a collaborating teacher and university supervisor and working in a heterogeneous environment that includes students with exceptionalities and English learners, candidates practice professional competencies that impact student achievement. This experience includes regularly scheduled professional seminars and the completion of a content pedagogy assessment.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4660",
       "notes": [
@@ -916,7 +916,7 @@
       "credits": "1",
       "description": "This seminar supports and assesses candidate development in secondary mathematics education during the clinical experience. Candidate reflect on the development of their competencies, skills, and dispositions, and support for teacher performance assessments is provided. Seminar discussions challenge candidates to examine and integrate current issues, values, and practices in the secondary mathematics (6-12) classroom.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4661",
       "notes": [],
@@ -976,8 +976,9 @@
       "credits": "4",
       "description": "This course is the second in the calculus curriculum and consists of two parts. The first part is concerned with the techniques of integration and applications of the integral. The second part is concerned with infinite sequences and series.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-mathematics-teaching-field",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "MATH 2202",
       "notes": [],
@@ -1005,8 +1006,8 @@
       "credits": "4",
       "description": "This course is the third in the calculus curriculum and is concerned with functions defined on regions in two or three dimensional space and that have values in one, two, or three dimensional space. Topics include partial derivatives, vector fields, multiple integrals, and applications of these topics.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-mathematics-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "MATH 2203",
       "notes": [],
@@ -1020,7 +1021,7 @@
       "credits": "3",
       "description": "An introduction to the theory of ordinary differential equations (ODEs), methods of solving first and higher order linear differential equations and linear systems, some applications in the sciences and engineering, the Laplace transform and its application in solving differential equations and linear systems, and Euler\u2019s numerical algorithm.",
       "groups": [
-        "major-required"
+        "conc-physics-teaching-field"
       ],
       "id": "MATH 2306",
       "notes": [],
@@ -1034,7 +1035,7 @@
       "credits": "3",
       "description": "This course introduces to students the foundations of logic, set theory, and basic proof techniques. The course serves as a bridge from the procedural and computational understanding of mathematics to a broad understanding encompassing logical reasoning, generalization, abstraction, axiomatic approach, and formal proof.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MATH 2390",
       "notes": [],
@@ -1048,7 +1049,7 @@
       "credits": "3",
       "description": "An introduction to linear algebra and some of its classical and modern applications. Among topics to be included will be systems of linear equations, matrices, determinants of matrices and applications, vector spaces, and inner product spaces. Significant use of technology will be employed in performing matrix computations.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MATH 3260",
       "notes": [],
@@ -1076,7 +1077,7 @@
       "credits": "3",
       "description": "An introduction to the fundamental structures of abstract algebra (groups, rings, and fields), the connections of these structures with the algebra studied at the elementary level, and the historical development of modern algebra. The emphasis in this course is on groups.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MATH 4361",
       "notes": [],
@@ -1095,8 +1096,8 @@
       "credits": "3",
       "description": "This course is an introductory calculus-based course on classical mechanics, waves, and special relativity. The student will be able to apply Newton\u2019s laws and conservation of energy and momentum to various problems in kinematics and dynamics, use the law of universal gravitation to analyze the behavior of falling objects and objects in orbital motion, describe simple harmonic motion, oscillations, and waves, and explain the basic ideas of special relativity.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-physics-teaching-field",
+        "conc-chemistry-teaching-field"
       ],
       "id": "PHYS 2211",
       "notes": [],
@@ -1124,8 +1125,8 @@
       "credits": "1",
       "description": "PHYS 2211L is an introductory laboratory for the calculus-based course on classical mechanics, and waves. The student will be able to apply Newton\u2019s laws and conservation of energy and momentum to various problems in the laboratory, and perform measurements of simple harmonic motion, oscillations, and waves. The analysis of sources of error and formal propagation of uncertainties will also be developed, as well as graphical techniques and the method of least-squares fits.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-physics-teaching-field",
+        "conc-chemistry-teaching-field"
       ],
       "id": "PHYS 2211L",
       "notes": [],
@@ -1139,8 +1140,8 @@
       "credits": "3",
       "description": "This course is an introductory calculus-based course on electromagnetism, physical optics, and quantum physics. The student will be able to apply the concepts of electric field and electric potential to problems in electrostatics and with electric currents, describe the motion of charged particles in magnetic fields and induction, explain the origin of electromagnetic waves and properties of light, determine the behavior of light waves passing through single or multiple slits, and understand elementary principles of quantum physics.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-physics-teaching-field",
+        "conc-chemistry-teaching-field"
       ],
       "id": "PHYS 2212",
       "notes": [],
@@ -1159,8 +1160,8 @@
       "credits": "1",
       "description": "This is an introductory laboratory for the calculus-based course on electromagnetism, optics, and modern physics. The student will be able to apply the concepts of electric field and electric currents to problems in the laboratory, and perform measurements on magnetic fields and induction, optics, and elementary quantum physics phenomena. The analysis of sources of error and formal propagation of uncertainties will also be developed, along with graphical techniques and least-squares fits.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-physics-teaching-field",
+        "conc-chemistry-teaching-field"
       ],
       "id": "PHYS 2212L",
       "notes": [],
@@ -1174,7 +1175,7 @@
       "credits": "2",
       "description": "This is the third course in the 3-semester introductory sequence. Students will learn about pressures produced by fluids and fluid flow. They will also learn the laws of thermodynamics and their applications to physical systems. Students will also examine the behavior of light interacting with lenses and mirrors, and will understand the behavior of sound in air.",
       "groups": [
-        "major-required"
+        "conc-physics-teaching-field"
       ],
       "id": "PHYS 2213",
       "notes": [],
@@ -1193,7 +1194,7 @@
       "credits": "3",
       "description": "This course is a survey of Newtonian, Lagrangian, and Hamiltonian Mechanics as well as mechanics of central force systems and oscillations. Students will learn how to apply Newtonian mechanics to dynamics of particles and systems of particles, and calculus of variations using Lagrange and Hamilton equations.",
       "groups": [
-        "major-required"
+        "conc-physics-teaching-field"
       ],
       "id": "PHYS 3210",
       "notes": [],
@@ -1213,7 +1214,7 @@
       "credits": "3",
       "description": "This course is a survey of fundamental principles of electricity and magnetism. Students will learn and solve problems in electrostatic fields, magnetic fields of steady currents, and time-dependent electromagnetic fields.",
       "groups": [
-        "major-required"
+        "conc-physics-teaching-field"
       ],
       "id": "PHYS 3220",
       "notes": [],
@@ -1234,7 +1235,7 @@
       "credits": "3",
       "description": "This course students will review mathematical techniques that are often used in upper-level physics courses. Students will learn to apply linear algebra, differential equations, vector calculus, Fourier series, Fourier transforms, Bessel functions, Legendre polynomials, and complex analysis to solve problems in physics.",
       "groups": [
-        "major-required"
+        "conc-physics-teaching-field"
       ],
       "id": "PHYS 3260",
       "notes": [],
@@ -1253,7 +1254,7 @@
       "credits": "3",
       "description": "The topics covered in this course constitute the most fundamental background in modern physics. The main objective of this course is to provide the student with a basic understanding of the physical laws and phenomena that constitute the framework leading to quantum mechanics. Students will strengthen their knowledge of special relativity and explore aspects of the quantum theory of wave/particle duality and the probabilistic interpretation. Students will learn the Schr\u00f6dinger\u2019s equation, its solutions for simple potentials, and properties of the one-electron atom. Students will also study applications of quantum principles to atomic, molecular and nuclear structures.",
       "groups": [
-        "major-required"
+        "conc-physics-teaching-field"
       ],
       "id": "PHYS 3710",
       "notes": [],
@@ -1272,7 +1273,7 @@
       "credits": "1",
       "description": "This course, complements the material in Modern Physics. Students will gather data in x-ray diffraction, photoelectric effect and beta decay. They will also estimate the e/m ratio and study the spectra of hydrogen, helium and mercury.",
       "groups": [
-        "major-required"
+        "conc-physics-teaching-field"
       ],
       "id": "PHYS 3720L",
       "notes": [],
@@ -1286,7 +1287,7 @@
       "credits": "4",
       "description": "This course is a study of the principles of thermal equilibrium, physical statistics, irreversible processes, and the approach to equilibrium. Students will learn how to apply the statistical nature of thermodynamics using Boltzmann, Bose-Einstein, and Fermi-Dirac statistics.",
       "groups": [
-        "major-required"
+        "conc-physics-teaching-field"
       ],
       "id": "PHYS 4230",
       "notes": [],
@@ -1300,7 +1301,9 @@
       "credits": "2",
       "description": "This course examines teachers, students, content, and interactions that lead students to develop conceptual understandings of science. Science teacher candidates design and implement instructional activities informed by understanding of science learning, then assess student learning. The co-requisite for this course is a 60 hour field experience as introduction to the adolescent learner, the equity imperative and science education reform.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "SCED 4414",
       "notes": [
@@ -1316,7 +1319,9 @@
       "credits": "3",
       "description": "Teacher candidates will develop pedagogical content knowledge through the design and implementation of inquiry and project-based science lessons appropriate to secondary learners. Candidates will use available student data and research-based literature and theory to help guide their lesson planning. Candidates will critically reflect upon their teaching practice using videos, journals, and discussions. This course is restricted to participants in the secondary science education program.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "SCED 4416",
       "notes": [],
@@ -1330,7 +1335,9 @@
       "credits": "1",
       "description": "This course is a one credit-hour, school-based field experience in a secondary science classroom. The specific schedule will be determined collaboratively between the collaborating mentor teacher, the teacher candidate, and the KSU supervisor. Candidates must have a satisfactory field experience to continue on to student teaching. Proof of professional liability insurance and a criminal background check are required prior to receiving a school placement.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "SCED 4424",
       "notes": [
@@ -1347,7 +1354,9 @@
       "credits": "1",
       "description": "This course is a one credit-hour, school-based field experience in a secondary science classroom. The specific schedule will be determined collaboratively between the collaborating mentor teacher, the teacher candidate, and the KSU supervisor. Candidates must have a satisfactory field experience to continue on to student teaching. Proof of professional liability insurance and a criminal background check are required prior to receiving a school placement.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "SCED 4426",
       "notes": [],
@@ -1366,7 +1375,9 @@
       "credits": "3",
       "description": "Teacher candidates develop pedagogical content knowledge through the design and implementation of inquiry and project-based science lessons appropriate to secondary learners. Candidates use available student data and research-based literature and theory to help guide their lesson planning. Candidates critically reflect upon their teaching practice using videos, journals, and discussions.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "SCED 4650",
       "notes": [
@@ -1383,7 +1394,9 @@
       "credits": "1",
       "description": "This seminar supports and assesses candidate development in secondary science education during the first semester of the yearlong clinical experience. Candidates reflect on the development of their competencies, skills, and dispositions, and support for teacher performance assessments is provided. Seminar discussions challenge candidates to examine and integrate current issues, values, and practices in the secondary (6-12) science classroom.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "SCED 4651",
       "notes": [],
@@ -1397,7 +1410,9 @@
       "credits": "8",
       "description": "Teacher candidates develop pedagogical content knowledge through the design and implementation of inquiry and project-based science lessons appropriate to secondary learners. Candidates use available student data and research-based literature and theory to help guide their lesson planning. Candidates critically reflect upon their teaching practice using videos, journals, and discussions.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "SCED 4660",
       "notes": [
@@ -1413,7 +1428,9 @@
       "credits": "1",
       "description": "This seminar supports and assesses candidate development in secondary science education during the clinical experience. Candidates reflect on the development of their competencies, skills, and dispositions, and support for teacher performance assessments is provided. The seminar discussions challenge candidates to examine and integrate current issues, values, and practices in the secondary (6-12) science classroom.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology",
+        "conc-chemistry-teaching-field",
+        "conc-physics-teaching-field"
       ],
       "id": "SCED 4661",
       "notes": [],
@@ -1427,7 +1444,7 @@
       "credits": "4",
       "description": "An introduction to basic earth science concepts and methodology (including geology, meteorology, and oceanography) will be covered. Special emphasis will be placed on dynamic Earth processes (plate tectonics, earthquakes, volcanism, climate, etc.) and their effects on the structure and composition of the landforms, oceans, atmosphere, and organisms. The lab component includes hands-on evaluation of a collection of Igneous, Metamorphic and Sedimentary rocks, topographic map analyses, spectral imaging and remote sensing, and modeling weather related phenomena.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "SCI 3360",
       "notes": [
@@ -1443,7 +1460,7 @@
       "credits": "3",
       "description": "This course is a foundational, calculus-based introduction to statistics and probability. The following conceptual themes will be developed through the process of statistical investigation: exploratory data analysis (univariate and bivariate), fundamentals of experiment design and sampling, planning and conducting a study, exploring random phenomenon using probability and simulation, and the fundamentals of statistical inference. Technology is integrated into each theme, and the statistical software package used will be chosen by the instructor.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "STAT 2332",
       "notes": [],
@@ -1464,7 +1481,7 @@
       "credits": "3",
       "description": "In this course students use descriptive statistics and visual displays to describe biological and medical data. They perform and analyze results of statistical analyses which may include confidence intervals, correlation, linear regression, odds/risk ratios, and hypothesis testing (Chi-square for independence, 2 group and paired sample t-tests). Analyses are performed using the statistical software R.",
       "groups": [
-        "major-required"
+        "conc-broad-field-science-emphasis-in-biology"
       ],
       "id": "STAT 3125",
       "notes": [
@@ -1485,10 +1502,33 @@
     "filters": [
       {
         "groups": [
-          "core-field",
           "major-required"
         ],
         "label": "Required courses"
+      },
+      {
+        "groups": [
+          "conc-broad-field-science-emphasis-in-biology"
+        ],
+        "label": "Broad Field Science (Emphasis in Biology)"
+      },
+      {
+        "groups": [
+          "conc-chemistry-teaching-field"
+        ],
+        "label": "Chemistry Teaching Field"
+      },
+      {
+        "groups": [
+          "conc-mathematics-teaching-field"
+        ],
+        "label": "Mathematics Teaching Field"
+      },
+      {
+        "groups": [
+          "conc-physics-teaching-field"
+        ],
+        "label": "Physics Teaching Field"
       }
     ],
     "id": "bsed-secondary-education",
