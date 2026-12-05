@@ -147,6 +147,18 @@ test('majors.json out of date refuses', () => {
   expect(checkPrograms(root({ 'bs-cs': real('bs-cs') }, { majors: null })).ok).toBe(false)
 })
 
+test.each(['null', 'false', '0', '""', '{}'])('majors.json containing %s refuses', (json) => {
+  const dir = root({ 'bs-cs': real('bs-cs') }, { checked: ['bs-cs'] })
+  writeFileSync(new URL('majors.json', dir), json)
+  const r = checkPrograms(dir)
+  expect(r.ok).toBe(false)
+  expect(msgs(r)).toContain('majors.json must be a non-empty array')
+})
+
+test('an empty index refuses even when all majors are held', () => {
+  expect(checkPrograms(root({ 'bs-cs': null })).ok).toBe(false)
+})
+
 test('a majors.json entry without a college refuses', () => {
   const ok = checkPrograms(root({ 'bs-cs': real('bs-cs') }, { checked: ['bs-cs'] }))
   expect(ok.ok).toBe(true)

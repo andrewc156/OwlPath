@@ -15,7 +15,8 @@ export type FocusRequest = { id: string; seq: number }
 
 type Props = {
   graph: Graph; layout: Layout; ctx: ViewCtx; focus: FocusRequest | null
-  onSelect: (courseId: string | null) => void
+  onSelect: (courseId: string, trigger: HTMLElement) => void
+  onClear: () => void
 }
 
 function FocusOn({ focus }: { focus: FocusRequest | null }) {
@@ -26,7 +27,7 @@ function FocusOn({ focus }: { focus: FocusRequest | null }) {
   return null
 }
 
-export function GraphView({ graph, layout, ctx, focus, onSelect }: Props) {
+export function GraphView({ graph, layout, ctx, focus, onSelect, onClear }: Props) {
   const { nodes, edges } = useMemo(() => toFlow(graph, layout, ctx), [graph, layout, ctx])
   return (
     <ReactFlow
@@ -36,8 +37,21 @@ export function GraphView({ graph, layout, ctx, focus, onSelect }: Props) {
       edgeTypes={edgeTypes}
       nodesDraggable={false}
       nodesConnectable={false}
-      onNodeClick={(_, node) => node.type === 'course' && onSelect(node.id)}
-      onPaneClick={() => onSelect(null)}
+      ariaLabelConfig={{ 'node.a11yDescription.default': 'Press Enter or Space to open course details.' }}
+      onKeyDownCapture={(event) => {
+        const { key, target } = event
+        if ((key !== 'Enter' && key !== ' ') || !(target instanceof HTMLElement) ||
+            !target.matches('.react-flow__node-course')) return
+        event.preventDefault()
+        event.stopPropagation()
+        if (!event.repeat) target.click()
+      }}
+      onNodeClick={(event, node) => {
+        if (node.type === 'course' && event.currentTarget instanceof HTMLElement) {
+          onSelect(node.id, event.currentTarget)
+        }
+      }}
+      onPaneClick={onClear}
       fitView
       minZoom={0.2}
       proOptions={{ hideAttribution: false }}
