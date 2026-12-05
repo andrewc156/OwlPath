@@ -1,11 +1,15 @@
 import type { Grade, NCourse, NExpr, NLeaf } from '../data/types'
+import { corequisiteGroups } from './corequisites'
 
 export type GNode =
   | { id: string; kind: 'course'; courseId: string; externalOnlyGroups: number }
   | { id: string; kind: 'junction'; op: 'and' | 'or'; target: string; externals: NLeaf[] }
 
-/** minGrade is set only when it isn't C. */
-export type GEdge = { id: string; source: string; target: string; kind: 'prereq' | 'coreq'; minGrade?: Grade }
+type EdgeEndpoints = { id: string; source: string; target: string }
+export type GEdge = EdgeEndpoints & (
+  | { kind: 'prereq'; minGrade?: Grade }
+  | { kind: 'coreq'; optionLabels: string[] }
+)
 
 export type Graph = { nodes: GNode[]; edges: GEdge[] }
 
@@ -80,10 +84,23 @@ export function buildGraph(courses: NCourse[]): Graph {
     if (course.prereqs) attach(course.prereqs, null, ROOT_PATH, false)
 
     if (course.coreqs) {
-      const sources = new Set<string>()
-      collectCourses(course.coreqs, sources)
-      for (const s of sources) {
-        if (known.has(s)) edges.push({ id: `coreq:${s}->${course.id}`, source: s, target: course.id, kind: 'coreq' })
+      const sources = new Map<string, string[]>()
+      const required = new Set<string>()
+      for (const { expr, optionGroup } of corequisiteGroups(course.coreqs)) {
+        const ids = new Set<string>()
+        collectCourses(expr, ids)
+        for (const id of ids) {
+          const labels = sources.get(id) ?? []
+          if (expr.kind === 'or') labels.push(optionGroup ? `Option group ${optionGroup}` : 'Corequisite option')
+          else required.add(id)
+          sources.set(id, labels)
+        }
+      }
+      for (const [source, labels] of sources) {
+        if (known.has(source)) edges.push({
+          id: `coreq:${source}->${course.id}`, source, target: course.id,
+          kind: 'coreq', optionLabels: required.has(source) ? [] : labels,
+        })
       }
     }
   }

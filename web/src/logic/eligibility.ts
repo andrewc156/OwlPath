@@ -19,7 +19,7 @@ export function currentStatus(progress?: CourseProgress): Status {
 export type StatusMap = Record<string, CourseProgress>
 export type NodeState = 'complete' | 'in-progress' | 'eligible-now' | 'eligible-next-term' | 'conditional' | 'locked'
 
-/** Evaluate prerequisites against shared course progress, including courses outside the current program. */
+/** Evaluate a requirement against shared course progress, including courses outside the current program. */
 export function evaluate(expr: NExpr | null, status: StatusMap, countInProgress: boolean): boolean {
   if (expr === null) return true
   switch (expr.kind) {

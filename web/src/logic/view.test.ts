@@ -57,6 +57,12 @@ test('coreq edges are dashed and grade labels shown', () => {
   expect(graded.label).toBe('B')
 })
 
+test('alternative coreq edges have an option label and required coreq edges do not', () => {
+  const edges = flow({ selected: 'CSE 1322' }).edges
+  expect(edges.find((e) => e.id === 'coreq:MATH 1113->CSE 1322')?.label).toBe('Corequisite option')
+  expect(edges.find((e) => e.id === 'coreq:CSE 1322L->CSE 1322')?.label).toBeUndefined()
+})
+
 test('node carries its eligibility state', () => expect(node(flow({}), 'CSE 1321').data.state).toBe('eligible-now'))
 
 test('course nodes carry their either/or partners', () => {
