@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { loadMajor } from '../data/dataset'
+import { describeLogic } from './describe'
 import { nodeState, type StatusMap } from './eligibility'
 import { c } from './testSample'
 
@@ -53,4 +54,26 @@ test.each(['bm-music', 'bm-music-education'])('MUAP 3101 requires four passed se
       expect(nodeState(course, { 'MUAP 2101': { passedTerms, inProgress } })).toBe(expected)
     }
   }
+})
+
+test('ECON 2106 shows its math prerequisite and stays conditional without MATH 1001', async () => {
+  const major = await loadMajor('ba-asian-studies')
+  const course = major.byId.get('ECON 2106')!
+
+  expect(describeLogic(course.prereqs)).toBe('MATH 1001 or higher')
+  expect(nodeState(course, {})).toBe('conditional')
+  expect(nodeState(course, { 'MATH 1111': 'complete' })).toBe('conditional')
+  expect(nodeState(course, { 'MATH 1001': 'in-progress' })).toBe('eligible-next-term')
+  expect(nodeState(course, { 'MATH 1001': 'complete' })).toBe('eligible-now')
+  expect(nodeState(course, { 'ECON 2106': 'complete' })).toBe('complete')
+})
+
+test('IS 2200 also requires ENGL 1101 before the math rule can make eligibility conditional', async () => {
+  const major = await loadMajor('bba-information-systems')
+  const course = major.byId.get('IS 2200')!
+
+  expect(nodeState(course, {})).toBe('locked')
+  expect(nodeState(course, { 'MATH 1001': 'complete' })).toBe('locked')
+  expect(nodeState(course, { 'ENGL 1101': 'complete' })).toBe('conditional')
+  expect(nodeState(course, { 'ENGL 1101': 'complete', 'MATH 1001': 'complete' })).toBe('eligible-now')
 })
