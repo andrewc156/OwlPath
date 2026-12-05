@@ -1,8 +1,8 @@
-import type { Grade, NCourse, NExpr, NLeaf } from '../data/types'
+import type { Grade, NCourse, NExpr } from '../data/types'
 
 export type GNode =
   | { id: string; kind: 'course'; courseId: string; externalOnlyGroups: number }
-  | { id: string; kind: 'junction'; op: 'and' | 'or'; target: string; externals: NLeaf[] }
+  | { id: string; kind: 'junction'; op: 'and' | 'or'; target: string; externals: NExpr[] }
 
 /** minGrade is set only when it isn't C. */
 export type GEdge = { id: string; source: string; target: string; kind: 'prereq' | 'coreq'; minGrade?: Grade }
@@ -17,11 +17,6 @@ const isGroup = (e: NExpr): e is NGroup => e.kind === 'and' || e.kind === 'or'
 function hasInGraphCourse(expr: NExpr, known: Set<string>): boolean {
   if (isGroup(expr)) return expr.children.some((e) => hasInGraphCourse(e, known))
   return expr.kind === 'course' && known.has(expr.id)
-}
-
-function collectExternals(expr: NExpr, out: NLeaf[]): void {
-  if (isGroup(expr)) expr.children.forEach((e) => collectExternals(e, out))
-  else if (expr.kind === 'external') out.push(expr)
 }
 
 function collectCourses(expr: NExpr, out: Set<string>): void {
@@ -62,9 +57,9 @@ export function buildGraph(courses: NCourse[]): Graph {
         return
       }
       if (!hasInGraphCourse(expr, known)) {
-        // Under a junction it's one alternative among others: list it there.
+        // Keep the group together as a single input to the parent junction.
         // Only a required all-external group makes the course need an outside course.
-        if (parent) collectExternals(expr, parent.externals)
+        if (parent) parent.externals.push(expr)
         else courseNode.externalOnlyGroups += 1
         return
       }
