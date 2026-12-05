@@ -70,3 +70,14 @@ test('reset clears every course and persists the empty map', () => {
 })
 
 test('reset never throws', () => expect(() => resetStatus(throwing)).not.toThrow())
+
+test('restores passed semesters alongside older progress and drops malformed counts', () => {
+  const s = new MemoryStorage()
+  const progress = { 'MUAP 2101': { passedTerms: 3, inProgress: true }, 'CS 3305': 'complete' } as const
+  saveStatus(s, progress)
+  expect(loadStatus(s)).toEqual(progress)
+  s.setItem(STATUS_KEY, JSON.stringify({ ...progress, 'CS 1000': { passedTerms: -1, inProgress: true } }))
+  expect(loadStatus(s)).toEqual(progress)
+  resetStatus(s)
+  expect(loadStatus(s)).toEqual({})
+})

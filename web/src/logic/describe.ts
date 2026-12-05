@@ -6,7 +6,10 @@ function leafText(id: string, grade: string, external: boolean): string {
 }
 
 function describe(expr: NExpr, nested: boolean): string {
-  if (expr.kind === 'course' || expr.kind === 'external') return leafText(expr.id, expr.minGrade, expr.kind === 'external')
+  if (expr.kind === 'course' || expr.kind === 'external') {
+    const text = leafText(expr.id, expr.minGrade, expr.kind === 'external')
+    return expr.minTerms ? `${expr.minTerms} passed semesters of ${text}` : text
+  }
   const text = expr.children.map((e) => describe(e, true)).join(` ${expr.kind} `)
   return nested ? `(${text})` : text
 }
