@@ -284,11 +284,55 @@
     ]
   },
   "EDMG 4660": {
-    "reason": "Catalog: EDMG 4650 and two of EDMG 4401-4404. The two-of rule can't be expressed without over-requiring, so only EDMG 4650 is a prerequisite and the rest is a note.",
-    "prereqs": "EDMG 4650",
+    "reason": "The catalog requires EDMG 4650 and any two of EDMG 4401 through EDMG 4404. Each alternative is a qualifying pair.",
+    "prereqs": {
+      "and": [
+        "EDMG 4650",
+        {
+          "or": [
+            {
+              "and": [
+                "EDMG 4401",
+                "EDMG 4402"
+              ]
+            },
+            {
+              "and": [
+                "EDMG 4401",
+                "EDMG 4403"
+              ]
+            },
+            {
+              "and": [
+                "EDMG 4401",
+                "EDMG 4404"
+              ]
+            },
+            {
+              "and": [
+                "EDMG 4402",
+                "EDMG 4403"
+              ]
+            },
+            {
+              "and": [
+                "EDMG 4402",
+                "EDMG 4404"
+              ]
+            },
+            {
+              "and": [
+                "EDMG 4403",
+                "EDMG 4404"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "coreqs": "EDMG 4411",
     "notes": [
-      "Two of the following also required: EDMG 4401, EDMG 4402, EDMG 4403, EDMG 4404"
+      "Complete any two of EDMG 4401, EDMG 4402, EDMG 4403, and EDMG 4404."
     ]
   },
   "EDSM 3000K": {
