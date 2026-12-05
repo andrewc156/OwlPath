@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { AutoBuiltNote } from './components/AutoBuiltNote'
 import { CourseList } from './components/CourseList'
 import { DetailPanel } from './components/DetailPanel'
@@ -33,6 +33,7 @@ function browserStorage(): Storage | null {
 }
 
 export default function App() {
+  const main = useRef<HTMLElement>(null)
   const [status, setStatus, resetStatus] = useStatus()
   const [view, setView] = useState<MajorState>(() => ({
     major: resolveMajor(window.location.search, browserStorage(), majorIds),
@@ -75,11 +76,11 @@ export default function App() {
         )}
         <ResetButton disabled={Object.keys(status).length === 0} onReset={resetStatus} />
       </header>
-      <main className="app-content">
+      <main className="app-content" ref={main} tabIndex={-1}>
         <AutoBuiltNote checked={entry.checked} />
         {dataset ? (
           <LoadedMajor dataset={dataset} view={view} status={status} setStatus={setStatus}
-            setSelected={setSelected} selectFromSearch={selectFromSearch} />
+            setSelected={setSelected} selectFromSearch={selectFromSearch} main={main} />
         ) : (
           <div className="app-main load-state">
             <p>
@@ -97,6 +98,7 @@ export default function App() {
 }
 
 type LoadedProps = {
+  main: RefObject<HTMLElement | null>
   dataset: NDataset
   view: MajorState
   status: StatusMap
@@ -105,9 +107,11 @@ type LoadedProps = {
   selectFromSearch: (id: string) => void
 }
 
-function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFromSearch }: LoadedProps) {
+function LoadedMajor({ main, dataset, view, status, setStatus, setSelected, selectFromSearch }: LoadedProps) {
   const { graph, layout } = programView(dataset)
   const small = useIsSmallScreen()
+  const graphActivation = useRef<{ courseId: string; trigger: HTMLElement; focusPanel: boolean } | null>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
   const titles = useMemo(() => Object.fromEntries(dataset.courses.map((c) => [c.id, c.title])), [dataset])
 
   const filterOption = view.filter === null ? undefined : dataset.program.filters[view.filter]
@@ -124,6 +128,20 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
     () => hiddenCourses(dataset.lessCommon, dataset.choices, status, selectedCourse?.id ?? null),
     [dataset, status, selectedCourse],
   )
+  useLayoutEffect(() => {
+    const activation = graphActivation.current
+    if (!activation) return
+    if (!selectedCourse) {
+      graphActivation.current = null
+      // An uncommon course can disappear from the graph when its details close.
+      const returnTarget = activation.trigger.isConnected && !hidden.has(activation.courseId)
+        ? activation.trigger : main.current
+      returnTarget?.focus()
+    } else if (activation.focusPanel) {
+      activation.focusPanel = false
+      closeButton.current?.focus()
+    }
+  }, [hidden, main, selectedCourse, view])
   const ctx: ViewCtx = useMemo(
     () => ({
       highlight: selectedCourse ? highlightSets(graph, selectedCourse.id) : null,
@@ -135,7 +153,7 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
   const panel = selectedCourse && (
     <DetailPanel requiredTerms={dataset.requiredTerms.get(selectedCourse.id)} course={selectedCourse} choices={choicesForCourse(dataset.choices, selectedCourse.id)}
       lessCommon={dataset.lessCommon} onSelectCourse={selectFromSearch}
-      status={status} onStatus={setStatus} onClose={() => setSelected(null)} />
+      status={status} onStatus={setStatus} closeButtonRef={closeButton} onClose={() => setSelected(null)} />
   )
 
   return (
@@ -146,7 +164,13 @@ function LoadedMajor({ dataset, view, status, setStatus, setSelected, selectFrom
       ) : (
         <>
           <GraphView key={dataset.program.id} graph={graph} layout={layout} ctx={ctx} focus={view.focus}
-            onSelect={setSelected} />
+            onSelect={(id, trigger) => {
+              graphActivation.current = { courseId: id, trigger, focusPanel: true }
+              setSelected(id)
+            }} onClear={() => {
+              graphActivation.current = null
+              setSelected(null)
+            }} />
           {panel}
         </>
       )}

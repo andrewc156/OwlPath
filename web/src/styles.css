@@ -88,6 +88,8 @@ body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -app
 .react-flow__handle { opacity: 0; }
 
 .react-flow__node.dimmed { opacity: 0.25; }
+.react-flow__node-course:focus-visible { opacity: 1; outline: none; }
+.react-flow__node-course:focus-visible .course-node { outline: 3px solid var(--accent); }
 .react-flow__edge.dimmed { opacity: 0.15; }
 .react-flow__node.selected .course-node { outline: 3px solid var(--accent); }
 /* Highlights colour three sides only, so the left stripe keeps showing the course's state. */
