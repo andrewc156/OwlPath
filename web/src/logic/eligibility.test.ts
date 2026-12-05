@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { nodeState } from './eligibility'
+import { loadMajor } from '../data/dataset'
+import { nodeState, type StatusMap } from './eligibility'
 import { c } from './testSample'
 
 test('no prereqs -> eligible-now', () => expect(nodeState(c('CSE 1321'), {})).toBe('eligible-now'))
@@ -12,3 +13,21 @@ test('OR satisfied by one in-graph branch', () =>
 test('external leaf never satisfies', () => expect(nodeState(c('CSE 4983'), {})).toBe('locked'))
 test('coreqs do not block', () => expect(nodeState(c('CSE 1321'), {})).toBe('eligible-now'))
 test('notes do not block', () => expect(nodeState(c('MATH 1190'), { 'MATH 1113': 'complete' })).toBe('eligible-now'))
+
+test('EDMG 4660 requires EDMG 4650 and any two distinct teaching methods courses', async () => {
+  const major = await loadMajor('bs-middle-grades-education')
+  const course = major.byId.get('EDMG 4660')!
+  const methods = ['EDMG 4401', 'EDMG 4402', 'EDMG 4403', 'EDMG 4404']
+  const clinical: StatusMap = { 'EDMG 4650': 'complete' }
+
+  expect(nodeState(course, clinical)).toBe('locked')
+  for (const [i, first] of methods.entries()) {
+    expect(nodeState(course, { ...clinical, [first]: 'complete' })).toBe('locked')
+    for (const second of methods.slice(i + 1)) {
+      const pair: StatusMap = { [first]: 'complete', [second]: 'complete' }
+      expect(nodeState(course, pair)).toBe('locked')
+      expect(nodeState(course, { ...clinical, ...pair })).toBe('eligible-now')
+      expect(nodeState(course, { ...clinical, ...pair, [second]: 'in-progress' })).toBe('eligible-next-term')
+    }
+  }
+})

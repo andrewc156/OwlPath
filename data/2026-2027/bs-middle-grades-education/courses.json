@@ -158,9 +158,53 @@
       ],
       "id": "EDMG 4660",
       "notes": [
-        "Two of the following also required: EDMG 4401, EDMG 4402, EDMG 4403, EDMG 4404"
+        "Complete any two of EDMG 4401, EDMG 4402, EDMG 4403, and EDMG 4404."
       ],
-      "prereqs": "EDMG 4650",
+      "prereqs": {
+        "and": [
+          "EDMG 4650",
+          {
+            "or": [
+              {
+                "and": [
+                  "EDMG 4401",
+                  "EDMG 4402"
+                ]
+              },
+              {
+                "and": [
+                  "EDMG 4401",
+                  "EDMG 4403"
+                ]
+              },
+              {
+                "and": [
+                  "EDMG 4401",
+                  "EDMG 4404"
+                ]
+              },
+              {
+                "and": [
+                  "EDMG 4402",
+                  "EDMG 4403"
+                ]
+              },
+              {
+                "and": [
+                  "EDMG 4402",
+                  "EDMG 4404"
+                ]
+              },
+              {
+                "and": [
+                  "EDMG 4403",
+                  "EDMG 4404"
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "title": "Yearlong Clinical Experience II"
     },
     {
