@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { MajorEntry } from '../data/dataset'
 import { collegeKey, groupMajors, levelKey, pickerRows } from '../logic/majorSearch'
 
@@ -17,10 +17,18 @@ export function MajorPicker({ majors, value, onChange }: Props) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set())
+  const scrollToActive = useRef(true)
 
   const searching = query.trim() !== ''
   const flat = useMemo(() => pickerRows(groupMajors(majors, query), expanded, searching), [majors, query, expanded, searching])
   const rowId = (key: string) => `${uid}-row-${key.replace(/[^a-z0-9-]/gi, '_')}`
+  const activeId = open && flat[active] ? rowId(flat[active].key) : undefined
+
+  useLayoutEffect(() => {
+    if (activeId && scrollToActive.current) {
+      document.getElementById(activeId)?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [activeId])
 
   const close = () => { setOpen(false); setQuery('') }
   const choose = (id: string) => { close(); if (id !== value) onChange(id) }
@@ -32,6 +40,7 @@ export function MajorPicker({ majors, value, onChange }: Props) {
   })
   const show = () => {
     if (open) return
+    scrollToActive.current = true
     setOpen(true)
     // Open the current major's level and college and put the cursor on the current major.
     const start = current
@@ -41,6 +50,7 @@ export function MajorPicker({ majors, value, onChange }: Props) {
     setActive(Math.max(0, rows.findIndex((r) => r.kind === 'major' && r.major.id === value)))
   }
   const move = (delta: number) => {
+    scrollToActive.current = true
     show()
     if (flat.length > 0) setActive((i) => (Math.min(i, flat.length - 1) + delta + flat.length) % flat.length)
   }
@@ -63,12 +73,12 @@ export function MajorPicker({ majors, value, onChange }: Props) {
       <label htmlFor={`${uid}-input`}>Major</label>
       <input id={`${uid}-input`} type="text" role="combobox" autoComplete="off" spellCheck={false}
         aria-expanded={open} aria-controls={open ? listId : undefined} aria-autocomplete="list"
-        aria-activedescendant={open && flat[active] ? rowId(flat[active].key) : undefined}
+        aria-activedescendant={activeId}
         placeholder="Search majors or colleges"
         value={open ? query : current?.name ?? ''}
         onFocus={(e) => { show(); e.currentTarget.select() }}
         onClick={show}
-        onChange={(e) => { setOpen(true); setQuery(e.target.value); setActive(0) }}
+        onChange={(e) => { scrollToActive.current = true; setOpen(true); setQuery(e.target.value); setActive(0) }}
         onBlur={close} onKeyDown={onKeyDown} />
       {open && (
         <div id={listId} role="listbox" aria-label="Majors" className="major-list">
@@ -77,7 +87,7 @@ export function MajorPicker({ majors, value, onChange }: Props) {
             const common = {
               id: rowId(r.key),
               onMouseDown: (e: React.MouseEvent) => e.preventDefault(),
-              onMouseMove: () => setActive(i),
+              onMouseMove: () => { scrollToActive.current = false; setActive(i) },
               onClick: () => activate(i),
             }
             if (r.kind === 'major') {
