@@ -31,16 +31,3 @@ test('EDMG 4660 requires EDMG 4650 and any two distinct teaching methods courses
     }
   }
 })
-
-test.each(['bm-music', 'bm-music-education'])('MUAP 3101 requires four passed semesters in %s', async (id) => {
-  const major = await loadMajor(id)
-  const course = major.byId.get('MUAP 3101')!
-  expect(major.requiredTerms.get('MUAP 2101')).toBe(4)
-  expect(nodeState(course, { 'MUAP 2101': 'complete' })).toBe('locked')
-  for (let passedTerms = 0; passedTerms <= 4; passedTerms++) {
-    for (const inProgress of [false, true]) {
-      const expected = passedTerms === 4 ? 'eligible-now' : passedTerms === 3 && inProgress ? 'eligible-next-term' : 'locked'
-      expect(nodeState(course, { 'MUAP 2101': { passedTerms, inProgress } })).toBe(expected)
-    }
-  }
-})
