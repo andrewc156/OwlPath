@@ -27,6 +27,9 @@ export function Filters({ options, courses, filter, onFilter, onSelect }: Props)
         <input type="search" placeholder="Find a course (e.g. CS 3305)" aria-label="Find a course"
           value={query} onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && results[0]) { onSelect(results[0].id); setQuery('') } }} />
+        <div className="search-empty" role="status">
+          {query.trim() && results.length === 0 ? 'No courses match your search.' : null}
+        </div>
         {results.length > 0 && (
           <ul className="search-results" role="listbox">
             {results.map((c) => (

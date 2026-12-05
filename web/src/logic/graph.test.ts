@@ -23,7 +23,10 @@ test('CS 3305 has two OR junctions and a nested AND junction', () => {
 })
 
 test('externals are listed on the junction, never as nodes', () => {
-  expect(junction('j:CS 3305:1').externals.map((e) => e.id)).toEqual(['MTRE 2610', 'CPE 3000'])
+  expect(junction('j:CS 3305:1').externals).toEqual([
+    { kind: 'external', id: 'MTRE 2610', minGrade: 'B' },
+    { kind: 'external', id: 'CPE 3000', minGrade: 'B' },
+  ])
   expect(g.nodes.find((n) => n.id === 'MTRE 2610')).toBeUndefined()
 })
 
@@ -67,11 +70,23 @@ const junctionIn = (gr: ReturnType<typeof tiny>, id: string) => gr.nodes.find((n
 test('all-external AND inside an OR is listed on the OR junction, not flagged on the course', () => {
   const gr = tiny({ or: [{ and: [{ external: 'MTRE 2610' }, { external: 'MTRE 2610L' }] }, 'CS 1000'] })
   expect(target(gr).externalOnlyGroups).toBe(0)
-  expect(junctionIn(gr, 'j:CS 2000:r').externals.map((e) => e.id)).toEqual(['MTRE 2610', 'MTRE 2610L'])
+  expect(junctionIn(gr, 'j:CS 2000:r').externals).toEqual([{
+    kind: 'and',
+    children: [
+      { kind: 'external', id: 'MTRE 2610', minGrade: 'C' },
+      { kind: 'external', id: 'MTRE 2610L', minGrade: 'C' },
+    ],
+  }])
 })
 
 test('all-external OR inside an AND junction is listed on that junction', () => {
   const gr = tiny({ or: [{ and: ['CS 1000', { or: [{ external: 'E 1000' }, { external: 'E 2000' }] }] }, 'CS 1100'] })
   expect(target(gr).externalOnlyGroups).toBe(0)
-  expect(junctionIn(gr, 'j:CS 2000:0').externals.map((e) => e.id)).toEqual(['E 1000', 'E 2000'])
+  expect(junctionIn(gr, 'j:CS 2000:0').externals).toEqual([{
+    kind: 'or',
+    children: [
+      { kind: 'external', id: 'E 1000', minGrade: 'C' },
+      { kind: 'external', id: 'E 2000', minGrade: 'C' },
+    ],
+  }])
 })
