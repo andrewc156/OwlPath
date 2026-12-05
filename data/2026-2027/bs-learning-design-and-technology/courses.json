@@ -74,10 +74,15 @@
         "major-required"
       ],
       "id": "IS 2200",
-      "notes": [
-        "MATH 1001 or higher"
-      ],
-      "prereqs": "ENGL 1101",
+      "notes": [],
+      "prereqs": {
+        "and": [
+          "ENGL 1101",
+          {
+            "courseOrHigher": "MATH 1001"
+          }
+        ]
+      },
       "title": "Information Systems and Communication"
     },
     {

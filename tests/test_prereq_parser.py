@@ -175,9 +175,12 @@ def test_course_requirements_in_words_still_warn():
 
 # --- batch 3 ---
 
-def test_course_or_higher_is_a_note_not_a_requirement():
+def test_course_or_higher_stays_in_prerequisite_logic():
+    threshold = {"courseOrHigher": "MATH 1001"}
+    assert parse_requirement("MATH 1001 or higher").expr == threshold
     r = parse_requirement("ENGL 1101 and (MATH 1001 or higher)")
-    assert r.expr == C("ENGL 1101") and r.notes == ["MATH 1001 or higher"] and r.warnings == []
+    assert r.expr == {"and": [C("ENGL 1101"), threshold]}
+    assert r.notes == [] and r.warnings == []
 
 
 def test_with_minimum_grade_binds_to_its_course():
