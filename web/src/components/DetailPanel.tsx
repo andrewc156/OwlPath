@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import type { NChoice, NCourse } from '../data/types'
 import { corequisiteGroups } from '../logic/corequisites'
 import { currentStatus, evaluate, passedTerms, type CourseProgress, type Status, type StatusMap } from '../logic/eligibility'
@@ -16,6 +17,7 @@ type Props = {
   status: StatusMap
   onStatus: (id: string, s: CourseProgress) => void
   onClose: () => void
+  closeButtonRef?: Ref<HTMLButtonElement>
 }
 
 const STATUS_OPTIONS: { value: Status; label: string }[] = [
@@ -24,18 +26,18 @@ const STATUS_OPTIONS: { value: Status; label: string }[] = [
   { value: 'complete', label: 'Complete' },
 ]
 
-export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSelectCourse, status, onStatus, onClose }: Props) {
+export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSelectCourse, status, onStatus, onClose, closeButtonRef }: Props) {
   const progress = status[course.id]
   const current = currentStatus(progress)
   const passed = passedTerms(progress)
   const inProgress = current === 'in-progress'
   return (
     <aside className="detail-panel" aria-label={`${course.id} details`}>
-      <button className="close" onClick={onClose} aria-label="Close details">×</button>
+      <button ref={closeButtonRef} className="close" onClick={onClose} aria-label="Close details">×</button>
       <h2>{course.id}</h2>
       <p className="detail-title">{course.title}</p>
       <p className="muted">{course.credits} credit hours</p>
-      <p>{course.description}</p>
+      <p>{course.description.trim() ? course.description : 'No catalog description available.'}</p>
       {choices.map((choice, i) => (
         <ProgramRequirement key={i} choice={choice} id={course.id} lessCommon={lessCommon} onSelectCourse={onSelectCourse} />
       ))}
