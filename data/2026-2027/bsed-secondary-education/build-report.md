@@ -11,10 +11,5 @@ None.
 ## Left out on purpose
 
 - text: One (1) credit hour carried over from Technology, Mathematics, and Sciences.
-- text: Biology Teaching Field:
-- text: Chemistry Teaching Field:
-- text: Mathematics Teaching Field:
-- text: Physics Teaching Field:
-- text: Biology, Chemistry, and Physics Teaching Fields:
 - text: Select 3 credit hours of 3000-4000 level BIOL coursework
 - CHEM 4400

@@ -17,7 +17,7 @@ export function currentStatus(progress?: CourseProgress): Status {
 
 /** A missing key means "not-taken". */
 export type StatusMap = Record<string, CourseProgress>
-export type NodeState = 'complete' | 'in-progress' | 'eligible-now' | 'eligible-next-term' | 'locked'
+export type NodeState = 'complete' | 'in-progress' | 'eligible-now' | 'eligible-next-term' | 'conditional' | 'locked'
 
 /** null is satisfied; external leaves never are. Coreqs and notes are not inputs here. */
 export function evaluate(expr: NExpr | null, status: StatusMap, countInProgress: boolean): boolean {
@@ -40,6 +40,7 @@ export function evaluate(expr: NExpr | null, status: StatusMap, countInProgress:
 export function nodeState(course: NCourse, status: StatusMap): NodeState {
   const own = currentStatus(status[course.id])
   if (own === 'complete' || own === 'in-progress') return own
+  if (course.majorDependentPrereqs) return 'conditional'
   if (evaluate(course.prereqs, status, false)) return 'eligible-now'
   if (evaluate(course.prereqs, status, true)) return 'eligible-next-term'
   return 'locked'

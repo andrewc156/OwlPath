@@ -10,14 +10,6 @@ None.
 
 ## Left out on purpose
 
-- text: Language Arts Teaching Field:
-- text: Mathematics Teaching Field:
-- text: Science Teaching Field:
-- text: Social Studies Teaching Field:
-- text: Language Arts:
-- text: Math:
-- text: Science:
-- text: Social Science:
 - text: Candidates demonstrate knowledge of English language arts subject matter content that specifically includes literature and multimedia texts as well as knowledge of the nature of adolescents as readers.
 - text: Candidates demonstrate knowledge of English language arts subject matter content that specifically includes language and writing as well as knowledge of adolescents as language users.
 - text: Candidates plan instruction and design assessments for reading and the study of literature to promote learning for all students.

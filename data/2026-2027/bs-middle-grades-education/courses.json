@@ -10,7 +10,7 @@
       "credits": "4",
       "description": "Students will learn the history of astronomy up to the Copernican Revolution including Galileo, Kepler, and Newton. They will also explore the workings of modern telescopes and study an overview of the solar system and the search for extra-solar planets. In the lab students will use planetarium simulation software to explore the concepts and methods of observational astronomy.",
       "groups": [
-        "core-field"
+        "conc-science-teaching-field"
       ],
       "id": "ASTR 1000K",
       "notes": [],
@@ -230,7 +230,7 @@
       "credits": "4",
       "description": "This course is a survey of life science topics designed to support middle grades education candidates in achieving the NSTA Middle Grades Content Standards for Life Science. Inquiry laboratory experiences are included in the course. This course is not appropriate for majors other than middle grades education with a science concentration.",
       "groups": [
-        "major-required"
+        "conc-science-teaching-field"
       ],
       "id": "EDSM 3000K",
       "notes": [
@@ -405,7 +405,7 @@
       "credits": "3",
       "description": "This course provides an introduction to teaching English Language Arts (grades 6-12). Through the study of theory and practice, context-based models, and specific applications, students explore the potential of the English Language Arts classroom and investigate the professional roles, relationships, and responsibilities of the English Language Arts teacher. This course is a prerequisite for all other English Education courses and mandatory for admittance to the English Education program.",
       "groups": [
-        "core-field"
+        "conc-language-arts-teaching-field"
       ],
       "id": "ENGL 2271",
       "notes": [],
@@ -419,8 +419,7 @@
       "credits": "3",
       "description": "This course is a survey of classic literature frequently found in the middle grades (6-8) classroom. Through reading, writing, and discussion, students will practice textual analysis, become familiar with literary concepts and terms, and experiment with lesson, unit, project, and assessment design.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-language-arts-teaching-field"
       ],
       "id": "ENGL 2390",
       "notes": [
@@ -436,7 +435,7 @@
       "credits": "3",
       "description": "This course is an exploration of current theories of composition pedagogy in practice at the middle grades level, including a variety of strategies for teaching and assessing writing while dealing with institutional policies (including state standards and high-stakes testing). Students write for a variety of purposes and audiences; analyze traditional and non-traditional writing assignments for their strengths and limitations; and develop effective instructional strategies, materials, and assessments.",
       "groups": [
-        "major-required"
+        "conc-language-arts-teaching-field"
       ],
       "id": "ENGL 3250",
       "notes": [],
@@ -450,7 +449,7 @@
       "credits": "3",
       "description": "This course examines approaches for teaching grammar in the middle grades. Students practice grammatical appropriateness in oral and written communication; develop an understanding of grammatical concepts and constructions; analyze errors in order to develop effective instruction; study structures as a means of promoting syntactic growth and diversity of style in writing; and develop constructive, use-based lessons. This course includes an overview of modern grammars, the history of grammar instruction, and research on grammar instruction.",
       "groups": [
-        "major-required"
+        "conc-language-arts-teaching-field"
       ],
       "id": "ENGL 3270",
       "notes": [],
@@ -464,7 +463,7 @@
       "credits": "3",
       "description": "An introduction to world regions through the context of human geography. The course focuses on basic geographic concepts to analyze social, economic and political issues at local, regional and global scales. Elements of fundamental physical geography will be discussed to illustrate the spatial relationships between the physical environment and human geography.",
       "groups": [
-        "core-field"
+        "conc-social-studies-teaching-field"
       ],
       "id": "GEOG 1130",
       "notes": [],
@@ -478,7 +477,7 @@
       "credits": "3",
       "description": "A geographical survey of Europe and its environs, with emphasis on the tremendous diversity found in both the physical and human geography of the region. Economic, political and cultural geography are examined within the framework of the forces that are rapidly restructuring the landscapes of Eastern and Western Europe.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "GEOG 3312",
       "notes": [],
@@ -492,7 +491,7 @@
       "credits": "3",
       "description": "A thematic approach is applied to analyze human cultures, to examine world cultural regions, to note the spread of cultural traits, to interpret interactions between culture and environment, and to appreciate multiple traits of cultures and cultural landscapes. The five themes of region, diffusion, ecology, integration, and landscape are used to explore historical and contemporary issues of population, agriculture, politics, language, religion, ethnicity, popular culture, and urban spaces. The philosophy of the course is based on the premise that the built environment is a spatial expression of the beliefs, attitudes, and practices of a people.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "GEOG 3340",
       "notes": [],
@@ -506,7 +505,7 @@
       "credits": "3",
       "description": "A spatial survey that focuses on the physical, historical, cultural, and economic forces at work on the African continent, south of the Sahara. Special emphasis is placed on the roles of the natural environment, population geography, historical geography, agriculture, economic development, and other factors that shape the landscapes of Sub-Saharan Africa.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "GEOG 3350",
       "notes": [],
@@ -520,7 +519,7 @@
       "credits": "3",
       "description": "This course is designed as a survey of the physical and cultural geography of the Asian region. Students will be provided with an overview of Asian landform features and climate coupled with a discussion of human interaction with a variety of Asian landscapes in terms of historical, political, economic, religious, and ethnic factors using geographic and cartographic analytical techniques.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "GEOG 3360",
       "notes": [],
@@ -541,7 +540,7 @@
       "credits": "3",
       "description": "This course studies the major physical, cultural and geopolitical sub-regions in Latin America and the Caribbean. In-depth geographic awareness and knowledge of the Latin American and Caribbean region is gained from the study of physical landscapes, natural hazards, economics, historical geography, environmental and resource issues, cultures and societies, urbanization, development, current events, and prospects for the future.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "GEOG 3370",
       "notes": [],
@@ -555,7 +554,7 @@
       "credits": "3",
       "description": "A geographical survey of North America emphasizing the significant diversity found in both the physical and human geography of the region. Past, current and changing locational arrangements of people and resources are examined as they relate to economic, political, urban and cultural geographic perspectives within the framework of the forces that have created the variety of landscapes of the North American continent.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "GEOG 4380",
       "notes": [],
@@ -583,8 +582,7 @@
       "credits": "3",
       "description": "A survey of U.S. History to the post-Civil War period.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 2111",
       "notes": [],
@@ -598,7 +596,7 @@
       "credits": "3",
       "description": "This course is a systematic examination of five centers of civilization in Afro-Eurasia during their defining moments. The course focuses on the historical contexts that gave rise to China\u2019s classical philosophies, India\u2019s transcendental world-view, the Judaeo-Christian-Islamic synthesis, African mythoreligious systems of thought, and Latin-European culture in the West. The course\u2019s content emphasizes cross-cultural influences and connections.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 2206",
       "notes": [],
@@ -622,7 +620,7 @@
       "credits": "3",
       "description": "A consideration of Georgia\u2019s political, economic, social, and cultural development from the colonial period to the present. Topics include the cultures of indigenous peoples, the Spanish in Georgia, the founding of a British colony, the Revolution, Indian removal, antebellum society, the Civil War, Reconstruction, the New South era, the rise and decline of the cotton economy, race relations, and post-World War II prosperity and problems.",
       "groups": [
-        "major-required"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3304",
       "notes": [
@@ -638,7 +636,7 @@
       "credits": "3",
       "description": "A survey of major themes in world history since 1945, this course focuses on sociocultural and intellectual developments in addition to the traditional concerns with political and economic relations. Particular emphasis is given to great power relations, the role of the middle powers, and North-South relations as well as the interactions between Western and non-Western cultures in the context of increasing globalization.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3305",
       "notes": [
@@ -654,7 +652,7 @@
       "credits": "3",
       "description": "Examines the Mesoamerican pre-classic civilizations, the Aztec Empire and the Maya kingdoms, the Spanish conquest and establishment of New Spain, and the independent nation-states of Mexico and Central America. Themes include Spanish colonialism, the Indian struggle for justice, modern nation-state building, and relations with the United States.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3366",
       "notes": [
@@ -670,7 +668,7 @@
       "credits": "3",
       "description": "A study of Brazil, to include the Native American period, Portuguese colonialism, the Empire of Brazil, and Brazil in the 20th century. Major themes are sugar and slavery, boom and bust economic cycles, the formation of the Brazilian social identity, Brazil and the Amazon, and Brazil\u2019s place in the contemporary global world.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3367",
       "notes": [
@@ -686,7 +684,7 @@
       "credits": "3",
       "description": "This course emphasizes how Hindu, Buddhist, Islamic, and other traditional cultures combined with British colonial rule and other modernizing influences to produce the India of today. Some attention is also given to peripheral areas, particularly Pakistan and Bangladesh.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3373",
       "notes": [
@@ -702,7 +700,7 @@
       "credits": "3",
       "description": "This course provides a basic survey of the major political, economic, social, cultural and intellectual developments of China since 1600. The course emphasizes how traditional cultures, outside influences, and modernizing forces have interacted to produce the China of today.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3374",
       "notes": [
@@ -718,7 +716,7 @@
       "credits": "3",
       "description": "This course analyzes the history of North Africa and the Middle East since the emergence of Islam. Its major themes include the rise of Berber-Arab/Islamic civilization, the historical ties between North Africa and the Middle East, and the impact of Ottoman rule. Consideration of the 20th century includes European imperialism, the advent of military rule, the establishment of Israel, Arab-Israeli wars and the search for peace, pan-Arabism and the independence movement in Maghrib, petroleum and international politics, the rise of Muslim fundamentalism, and the problems of economic development and modernization are all important themes in the course.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3382",
       "notes": [
@@ -734,7 +732,7 @@
       "credits": "3",
       "description": "A history of West Africa from the earliest times to the present. The course emphasizes cultural continuities and changes, trade and cultural ties with North Africa, and contemporary challenges of economic development and nation building in the region. It examines important themes like village, urban, and community life; the formation of mini and mega states such as Ghana, Mali, and Songhai empires; the creation of trans-Saharan and trans-Atlantic trade networks; traditional religion, Islam, and Christianity; European colonialism and African resistances; and decolonization.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3391",
       "notes": [
@@ -750,7 +748,7 @@
       "credits": "3",
       "description": "A history of Southern, Eastern, and Central Africa from the earliest times to the present. The course emphasizes continuities and changes in African culture, African participation in Indian Ocean and Middle Eastern trade networks, and the impact of European colonization. It examines important themes like Bantu migration and state formation in Central Africa; the emergence of the Ethiopian kingdom; the impact of the Zulu Mfecane; Swahili culture and Omani rule in East Africa; Dutch settlement and the development of apartheid; and the achievement of Black majority rule in South Africa.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 3392",
       "notes": [
@@ -766,7 +764,7 @@
       "credits": "3",
       "description": "This course is a survey of major themes in African cultural history from the earliest times to the beginning of European colonialism. The course introduces students to the peoples, societies, and cultures of the continent and emphasizes dominant themes such as cultural unity and diversity, empire and civilization, kinship and family, ethnic and nation building, Islam and traditional religions, indigenous institutions, slavery, and sociopolitical transformations before European colonialism.",
       "groups": [
-        "major-elective"
+        "conc-social-studies-teaching-field"
       ],
       "id": "HIST 4391",
       "notes": [
@@ -836,8 +834,7 @@
       "credits": "3",
       "description": "Physical Science defines science, examines how science is done, and develops an understanding of fundamental concepts in astronomy, chemistry and physics. Laboratory experiences will emphasize experimental design, data analysis, and inquiry methods. This course is intended for early grades education majors. Cannot be used for credit towards a degree in Biology programs.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-science-teaching-field"
       ],
       "id": "ISCI 2002",
       "notes": [
@@ -869,7 +866,7 @@
       "credits": "3",
       "description": "Because language study is a key component of the English/Language Arts classroom, this course focuses on specific linguistic aspects of the English language (e.g., morphology, stylistics, discourse, etc.), grammar in context, language variation in life and literature, and sociolinguistic implications of teaching English. There is a strong focus on methodology, such as examining pedagogical stances and creating lesson plans.",
       "groups": [
-        "major-required"
+        "conc-language-arts-teaching-field"
       ],
       "id": "LING 3025",
       "notes": [],
@@ -883,7 +880,7 @@
       "credits": "3",
       "description": "This course is a study of real numbers, functions, and calculus with the dual objectives of developing understanding of these topics and the pedagogy of teaching mathematics in contemporary middle schools. Concepts and definitions, proofs, precision and rigor of language, accurate representations and connections within/between mathematics and other subjects as applied to pedagogy and teaching in the middle school will be emphasized. This course does not count as credit for Secondary Education or Mathematics Majors.",
       "groups": [
-        "core-field"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 1190",
       "notes": [
@@ -901,8 +898,7 @@
       "credits": "3",
       "description": "This course is specifically designed to introduce students to the study of mathematics from a mathematical systems approach. A mathematical system consisting of undefined terms, axioms and theorems will be studied. The major emphasis of this class will be on the development of skills in communicating and justifying mathematical ideas and conclusions. Mathematical systems studied will vary according to the instructor and may be chosen from sets, number systems and/or geometry.",
       "groups": [
-        "core-field",
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 2390",
       "notes": [
@@ -920,7 +916,7 @@
       "credits": "3",
       "description": "This course is designed for the preservice teacher of mathematics for adolescents. Content strands to be explored include number and operation, algebra, and measurement. The process standards of communication, connections, problem solving, reasoning and proof, and representation will be emphasized. Appropriate use of manipulatives, calculators, and software will be integrated in course materials.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 3295",
       "notes": [],
@@ -951,7 +947,7 @@
       "credits": "3",
       "description": "This course is designed to prepare prospective 5-8 teachers and 6-12 teachers to become effective facilitators in teaching geometry. This course develops geometry as an axiomatic mathematical system and approaches it from synthetic, transformational, and algebraic perspectives (including higher dimensions). Various geometries are studied including finite, infinite, projective, Euclidean and Non-Euclidean.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 3395",
       "notes": [],
@@ -972,7 +968,7 @@
       "credits": "3",
       "description": "Students\u2019 understanding of the mathematics taught in middle school and the first few years of high school will be deepened and broadened through the study of key topics including algebra, linear functions, exponential functions, quadratic functions, number theory, discrete mathematics, and mathematical modeling. This course is designed so that students can revisit key ideas in school mathematics, bringing with them the skills and understandings of college course work in mathematics, deepening and broadening their understanding, and connecting more advanced ideas to the topics they will teach in middle school and high school.",
       "groups": [
-        "major-required"
+        "conc-mathematics-teaching-field"
       ],
       "id": "MAED 3495",
       "notes": [],
@@ -1012,7 +1008,7 @@
       "credits": "4",
       "description": "An introduction to basic earth science concepts and methodology (including geology, meteorology, and oceanography) will be covered. Special emphasis will be placed on dynamic Earth processes (plate tectonics, earthquakes, volcanism, climate, etc.) and their effects on the structure and composition of the landforms, oceans, atmosphere, and organisms. The lab component includes hands-on evaluation of a collection of Igneous, Metamorphic and Sedimentary rocks, topographic map analyses, spectral imaging and remote sensing, and modeling weather related phenomena.",
       "groups": [
-        "major-required"
+        "conc-science-teaching-field"
       ],
       "id": "SCI 3360",
       "notes": [
@@ -1027,16 +1023,33 @@
     "filters": [
       {
         "groups": [
-          "core-field",
           "major-required"
         ],
         "label": "Required courses"
       },
       {
         "groups": [
-          "major-elective"
+          "conc-language-arts-teaching-field"
         ],
-        "label": "Electives"
+        "label": "Language Arts Teaching Field"
+      },
+      {
+        "groups": [
+          "conc-mathematics-teaching-field"
+        ],
+        "label": "Mathematics Teaching Field"
+      },
+      {
+        "groups": [
+          "conc-science-teaching-field"
+        ],
+        "label": "Science Teaching Field"
+      },
+      {
+        "groups": [
+          "conc-social-studies-teaching-field"
+        ],
+        "label": "Social Studies Teaching Field"
       }
     ],
     "id": "bs-middle-grades-education",

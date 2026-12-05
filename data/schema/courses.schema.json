@@ -81,6 +81,7 @@
         },
         "prereqs": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/logic" }] },
         "coreqs": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/logic" }] },
+        "majorDependentPrereqs": { "type": "boolean" },
         "notes": { "type": "array", "items": { "type": "string" } }
       }
     }
