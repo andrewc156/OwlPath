@@ -97,17 +97,20 @@ export function checkPrograms(dataRoot) {
 
   // majors.json drives the dropdown; it must list exactly the majors that ship.
   if (ok) {
-    let listed = null
+    let listed
     try {
       listed = JSON.parse(readFileSync(new URL('majors.json', dataRoot), 'utf8'))
     } catch (err) {
       refuse(`majors.json is missing or unreadable (${err.message}); rebuild with the pipeline`)
+      return { ok, messages }
     }
-    if (listed) {
+    if (!Array.isArray(listed) || listed.length === 0) {
+      refuse('majors.json must be a non-empty array; rebuild with the pipeline')
+    } else {
       const byId = (a, b) => (a.id < b.id ? -1 : 1)
       const want = [...shipped].sort(byId)
       // Each entry also names the picker's college group, which comes from the catalog snapshot.
-      const named = Array.isArray(listed) && listed.every((m) => typeof m?.college === 'string' && m.college.trim() !== '')
+      const named = listed.every((m) => typeof m?.college === 'string' && m.college.trim() !== '')
       const got = named ? listed.map(({ college, ...rest }) => rest).sort(byId) : null
       if (!got || !isDeepStrictEqual(got, want)) refuse('majors.json is out of date; rebuild with the pipeline')
     }
