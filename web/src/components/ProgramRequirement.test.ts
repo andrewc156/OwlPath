@@ -2,12 +2,12 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
-import { loadMajor } from '../data/dataset'
+import { catalogFixture } from '../../scripts/catalogFixture'
 import { choicesForCourse } from '../logic/choices'
 import { DetailPanel } from './DetailPanel'
 
-test.each(['ARED', 'ECE'])('the %s practicum panel keeps each clinical sequence together', async (field) => {
-  const dataset = await loadMajor('mat-teaching')
+test.each(['ARED', 'ECE'])('the %s practicum panel keeps each clinical sequence together', (field) => {
+  const dataset = catalogFixture('mat-teaching')
   const id = `${field} 6660`
   const html = renderToStaticMarkup(createElement(DetailPanel, {
     course: dataset.byId.get(id)!,

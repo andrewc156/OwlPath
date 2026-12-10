@@ -16,13 +16,20 @@ function store(init: Record<string, string> = {}): Storage {
 }
 const throwing = { getItem() { throw new Error('denied') }, setItem() { throw new Error('denied') } } as unknown as Storage
 
-test('url beats storage', () => expect(resolveMajor('?major=bs-dsa', store({ [MAJOR_KEY]: 'bs-cs' }), IDS)).toBe('bs-dsa'))
-test('storage used when url absent', () => expect(resolveMajor('', store({ [MAJOR_KEY]: 'bs-dsa' }), IDS)).toBe('bs-dsa'))
-test('unknown url and stored ids fall back to first', () =>
-  expect(resolveMajor('?major=bs-ee', store({ [MAJOR_KEY]: 'gone' }), IDS)).toBe('bs-cs'))
+test('url beats storage', () => expect(resolveMajor('?major=bs-dsa', store({ [MAJOR_KEY]: 'bs-cs' }), IDS)).toEqual({ major: 'bs-dsa' }))
+test('storage used when url absent', () => expect(resolveMajor('', store({ [MAJOR_KEY]: 'bs-dsa' }), IDS)).toEqual({ major: 'bs-dsa' }))
+test('a link outside CCSE opens the saved CCSE major when available', () => {
+  expect(resolveMajor('?major=bba-accounting', store({ [MAJOR_KEY]: 'bs-dsa' }), IDS))
+    .toEqual({ major: 'bs-dsa', unavailableChoice: 'link' })
+})
+test('a saved major outside CCSE survives opening the default map', () => {
+  const storage = store({ [MAJOR_KEY]: 'bba-accounting' })
+  expect(resolveMajor('', storage, IDS)).toEqual({ major: 'bs-cs', unavailableChoice: 'saved' })
+  expect(storage.getItem(MAJOR_KEY)).toBe('bba-accounting')
+})
 test('throwing or missing storage falls back', () => {
-  expect(resolveMajor('', throwing, IDS)).toBe('bs-cs')
-  expect(resolveMajor('', null, IDS)).toBe('bs-cs')
+  expect(resolveMajor('', throwing, IDS)).toEqual({ major: 'bs-cs' })
+  expect(resolveMajor('', null, IDS)).toEqual({ major: 'bs-cs' })
 })
 test('saveMajor persists and never throws', () => {
   const s = store()
@@ -33,9 +40,9 @@ test('saveMajor persists and never throws', () => {
 test('majorUrl keeps other params', () =>
   expect(majorUrl('https://x/OwlPath/?a=1', 'bs-dsa')).toBe('https://x/OwlPath/?a=1&major=bs-dsa'))
 test('an unknown or held major falls back to bs-cs, wherever it is in the list', () => {
-  expect(resolveMajor('?major=held-x', null, ['ms-dsa', 'bs-cs'])).toBe('bs-cs')
-  expect(resolveMajor('', store({ [MAJOR_KEY]: 'gone' }), ['ms-dsa', 'bs-cs'])).toBe('bs-cs')
-  expect(resolveMajor('', null, ['ms-dsa', 'bs-dsa'])).toBe('ms-dsa')
+  expect(resolveMajor('?major=held-x', null, ['ms-dsa', 'bs-cs'])).toEqual({ major: 'bs-cs', unavailableChoice: 'link' })
+  expect(resolveMajor('', store({ [MAJOR_KEY]: 'gone' }), ['ms-dsa', 'bs-cs'])).toEqual({ major: 'bs-cs', unavailableChoice: 'saved' })
+  expect(resolveMajor('', null, ['ms-dsa', 'bs-dsa'])).toEqual({ major: 'ms-dsa' })
 })
 
 // Retry after a failed load reloads the page (a deploy may have replaced the major's chunk), so the major must be
@@ -56,7 +63,7 @@ test('reloadToMajor saves the major in the URL and storage, then reloads into it
   const s = store({ [MAJOR_KEY]: 'bs-cs' })
   let reopened = ''
   const { page, calls } = fakePage('https://x/OwlPath/?a=1', (href) => {
-    reopened = resolveMajor(new URL(href).search, s, ['bs-cs', 'ms-dsa'])
+    reopened = resolveMajor(new URL(href).search, s, ['bs-cs', 'ms-dsa']).major
   })
   reloadToMajor('ms-dsa', page, s)
   expect(calls).toEqual(['replaceState', 'reload'])

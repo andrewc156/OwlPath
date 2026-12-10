@@ -1,6 +1,6 @@
 # OwlPath
 
-An interactive prerequisite map for every degree program at Kennesaw State University.
+An interactive prerequisite map for students in Kennesaw State University's College of Computing and Software Engineering (CCSE).
 
 Pick a course to see what it requires and what it unlocks. Mark courses as complete or in progress, and OwlPath shows what you can take now and what opens up next term.
 
@@ -10,7 +10,7 @@ OwlPath is inspired by GradGT, Georgia Tech's prerequisite chart, but built inde
 
 ## Majors covered
 
-Every degree program (bachelor's, master's, specialist and doctoral) in the 2026–27 undergraduate and graduate catalogs. Search for one in the dropdown. Minors, certificates and endorsements aren't included.
+Search the major picker for an undergraduate or graduate CCSE degree from the 2026–27 catalogs. OwlPath currently focuses on CCSE so course-map reviews can concentrate on one college.
 
 - **Checked** majors were reviewed by a person against the catalog: BS in Computer Science (`bs-cs`), BS in Data Science and Analytics (`bs-dsa`) and MS in Data Science and Analytics (`ms-dsa`).
 - **Not yet checked** majors are built automatically from the catalog and nobody has reviewed them. They carry a "not yet checked" tag, and the map says so. Requirements can be missed or misread, so confirm with the catalog and your advisor. A program the automatic build can't read cleanly isn't published until someone fixes it.
@@ -38,7 +38,7 @@ data/
       undergraduate/  crawled catalog snapshot (courses, programs) and the level's shared overrides.json
       graduate/       the same for the graduate catalog
     <major>/        per major: program.json, courses.json, reports
-    majors.json     the dropdown list
+    majors.json     index of available maps across all colleges
     STATUS.md       which majors are checked, auto-built or held
 web/                React + Vite + TypeScript app (React Flow + dagre)
 docs/               spec, design docs and build plans
@@ -56,7 +56,7 @@ npm test             # run the Vitest tests
 npm run build        # typecheck and build for production
 ```
 
-`npm run build` ships checked majors and auto-built majors that built cleanly, and holds the rest. It refuses if a checked major is held, a `courses.json` is the sample or invalid, or `majors.json` is out of date. For a local preview against whatever data is present, use `npm run build:sample`.
+`npm run build` validates the catalog data and bundles the available CCSE maps. It refuses if a checked major is held, a `courses.json` is the sample or invalid, or `majors.json` is out of date. For a local preview against whatever data is present, use `npm run build:sample`.
 
 ## Building the course data
 
@@ -71,7 +71,7 @@ python3.13 -m venv .venv
 .venv/bin/python -m owlpath_pipeline.banner bs-cs          # Banner cross-check
 ```
 
-Course data comes from a snapshot of the whole catalog, committed under `data/<year>/catalog/<level>/`. To refresh it, install the optional browser extra and run the crawler:
+Course data comes from a snapshot of the whole catalog, committed under `data/<year>/catalog/<level>/`. The repository retains program data for all colleges. To refresh the snapshot, install the optional browser extra and run the crawler:
 
 ```sh
 .venv/bin/pip install -e '.[dev,crawl]' && .venv/bin/playwright install chromium
@@ -86,7 +86,7 @@ See `docs/` for the full spec and design, including how to add a major.
 
 ## Deployment
 
-Every push to `main` runs the pipeline and web tests, then deploys `web/dist` to GitHub Pages. The build ships checked majors and auto-built ones that built cleanly, and holds the rest. A deploy can also be started by hand from Actions → "Deploy web app to GitHub Pages".
+Every push to `main` runs the pipeline and web tests, then deploys `web/dist` to GitHub Pages. A deploy can also be started by hand from Actions → "Deploy web app to GitHub Pages".
 
 ## License
 

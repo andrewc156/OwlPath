@@ -143,7 +143,7 @@ body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -app
 .major-option[aria-selected="true"] { font-weight: 600; }
 .major-tag { flex: none; font-size: 12px; color: var(--muted); }
 .major-empty { padding: 6px 8px; color: var(--muted); }
-.auto-built-note { margin: 0; padding: 6px 16px; font-size: 13px; background: var(--surface); border-bottom: 1px solid var(--border); color: var(--text); }
+.major-notice { margin: 0; padding: 6px 16px; font-size: 13px; background: var(--surface); border-bottom: 1px solid var(--border); color: var(--text); }
 .load-state { align-items: center; justify-content: center; color: var(--muted); }
 .load-state button { font: inherit; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; }
 .reset-button { cursor: pointer; }

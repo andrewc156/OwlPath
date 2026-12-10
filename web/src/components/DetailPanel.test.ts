@@ -2,7 +2,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
-import { loadMajor } from '../data/dataset'
+import { catalogFixture } from '../../scripts/catalogFixture'
 import type { NCourse, NLeaf } from '../data/types'
 import type { StatusMap } from '../logic/eligibility'
 import { sample } from '../logic/testSample'
@@ -17,8 +17,8 @@ function corequisiteItems(course: NCourse, status: StatusMap) {
   return Array.from(panel.querySelectorAll('.coreq-list li'), (item) => item.textContent)
 }
 
-test('CHEM 1211 has one math corequisite group satisfied by any tracked option', async () => {
-  const course = (await loadMajor('bs-chemistry')).byId.get('CHEM 1211')!
+test('CHEM 1211 has one math corequisite group satisfied by any tracked option', () => {
+  const course = catalogFixture('bs-chemistry').byId.get('CHEM 1211')!
   const options = 'MATH 1111 or MATH 1113 or MATH 1190 or MATH 1179 (outside program) or MATH 2202'
   expect(corequisiteItems(course, {})).toEqual([`○ ${options} (unverified)`])
   expect(corequisiteItems(course, { 'MATH 1113': 'in-progress' })).toEqual([`✓ ${options} (met)`])
@@ -49,8 +49,8 @@ test('a corequisite option made of two courses requires both courses', () => {
 test.each([
   ['bs-interdisciplinary-studies', 'ISD 4497'],
   ['bsed-secondary-education', 'MAED 4424'],
-])('the %s panel shows a fallback and catalog link for %s', async (major, id) => {
-  const dataset = await loadMajor(major)
+])('the %s panel shows a fallback and catalog link for %s', (major, id) => {
+  const dataset = catalogFixture(major)
   const course = dataset.byId.get(id)!
   const html = renderToStaticMarkup(createElement(DetailPanel, {
     course: { ...course, description: '' },
