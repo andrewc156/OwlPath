@@ -4,8 +4,8 @@ import type { Graph } from './graph'
 export type Point = { x: number; y: number }
 export type Positions = Map<string, Point>
 /**
- * Bend points for each prereq edge, keyed `source->target`, without the two end points: straight out of the
- * source's column, through dagre's points, and straight into the target's column.
+ * Bend points for each edge, keyed `source->target`, without the two end points: straight out of the
+ * source's column, through the gaps, and straight into the target's column.
  */
 export type Routes = Map<string, Point[]>
 export type Layout = { positions: Positions; routes: Routes }
@@ -15,9 +15,36 @@ export const JUNCTION_SIZE = { width: 44, height: 20 }
 
 export const routeKey = (source: string, target: string) => `${source}->${target}`
 
+type Column = { x: number; halfWidth: number; occupied: { top: number; bottom: number }[] }
+
+/** Route between the right source handle and left target handle after dagre has placed the nodes. */
+function coreqRoute(source: Point, target: Point, columns: Column[], from: Column, to: Column): Point[] {
+  // The gutters are inside dagre's 120px rank gaps. They leave room to turn back around a column
+  // when the target is beside or to the left of the source.
+  const start = { x: from.x + from.halfWidth + 24, y: source.y }
+  const end = { x: to.x - to.halfWidth - 24, y: target.y }
+  const forward = start.x < end.x
+  const crossed = columns.filter(({ x }) => x > Math.min(start.x, end.x) && x < Math.max(start.x, end.x))
+  if (!forward) crossed.reverse()
+
+  const points = [start]
+  for (const col of crossed) {
+    const fraction = (col.x - start.x) / (end.x - start.x)
+    const desired = start.y + fraction * (end.y - start.y)
+    // Use the closest clear height to the direct line. The 8px clearance on each side fits
+    // inside the 24px minimum vertical separation of two nodes in a rank.
+    const block = col.occupied.find(({ top, bottom }) => top < desired && desired < bottom)
+    let y = desired
+    if (block) y = desired - block.top < block.bottom - desired ? block.top : block.bottom
+    const half = forward ? col.halfWidth : -col.halfWidth
+    points.push({ x: col.x - half, y }, { x: col.x + half, y })
+  }
+  return [...points, end]
+}
+
 /**
  * Left-to-right dagre layout over prereq edges only; coreqs would add cycles. Positions are top-left corners.
- * Routes keep dagre's bend points, which pass through the gaps between courses, so an edge drawn through them
+ * Prerequisite routes keep dagre's bend points, which pass through the gaps between courses, so an edge drawn through them
  * never crosses a course it doesn't connect to.
  * `rankLike` maps a course to one it should sit beside (a less common option to its usual one): it gets that
  * course's incoming edges too, so it lands in the same column instead of drifting to the far left.
@@ -42,28 +69,37 @@ export function layoutGraph(graph: Graph, rankLike: Map<string, string> = new Ma
   }
   // Nodes in one rank share a centre x. A junction is narrower than the courses beside it, so an edge that
   // bent right at the junction could clip a course above or below it: leave and enter at the column's edge.
-  const halfWidth = new Map<number, number>()
+  const byX = new Map<number, Column>()
   for (const n of graph.nodes) {
-    const { x, width } = g.node(n.id)
-    halfWidth.set(Math.round(x), Math.max(halfWidth.get(Math.round(x)) ?? 0, width / 2))
+    const { x, y, width, height } = g.node(n.id)
+    const key = Math.round(x)
+    const col: Column = byX.get(key) ?? { x, halfWidth: 0, occupied: [] }
+    col.halfWidth = Math.max(col.halfWidth, width / 2)
+    col.occupied.push({ top: y - height / 2 - 8, bottom: y + height / 2 + 8 })
+    byX.set(key, col)
   }
-  const columnHalf = (x: number) => halfWidth.get(Math.round(x))
+  const column = (x: number) => byX.get(Math.round(x))
+  const columns = [...byX.values()].sort((a, b) => a.x - b.x)
   const routes: Routes = new Map()
   for (const e of graph.edges) {
-    if (e.kind !== 'prereq') continue
     const s = g.node(e.source), t = g.node(e.target)
+    // If both relationships share endpoints, the prereq route already clears the nodes.
+    if (e.kind === 'coreq' && !g.hasEdge(e.source, e.target)) {
+      routes.set(routeKey(e.source, e.target), coreqRoute(s, t, columns, column(s.x)!, column(t.x)!))
+      continue
+    }
     const bends: Point[] = (g.edge(e.source, e.target)?.points ?? []).slice(1, -1)
     // A bend inside a column of nodes (a dagre dummy node) becomes a straight run across that column at the
     // height dagre kept free, so the edge only changes height in the gaps between columns, where no node is.
     // Bends in a gap are dropped: the gap is empty, and one curve across it is smoother than two.
     const across = bends.flatMap(({ x, y }) => {
-      const half = columnHalf(x)
+      const half = column(x)?.halfWidth
       return half === undefined ? [] : [{ x: x - half, y }, { x: x + half, y }]
     })
     routes.set(routeKey(e.source, e.target), [
-      { x: s.x + (columnHalf(s.x) ?? s.width / 2), y: s.y },
+      { x: s.x + column(s.x)!.halfWidth, y: s.y },
       ...across,
-      { x: t.x - (columnHalf(t.x) ?? t.width / 2), y: t.y },
+      { x: t.x - column(t.x)!.halfWidth, y: t.y },
     ])
   }
   return { positions, routes }
