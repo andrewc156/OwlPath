@@ -16,7 +16,7 @@ import { filterSet, highlightSets } from './logic/highlight'
 import { fetchMajor, type LoadState } from './logic/majorLoad'
 import { programView, switchMajor, type MajorState } from './logic/programView'
 import type { ViewCtx } from './logic/view'
-import { majorUrl, reloadToMajor, resolveMajor, saveMajor } from './state/major'
+import { majorUrl, reloadToMajor, resolveMajor, saveMajor, type ResolvedMajor } from './state/major'
 import { useStatus } from './state/status'
 
 // The first load carries only the list of majors; a major's data loads when it's picked, and each
@@ -35,8 +35,8 @@ function browserStorage(): Storage | null {
 export default function App() {
   const main = useRef<HTMLElement>(null)
   const [status, setStatus, resetStatus] = useStatus()
-  const [view, setView] = useState<MajorState>(() => ({
-    major: resolveMajor(window.location.search, browserStorage(), majorIds),
+  const [view, setView] = useState<MajorState & ResolvedMajor>(() => ({
+    ...resolveMajor(window.location.search, browserStorage(), majorIds),
     selected: null, filter: null, focus: null,
   }))
   const entry = majors.find((m) => m.id === view.major) ?? majors[0]
@@ -51,9 +51,14 @@ export default function App() {
   }, [entry.id])
 
   const changeMajor = (id: string) => {
+    if (id === view.major && !view.unavailableChoice) return
     saveMajor(browserStorage(), id)
     window.history.replaceState(null, '', majorUrl(window.location.href, id))
     setView((v) => switchMajor(v, id))
+  }
+  const retryMajor = () => {
+    if (view.unavailableChoice) window.location.reload()
+    else reloadToMajor(entry.id, window, browserStorage())
   }
   const setSelected = (id: string | null) => setView((v) => ({ ...v, selected: id }))
   const setFilter = (i: number | null) => setView((v) => ({ ...v, filter: i }))
@@ -77,6 +82,12 @@ export default function App() {
         <ResetButton disabled={Object.keys(status).length === 0} onReset={resetStatus} />
       </header>
       <main className="app-content" ref={main} tabIndex={-1}>
+        {view.unavailableChoice && (
+          <p className="major-notice" role="status">
+            {view.unavailableChoice === 'link' ? 'The major in this link' : 'Your saved major'} is unavailable.
+            OwlPath currently covers CCSE majors. Showing {entry.name}.
+          </p>
+        )}
         <AutoBuiltNote checked={entry.checked} />
         {dataset ? (
           <LoadedMajor dataset={dataset} view={view} status={status} setStatus={setStatus}
@@ -86,7 +97,7 @@ export default function App() {
             <p>
               <span role="status">{load.status === 'error' ? "Couldn't load this major." : `Loading ${entry.name}…`}</span>
               {load.status === 'error' && (
-                <>{' '}<button type="button" onClick={() => reloadToMajor(entry.id, window, browserStorage())}>Retry</button></>
+                <>{' '}<button type="button" onClick={retryMajor}>Retry</button></>
               )}
             </p>
           </div>

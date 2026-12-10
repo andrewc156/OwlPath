@@ -1,24 +1,28 @@
-// All-majors design §6: the first load carries only the list of majors, and a major's course data loads when it's
-// picked, so the first load doesn't grow as majors are added. These checks read the app's source: no browser.
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
+import { build } from 'vite'
 import { expect, test } from 'vitest'
 
-const src = new URL('../src/', import.meta.url)
-const read = (file: string) => readFileSync(new URL(file, src), 'utf8')
+test('the production bundle contains one lazy course map per indexed CCSE major', async () => {
+  const catalog: { id: string; college: string }[] = JSON.parse(readFileSync(
+    new URL('../../data/2026-2027/majors.json', import.meta.url), 'utf8'))
+  const expected = catalog.filter((m) => m.college === 'College of Computing and Software Engineering')
+    .map((m) => m.id).sort()
+  expect(expected).toContain('bs-cs')
 
-test('the one courses.json glob is lazy, so each major is its own chunk', () => {
-  const globs = [...read('data/dataset.ts').matchAll(
-    /import\.meta\.glob(?:<[^>]*>)?\(\s*(['"])([^'"]+)\1\s*(?:,\s*(\{[^}]*\}))?\s*\)/g)]
-  const courses = globs.filter((m) => m[2].endsWith('/courses.json'))
-  expect(courses.map((m) => m[2])).toEqual(['../../../data/2026-2027/*/courses.json'])
-  expect(courses[0][3] ?? '').not.toMatch(/eager/)
-})
-
-test('no app module imports a courses.json directly', () => {
-  const files = (readdirSync(src, { recursive: true }) as string[])
-    .filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f))
-  expect(files).toContain('data/dataset.ts')
-  for (const f of files) {
-    expect(read(f), f).not.toMatch(/(?:from\s*|import\s*\(\s*)['"][^'"]*courses\.json['"]/)
+  const result = await build({ logLevel: 'silent', build: { write: false } })
+  if (!('output' in result)) throw new Error('Expected a single app build')
+  const chunks = result.output.filter((output) => output.type === 'chunk')
+  const staticImports = new Set(chunks.flatMap((chunk) => chunk.imports))
+  const bundled: string[] = []
+  for (const chunk of chunks) {
+    for (const id of chunk.moduleIds) {
+      const match = id.match(/\/([^/]+)\/courses\.json$/)
+      if (!match) continue
+      expect(chunk.isDynamicEntry, id).toBe(true)
+      expect(chunk.facadeModuleId).toBe(id)
+      expect(staticImports.has(chunk.fileName), id).toBe(false)
+      bundled.push(match[1])
+    }
   }
-})
+  expect(bundled.sort()).toEqual(expected)
+}, 30_000)

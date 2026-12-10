@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { catalogFixture } from '../../scripts/catalogFixture'
 import { loadMajor } from '../data/dataset'
 import { describeLogic } from './describe'
 import { nodeState, type StatusMap } from './eligibility'
@@ -26,8 +27,8 @@ test('AI 3642 in Computer Science counts AI 2000 progress from another major', a
   expect(nodeState(course, { 'AI 2000': { passedTerms: 1, inProgress: false } })).toBe('eligible-now')
 })
 
-test('EDMG 4660 requires EDMG 4650 and any two distinct teaching methods courses', async () => {
-  const major = await loadMajor('bs-middle-grades-education')
+test('EDMG 4660 requires EDMG 4650 and any two distinct teaching methods courses', () => {
+  const major = catalogFixture('bs-middle-grades-education')
   const course = major.byId.get('EDMG 4660')!
   const methods = ['EDMG 4401', 'EDMG 4402', 'EDMG 4403', 'EDMG 4404']
   const clinical: StatusMap = { 'EDMG 4650': 'complete' }
@@ -43,8 +44,8 @@ test('EDMG 4660 requires EDMG 4650 and any two distinct teaching methods courses
     }
   }
 })
-test.each(['bm-music', 'bm-music-education'])('MUAP 3101 requires four passed semesters in %s', async (id) => {
-  const major = await loadMajor(id)
+test.each(['bm-music', 'bm-music-education'])('MUAP 3101 requires four passed semesters in %s', (id) => {
+  const major = catalogFixture(id)
   const course = major.byId.get('MUAP 3101')!
   expect(major.requiredTerms.get('MUAP 2101')).toBe(4)
   expect(nodeState(course, { 'MUAP 2101': 'complete' })).toBe('locked')
@@ -56,8 +57,8 @@ test.each(['bm-music', 'bm-music-education'])('MUAP 3101 requires four passed se
   }
 })
 
-test('ECON 2106 shows its math prerequisite and stays conditional without MATH 1001', async () => {
-  const major = await loadMajor('ba-asian-studies')
+test('ECON 2106 shows its math prerequisite and stays conditional without MATH 1001', () => {
+  const major = catalogFixture('ba-asian-studies')
   const course = major.byId.get('ECON 2106')!
 
   expect(describeLogic(course.prereqs)).toBe('MATH 1001 or higher')
@@ -68,8 +69,8 @@ test('ECON 2106 shows its math prerequisite and stays conditional without MATH 1
   expect(nodeState(course, { 'ECON 2106': 'complete' })).toBe('complete')
 })
 
-test('IS 2200 also requires ENGL 1101 before the math rule can make eligibility conditional', async () => {
-  const major = await loadMajor('bba-information-systems')
+test('IS 2200 also requires ENGL 1101 before the math rule can make eligibility conditional', () => {
+  const major = catalogFixture('bba-information-systems')
   const course = major.byId.get('IS 2200')!
 
   expect(nodeState(course, {})).toBe('locked')

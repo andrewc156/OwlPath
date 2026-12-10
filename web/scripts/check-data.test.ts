@@ -72,7 +72,7 @@ test('no program folders is refused', () => {
   expect(checkPrograms(root({})).ok).toBe(false)
 })
 
-test('a courses.json without program.json is refused, since the app would bundle it unchecked', () => {
+test('a courses.json without program.json is refused, because every catalog dataset needs a program definition', () => {
   const r = checkPrograms(root({ 'bs-cs': real('bs-cs'), tmp: real('tmp') }, { programJson: { tmp: null } }))
   expect(r.ok).toBe(false)
   expect(r.messages.join('\n')).toMatch(/tmp.*program\.json/)
@@ -100,7 +100,7 @@ test('courses.json must be rebuilt after lessCommon changes', () => {
 
 test('the app bundles the same data folder the guard checks', () => {
   const year = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8').match(/data\/(\d{4}-\d{4})\//g)
-  const app = year('../src/data/dataset.ts')
+  const app = year('../vite.config.ts')
   const guard = year('./check-data.mjs')
   expect(app).not.toBeNull()
   expect(new Set(app)).toEqual(new Set(guard))

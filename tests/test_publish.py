@@ -189,6 +189,14 @@ def test_majors_index_lists_only_shipped_majors(tmp_path):
         {"id": "bs-bb", "name": "Beta", "level": "undergraduate", "checked": False, "college": "Other programs"}]
 
 
+def test_committed_index_uses_catalog_colleges():
+    colleges = pub.program_colleges(config.DATA_DIR)
+    for entry in json.loads((config.DATA_DIR / "majors.json").read_text()):
+        mid = entry["id"]
+        spec = json.loads((config.DATA_DIR / mid / "program.json").read_text())
+        assert entry["college"] == pub.program_college(spec, mid, colleges), mid
+
+
 def test_majors_index_names_each_drafted_major_by_its_college(tmp_path):
     p = page(1, "Alpha Studies, B.S.", [sec("Major Requirements", "AA 1000")])
     write_snapshot(tmp_path, [{**p, "college": "Michael J. Coles College of Business"}])

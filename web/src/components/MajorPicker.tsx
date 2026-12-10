@@ -35,7 +35,7 @@ export function MajorPicker({ majors, value, onChange }: Props) {
   }, [activeId])
 
   const close = () => { setOpen(false); setQuery('') }
-  const choose = (id: string) => { close(); if (id !== value) onChange(id) }
+  const choose = (id: string) => { close(); onChange(id) }
   const toggle = (key: string) => setExpanded((s) => {
     const next = new Set(s)
     if (next.has(key)) next.delete(key)
@@ -79,11 +79,11 @@ export function MajorPicker({ majors, value, onChange }: Props) {
 
   return (
     <div className="major-picker">
-      <label htmlFor={`${uid}-input`}>Major</label>
+      <label htmlFor={`${uid}-input`}>CCSE major</label>
       <input id={`${uid}-input`} type="text" role="combobox" autoComplete="off" spellCheck={false}
         aria-expanded={open} aria-controls={open ? listId : undefined} aria-autocomplete="list"
         aria-activedescendant={activeId}
-        placeholder="Search majors or colleges"
+        placeholder="Search CCSE majors"
         value={open ? query : current?.name ?? ''}
         onFocus={(e) => { show(); e.currentTarget.select() }}
         onClick={() => show()}
@@ -95,8 +95,8 @@ export function MajorPicker({ majors, value, onChange }: Props) {
         }}
         onBlur={close} onKeyDown={onKeyDown} />
       {open && (
-        <div id={listId} role="listbox" aria-label="Majors" className="major-list">
-          {flat.length === 0 && <div className="major-empty">No majors match.</div>}
+        <div id={listId} role="listbox" aria-label="CCSE majors" className="major-list">
+          {flat.length === 0 && <div className="major-empty">No matching CCSE majors.</div>}
           {flat.map((r) => {
             const common = {
               id: rowId(r.key),

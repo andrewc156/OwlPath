@@ -42,7 +42,7 @@ test('a failed major load keeps the main landmark and offers Retry outside the a
 })
 
 test('the auto-built warning stays in the main landmark as a major loads', async () => {
-  const id = 'eds-curriculum-and-instruction'
+  const id = 'ms-cybersecurity'
   const dataset = await loadMajor(id)
   let finishLoad!: () => void
   vi.spyOn(majorLoad, 'fetchMajor').mockReturnValue(new Promise((resolve) => {

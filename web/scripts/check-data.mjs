@@ -1,6 +1,4 @@
-// Production build guard. A checked major needs a valid, current, checked courses.json; an unchecked one ships
-// only when auto-built clean; one without courses.json is held; majors.json must list exactly what ships. Deploys are automatic on main, so this is the last gate.
-// See docs/superpowers/specs/2026-11-11-owlpath-multi-major-design.md ("Build guard").
+// Validate the full offline catalog index before Vite bundles the active college's maps.
 import { isDeepStrictEqual } from 'node:util'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -19,14 +17,14 @@ export function checkPrograms(dataRoot) {
 
   const messages = []
   let ok = true
-  // The app bundles every */courses.json, so each one must belong to a checked program folder.
+  // Every courses.json in the offline catalog must have a matching program definition.
   for (const d of dirs.filter((d) => has(d, 'courses.json') && !has(d, 'program.json'))) {
     ok = false
-    messages.push(`refusing to build: ${d}/courses.json has no program.json, so it would ship unchecked`)
+    messages.push(`refusing to build: ${d}/courses.json has no program.json`)
   }
   if (programs.length === 0) return { ok: false, messages: [...messages, `refusing to build: no program folders in ${root}`] }
 
-  const shipped = []
+  const available = []
   const refuse = (text) => {
     ok = false
     messages.push(`refusing to build: ${text}`)
@@ -91,11 +89,11 @@ export function checkPrograms(dataRoot) {
         continue
       }
     }
-    shipped.push({ checked, id, level: spec.level, name: data.program.name })
+    available.push({ checked, id, level: spec.level, name: data.program.name })
     messages.push(`dataset ok: ${id} (${data.courses.length} courses, source ${data.source}${checked ? '' : ', auto-built, unchecked'})`)
   }
 
-  // majors.json drives the dropdown; it must list exactly the majors that ship.
+  // majors.json must list every available map, including maps outside the current site scope.
   if (ok) {
     let listed
     try {
@@ -108,10 +106,10 @@ export function checkPrograms(dataRoot) {
       refuse('majors.json must be a non-empty array; rebuild with the pipeline')
     } else {
       const byId = (a, b) => (a.id < b.id ? -1 : 1)
-      const want = [...shipped].sort(byId)
-      // Each entry also names the picker's college group, which comes from the catalog snapshot.
+      const want = [...available].sort(byId)
+      // Each entry also names the college used to select active maps, which comes from the catalog snapshot.
       const named = listed.every((m) => typeof m?.college === 'string' && m.college.trim() !== '')
-      const got = named ? listed.map(({ college, ...rest }) => rest).sort(byId) : null
+      const got = named ? listed.map(({ college: _college, ...rest }) => rest).sort(byId) : null
       if (!got || !isDeepStrictEqual(got, want)) refuse('majors.json is out of date; rebuild with the pipeline')
     }
   }
