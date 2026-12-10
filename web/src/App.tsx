@@ -16,7 +16,9 @@ import { filterSet, highlightSets } from './logic/highlight'
 import { fetchMajor, type LoadState } from './logic/majorLoad'
 import { programView, switchMajor, type MajorState } from './logic/programView'
 import type { ViewCtx } from './logic/view'
-import { majorUrl, reloadToMajor, resolveMajor, saveMajor, type ResolvedMajor } from './state/major'
+import { SITE_BASE, buildSiteUrl, programMeta, siteMeta } from './seo'
+import { applyDocumentMeta } from './state/head'
+import { majorFromLocation, majorUrl, reloadToMajor, resolveMajor, saveMajor, type ResolvedMajor } from './state/major'
 import { useStatus } from './state/status'
 
 // The first load carries only the list of majors; a major's data loads when it's picked, and each
@@ -32,13 +34,23 @@ function browserStorage(): Storage | null {
   }
 }
 
+function resolveAppBase(envOrigin?: string): string {
+  if (envOrigin) return import.meta.env.BASE_URL
+  return import.meta.env.BASE_URL && import.meta.env.BASE_URL !== '/' ? import.meta.env.BASE_URL : SITE_BASE
+}
+
 export default function App() {
   const main = useRef<HTMLElement>(null)
   const [status, setStatus, resetStatus] = useStatus()
-  const [view, setView] = useState<MajorState & ResolvedMajor>(() => ({
-    ...resolveMajor(window.location.search, browserStorage(), majorIds),
-    selected: null, filter: null, focus: null,
-  }))
+  const [view, setView] = useState<MajorState & ResolvedMajor & { programInUrl: boolean }>(() => {
+    const base = resolveAppBase()
+    const requested = majorFromLocation(window.location, base)
+    return {
+      ...resolveMajor(window.location, browserStorage(), majorIds, base),
+      programInUrl: Boolean(requested && majorIds.includes(requested)),
+      selected: null, filter: null, focus: null,
+    }
+  })
   const entry = majors.find((m) => m.id === view.major) ?? majors[0]
   // The result is tagged with the major it answers, so a stale or pending one reads as loading.
   const [result, setResult] = useState<{ key: string; state: LoadState } | null>(null)
@@ -54,7 +66,7 @@ export default function App() {
     if (id === view.major && !view.unavailableChoice) return
     saveMajor(browserStorage(), id)
     window.history.replaceState(null, '', majorUrl(window.location.href, id))
-    setView((v) => switchMajor(v, id))
+    setView((v) => ({ ...switchMajor(v, id), programInUrl: true }))
   }
   const retryMajor = () => {
     if (view.unavailableChoice) window.location.reload()
@@ -66,6 +78,17 @@ export default function App() {
     setView((v) => ({ ...v, selected: id, focus: { id, seq: (v.focus?.seq ?? 0) + 1 } }))
 
   const dataset = load.status === 'ready' && load.data.program.id === entry.id ? load.data : null
+  const catalogYear = dataset?.catalogYear
+
+  useEffect(() => {
+    const envOrigin = typeof import.meta.env.VITE_SITE_ORIGIN === 'string' && import.meta.env.VITE_SITE_ORIGIN
+      ? import.meta.env.VITE_SITE_ORIGIN : undefined
+    const siteUrl = buildSiteUrl(envOrigin, resolveAppBase(envOrigin))
+    const meta = view.programInUrl
+      ? programMeta({ id: entry.id, name: entry.name, checked: entry.checked, catalogYear }, siteUrl)
+      : siteMeta(siteUrl)
+    applyDocumentMeta(document, meta)
+  }, [view.programInUrl, entry.id, entry.name, entry.checked, catalogYear])
 
   return (
     <div className="app">
