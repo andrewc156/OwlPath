@@ -64,27 +64,25 @@ export function toFlow(graph: Graph, { positions, routes }: Layout, ctx: ViewCtx
     return { id: n.id, type: 'junction', position, data, className, selectable: false, focusable: false }
   })
 
-  // Coreqs aren't in the layout, so their lines can cross unrelated courses. Show one only while one of its
-  // courses is selected; the detail panel lists coreqs either way.
+  // Show a corequisite only while one of its courses is selected.
   const showCoreq = (e: Graph['edges'][number]) => !!ctx.highlight && [e.source, e.target].includes(ctx.highlight.selected)
   const edges: Edge[] = graph.edges
     .filter((e) => !gone.has(e.source) && !gone.has(e.target) && (e.kind === 'prereq' || showCoreq(e)))
     .map((e) => {
-    const dimmed = classes.get(e.source) === 'dimmed' || classes.get(e.target) === 'dimmed'
-    const edge: Edge = { id: e.id, source: e.source, target: e.target, className: dimmed ? 'dimmed' : '' }
-    if (e.kind === 'coreq') {
-      edge.style = { strokeDasharray: '6 4' }
-      if (e.optionLabels.length) {
-        edge.label = e.optionLabels.join(' / ')
-        edge.ariaLabel = `${e.source} to ${e.target}, ${edge.label}`
+      const dimmed = classes.get(e.source) === 'dimmed' || classes.get(e.target) === 'dimmed'
+      const edge: Edge = {
+        id: e.id, source: e.source, target: e.target, className: dimmed ? 'dimmed' : '',
+        type: 'routed', data: { points: routes.get(routeKey(e.source, e.target)) ?? [] },
       }
-    } else {
-      edge.type = 'routed'
-      edge.data = { points: routes.get(routeKey(e.source, e.target)) ?? [] }
-      if (e.minGrade) edge.label = e.minGrade
-    }
-    return edge
-  })
+      if (e.kind === 'coreq') {
+        edge.style = { strokeDasharray: '6 4' }
+        if (e.optionLabels.length) {
+          edge.label = e.optionLabels.join(' / ')
+          edge.ariaLabel = `${e.source} to ${e.target}, ${edge.label}`
+        }
+      } else if (e.minGrade) edge.label = e.minGrade
+      return edge
+    })
 
   return { nodes, edges }
 }
