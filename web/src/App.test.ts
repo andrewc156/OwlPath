@@ -73,3 +73,82 @@ test('the auto-built warning stays in the main landmark as a major loads', async
     vi.unstubAllGlobals()
   }
 })
+
+test('document metadata tracks root, program path, legacy query, unavailable link, and major switching', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
+  const scrollIntoView = vi.fn()
+  const originalScroll = Element.prototype.scrollIntoView
+  Element.prototype.scrollIntoView = scrollIntoView
+  const dsMap = new Map([
+    ['bs-cs', await loadMajor('bs-cs')],
+    ['bs-dsa', await loadMajor('bs-dsa')],
+    ['ms-cybersecurity', await loadMajor('ms-cybersecurity')],
+  ])
+  vi.spyOn(majorLoad, 'fetchMajor').mockImplementation(async (id) => ({ status: 'ready', data: dsMap.get(id)! }))
+  const originalUrl = window.location.href
+  const container = document.createElement('div')
+  document.body.append(container)
+
+  const head = (selector: string, attr: 'content' | 'href') => document.head.querySelector(selector)?.getAttribute(attr)
+
+  const renderAt = async (url: string) => {
+    window.history.replaceState(null, '', url)
+    const root = createRoot(container)
+    await act(async () => root.render(createElement(App)))
+    return root
+  }
+
+  try {
+    // Root URL keeps site-level metadata and canonical URL.
+    let root = await renderAt('/OwlPath/')
+    expect(document.title).toBe('OwlPath — KSU CCSE Prerequisite Map')
+    expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/')
+    expect(head('meta[property="og:url"]', 'content')).toBe('https://andrewc156.github.io/OwlPath/')
+    await act(async () => root.unmount())
+
+    // Program path route opens the major and applies program-specific metadata.
+    root = await renderAt('/OwlPath/programs/bs-dsa/')
+    expect(document.title).toBe('BS Data Science and Analytics Prerequisite Map — OwlPath')
+    expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/programs/bs-dsa/')
+    expect(head('meta[name="description"]', 'content')).toContain('BS Data Science and Analytics')
+    expect(head('meta[property="og:title"]', 'content')).toBe(document.title)
+    await act(async () => root.unmount())
+
+    // Legacy ?major= URL still works and canonicalizes to the static program route.
+    root = await renderAt('/OwlPath/?major=ms-cybersecurity')
+    expect(document.title).toBe('MS Cybersecurity Prerequisite Map — OwlPath')
+    expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/programs/ms-cybersecurity/')
+    expect(head('meta[name="description"]', 'content')).toContain('not yet checked')
+    await act(async () => root.unmount())
+
+    // Unavailable major links keep root metadata.
+    root = await renderAt('/OwlPath/?major=bba-accounting')
+    expect(document.title).toBe('OwlPath — KSU CCSE Prerequisite Map')
+    expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/')
+
+    // Switching majors updates the address bar to /programs/<id>/ and refreshes document metadata.
+    const picker = container.querySelector<HTMLInputElement>('input[role="combobox"]')!
+    const setInputValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
+    await act(async () => {
+      picker.focus()
+      setInputValue.call(picker, 'BS Data Science and Analytics')
+      picker.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await act(async () => {
+      picker.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    })
+    expect(window.location.pathname).toBe('/OwlPath/programs/bs-dsa/')
+    expect(window.location.search).toBe('')
+    expect(document.title).toBe('BS Data Science and Analytics Prerequisite Map — OwlPath')
+    expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/programs/bs-dsa/')
+    await act(async () => root.unmount())
+  } finally {
+    container.remove()
+    Element.prototype.scrollIntoView = originalScroll
+    try { window.localStorage?.clear?.() } catch { /* ignore blocked storage */ }
+    window.history.replaceState(null, '', originalUrl)
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  }
+})
