@@ -152,3 +152,24 @@ test('document metadata tracks root, program path, legacy query, unavailable lin
     vi.unstubAllGlobals()
   }
 })
+
+test('doctoral program shows the listing date and linked dissertation block', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
+  const originalUrl = window.location.href
+  window.history.replaceState(null, '', '?major=phd-computer-science')
+  const container = document.createElement('div')
+  const root = createRoot(container)
+  try {
+    await act(async () => root.render(createElement(App)))
+    await act(async () => vi.dynamicImportSettled())
+    expect(container.querySelector('.subtitle time')?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    const block = container.querySelector('a[href*="poid=11628"]')?.parentElement
+    expect(block?.textContent).toContain('CS 9900')
+    expect(block?.textContent).toContain('24-30 Credit Hours')
+  } finally {
+    act(() => root.unmount())
+    window.history.replaceState(null, '', originalUrl)
+    vi.unstubAllGlobals()
+  }
+})

@@ -25,6 +25,15 @@
           "conc-advanced"
         ]
       }
+    ],
+    "creditBlocks": [
+      {
+        "label": "Dissertation (9 Credit Hours)",
+        "courses": [
+          "ITEC 9900"
+        ],
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11575&print"
+      }
     ]
   },
   "choices": [
@@ -112,5 +121,5 @@
     "text: Candidates may select six credit hours from any 7000, 8000, or 9000 level courses approved by advisor.",
     "ITEC 9900"
   ],
-  "draftHash": "06211216d0ff21d8cec8684efc926c8f88a5ababe427b324fe14f3fd271d953d"
+  "draftHash": "2dd62dd4f23cfe5585f6e3b2a6d9c19d08d36eb23995e12a42f3b5a09fb7051d"
 }

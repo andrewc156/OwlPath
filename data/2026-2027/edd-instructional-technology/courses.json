@@ -433,6 +433,15 @@
   ],
   "lessCommon": [],
   "program": {
+    "creditBlocks": [
+      {
+        "courses": [
+          "ITEC 9900"
+        ],
+        "label": "Dissertation (9 Credit Hours)",
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11575&print"
+      }
+    ],
     "filters": [
       {
         "groups": [

@@ -1,7 +1,16 @@
 {
   "catalogYear": "2026-2027",
   "checked": false,
-  "choices": [],
+  "choices": [
+    [
+      "BIOL 1107L",
+      "BIOL 1108L",
+      "CHEM 1151L",
+      "CHEM 1152L",
+      "CHEM 1211L",
+      "CHEM 1212L"
+    ]
+  ],
   "courses": [
     {
       "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=84&coid=134396",
@@ -765,6 +774,20 @@
   ],
   "lessCommon": [],
   "program": {
+    "creditBlocks": [
+      {
+        "courses": [
+          "BIOL 1107L",
+          "BIOL 1108L",
+          "CHEM 1151L",
+          "CHEM 1152L",
+          "CHEM 1211L",
+          "CHEM 1212L"
+        ],
+        "label": "Carry over one credit from one of these courses",
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11878&print"
+      }
+    ],
     "filters": [
       {
         "groups": [

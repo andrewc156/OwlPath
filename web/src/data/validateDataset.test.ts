@@ -94,3 +94,9 @@ test('catalogUrl must be a KSU catalog link, since it feeds the "View in catalog
     expect(validateDataset(d).join('\n'), String(url)).toContain('CSE 1321: catalogUrl must start with https://catalog.kennesaw.edu/')
   }
 })
+
+test('credit blocks link only to catalog pages', () => {
+  const d = clone()
+  d.program.creditBlocks = [{ label: 'Dissertation', courses: ['CS 9900'], url: 'https://example.com/' }]
+  expect(validateDataset(d)).toContain('program: invalid credit blocks')
+})

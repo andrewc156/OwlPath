@@ -292,6 +292,15 @@
   ],
   "lessCommon": [],
   "program": {
+    "creditBlocks": [
+      {
+        "courses": [
+          "CS 9900"
+        ],
+        "label": "Dissertation (24-30 Credit Hours)",
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11628&print"
+      }
+    ],
     "filters": [
       {
         "groups": [

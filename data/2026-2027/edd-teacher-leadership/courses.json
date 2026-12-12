@@ -239,6 +239,16 @@
   ],
   "lessCommon": [],
   "program": {
+    "creditBlocks": [
+      {
+        "courses": [
+          "TLED 9950",
+          "TLED 9900"
+        ],
+        "label": "Dissertation (12 Credit Hours)",
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11564&print"
+      }
+    ],
     "filters": [
       {
         "groups": [

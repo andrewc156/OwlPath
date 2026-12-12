@@ -70,9 +70,19 @@ function ccseMajors(): Plugin {
       if (!majors.length && this.environment.config.command === 'build' && !process.env.VITE_ALLOW_SAMPLE) {
         this.error('OwlPath: no CCSE majors in the catalog index')
       }
+      const dates = new Map<string, string>()
+      for (const level of new Set(majors.map((m) => m.level))) {
+        const file = fileURLToPath(new URL(`catalog/${level}/programs.json`, DATA_DIR))
+        this.addWatchFile(file)
+        if (existsSync(file)) dates.set(level, JSON.parse(readFileSync(file, 'utf8')).listingsRetrieved)
+      }
       const entries = majors.map((major) => {
+        const spec = fileURLToPath(new URL(`${major.id}/program.json`, DATA_DIR))
+        this.addWatchFile(spec)
+        const reviewedOn = major.checked && existsSync(spec) ? JSON.parse(readFileSync(spec, 'utf8')).reviewedOn : undefined
+        const entry = { ...major, listingsRetrieved: dates.get(major.level), reviewedOn }
         const path = normalizePath(fileURLToPath(new URL(`${major.id}/courses.json`, DATA_DIR)))
-        return `{ ...${JSON.stringify(major)}, load: () => import(${JSON.stringify(path)}).then(m => m.default) }`
+        return `{ ...${JSON.stringify(entry)}, load: () => import(${JSON.stringify(path)}).then(m => m.default) }`
       })
       return `export default [${entries.join(',\n')}]`
     },

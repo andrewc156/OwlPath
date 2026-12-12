@@ -77,6 +77,11 @@ export function validateDataset(data) {
   if (!p || typeof p.id !== 'string' || typeof p.name !== 'string' || !Array.isArray(p.filters)) {
     errors.push('program: missing id/name/filters')
   }
+  if (p?.creditBlocks !== undefined && (!Array.isArray(p.creditBlocks) || p.creditBlocks.some((block) =>
+    !block || typeof block.label !== 'string' || !block.label.trim() || !CATALOG_URL.test(block.url) ||
+    !Array.isArray(block.courses) || !block.courses.length || block.courses.some((id) => typeof id !== 'string')))) {
+    errors.push('program: invalid credit blocks')
+  }
   const used = new Set()
   for (const c of data.courses) {
     if (!c || !Array.isArray(c.groups)) continue

@@ -19,6 +19,15 @@
           "major-elective"
         ]
       }
+    ],
+    "creditBlocks": [
+      {
+        "label": "Dissertation (Minimum 9 Credit Hours)",
+        "courses": [
+          "EDL 9900"
+        ],
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11551&print"
+      }
     ]
   },
   "choices": [
@@ -119,5 +128,5 @@
     "EDL 9350",
     "EDL 9900"
   ],
-  "draftHash": "3525f73e72f77602bc17653c6a3313f408e5a4812aa53b990c2b33b1fbd81c2d"
+  "draftHash": "59063b747f2a6289c214eef72c371a361155c401abd20e67dc36112c86d6e402"
 }

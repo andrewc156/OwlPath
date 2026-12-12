@@ -473,6 +473,15 @@
   ],
   "lessCommon": [],
   "program": {
+    "creditBlocks": [
+      {
+        "courses": [
+          "EDL 9900"
+        ],
+        "label": "Dissertation (Minimum 9 Credit Hours)",
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11551&print"
+      }
+    ],
     "filters": [
       {
         "groups": [

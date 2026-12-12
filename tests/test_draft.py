@@ -318,3 +318,25 @@ def test_middle_grades_primary_and_secondary_labels_share_each_teaching_field():
         [field_filter] = [f for f in filters if field in f["label"]]
         [group] = field_filter["groups"]
         assert courses[intro] == courses[upper] == [group]
+
+
+def test_nursing_carryover_is_one_choice_of_six_labs():
+    page = next(p for p in load_programs("undergraduate") if p["poid"] == 11878)
+    spec = draft_program(page, ("bsn-nursing", "BSN Nursing"), "undergraduate", load_courses("undergraduate")).program_json
+    labs = ["BIOL 1107L", "BIOL 1108L", "CHEM 1151L", "CHEM 1152L", "CHEM 1211L", "CHEM 1212L"]
+    assert spec["choices"] == [labs]
+    block, = spec["program"]["creditBlocks"]
+    assert block["courses"] == labs and "one credit" in block["label"]
+
+
+@pytest.mark.parametrize("program,cid,hours", [
+    ("phd-computer-science", "CS 9900", "24-30 Credit Hours"),
+    ("edd-educational-leadership", "EDL 9900", "Minimum 9 Credit Hours"),
+    ("edd-instructional-technology", "ITEC 9900", "9 Credit Hours"),
+])
+def test_dissertation_totals_remain_visible_outside_graph(program, cid, hours):
+    spec = load(program)
+    block, = spec["program"]["creditBlocks"]
+    assert block["courses"] == [cid] and hours in block["label"]
+    assert f'poid={spec["poid"]}' in block["url"]
+    assert cid not in spec["courses"]
