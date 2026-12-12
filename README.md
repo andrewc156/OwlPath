@@ -15,6 +15,8 @@ Search the major picker for an undergraduate or graduate CCSE degree from the 20
 - **Checked** majors were reviewed by a person against the catalog: BS in Computer Science (`bs-cs`), BS in Data Science and Analytics (`bs-dsa`) and MS in Data Science and Analytics (`ms-dsa`).
 - **Not yet checked** majors are built automatically from the catalog and nobody has reviewed them. They carry a "not yet checked" tag, and the map says so. Requirements can be missed or misread, so confirm with the catalog and your advisor. A program the automatic build can't read cleanly isn't published until someone fixes it.
 
+The offline catalog also indexes programs from other colleges, including six dual master’s degrees. Search the full index in `data/2026-2027/majors.json` by paired abbreviation, such as `MBA/MSCM`. The public picker filters the index to CCSE.
+
 Each map covers the program's requirements and listed electives (and concentrations where it has them), plus every course needed to reach them, including MATH and other prefixes.
 
 ## How it works

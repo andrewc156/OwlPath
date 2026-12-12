@@ -340,3 +340,9 @@ def test_dissertation_totals_remain_visible_outside_graph(program, cid, hours):
     assert block["courses"] == [cid] and hours in block["label"]
     assert f'poid={spec["poid"]}' in block["url"]
     assert cid not in spec["courses"]
+
+
+def test_dual_masters_have_stable_ids_and_searchable_catalog_names():
+    page = "Business Administration/Conflict Management Dual Master’s Degree (MBA/MSCM)"
+    assert program_identity(page, 11592, 83) == ("mba-mscm", page)
+    assert program_identity(page.replace("’", "'"), 11592, 83)[0] == "mba-mscm"

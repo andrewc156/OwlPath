@@ -81,9 +81,17 @@ def parse_program_index(html: str) -> list[ProgramRef]:
     return refs
 
 
+def dual_degree_code(name: str) -> str | None:
+    """The graduate index gives dual degrees a parenthesized pair instead of a comma suffix."""
+    match = re.search(r"\bDual Master[’']s Degree\s*\((M[A-Z]+/M[A-Z]+)\)$", name.strip())
+    return match.group(1) if match else None
+
+
 def in_scope(name: str) -> bool:
     if any(word in name for word in _EXCLUDED):
         return False
+    if dual_degree_code(name):
+        return True
     if "," not in name:
         return False
     return bool(_DEGREE.match(name.rsplit(",", 1)[1].strip()))

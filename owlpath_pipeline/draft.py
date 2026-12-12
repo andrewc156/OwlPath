@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import config
+from .catalog_html import dual_degree_code
 from .model import ChoiceOption, RawCourse
 
 _TRAILING_HOURS = re.compile(r"\s*\([^()]*credit hours?\)\s*$", re.IGNORECASE)
@@ -54,6 +55,8 @@ def _clean_heading(heading: str) -> str:
 
 
 def program_identity(name: str, poid: int, catoid: int) -> tuple[str, str]:
+    if code := dual_degree_code(name):
+        return config.KNOWN_PROGRAM_IDS.get((catoid, poid), _slug(code)), name
     field, comma, degree = name.rpartition(",")
     if not comma:
         field, degree = name, ""
