@@ -61,7 +61,10 @@ export function checkPrograms(dataRoot) {
       refuse(`${rel} says program "${data.program.id}" but lives in folder ${id}`)
       continue
     }
-    if (!isDeepStrictEqual(spec.program, data.program) || !isDeepStrictEqual(spec.choices, data.choices)
+    const membership = Object.fromEntries(data.courses
+      .filter(({ groups }) => !isDeepStrictEqual(groups, ['prereq-only']))
+      .map(({ id, groups }) => [id, groups]))
+    if (!isDeepStrictEqual(spec.courses, membership) || !isDeepStrictEqual(spec.program, data.program) || !isDeepStrictEqual(spec.choices, data.choices)
       || !isDeepStrictEqual(spec.lessCommon ?? [], data.lessCommon ?? [])) {
       refuse(`${id}/program.json changed since courses.json was built; rebuild with the pipeline`)
       continue
