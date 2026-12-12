@@ -191,6 +191,7 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
     courses: dict[str, list[str]] = {}
     choices: list[list[ChoiceOption]] = []
     left_out: list[str] = []
+    credit_blocks: list[dict] = []
     warnings: list[str] = []
     conc_labels: list[tuple[str, str]] = []  # (label, group), page order
     conc: tuple[int, str] | None = None  # (heading level, group)
@@ -230,10 +231,27 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
             if (label, group) not in conc_labels:
                 conc_labels.append((label, group))
         items = section["items"]
+        # Dissertation totals belong to the degree, not a single enrollment.
+        if re.fullmatch(r"Dissertation \([^)]*credit hours?[^)]*\)", section["heading"], re.I) and page.get("url"):
+            ids = [i["id"] for i in items if i["kind"] == "course"]
+            if ids:
+                credit_blocks.append({"label": section["heading"], "courses": ids, "url": page["url"]})
         field_markers = {}
-        for item in items:
+        for index, item in enumerate(items):
             if item["kind"] == "text":
                 text = item["text"]
+                if re.fullmatch(r"One \(1\) credit hour carried over from .+ from the following:", text, re.I):
+                    options = []
+                    for candidate in items[index + 1:]:
+                        if candidate["kind"] != "course":
+                            break
+                        options.append(candidate["id"])
+                    if len(options) >= 2 and all(cid in catalog and catalog[cid].credits == "1" for cid in options):
+                        choices.append(options)
+                        if page.get("url"):
+                            credit_blocks.append({"label": "Carry over one credit from one of these courses",
+                                                  "courses": options, "url": page["url"]})
+                        continue
                 if fields := _inline_field_groups(text, heading, teaching_fields):
                     field_markers[text] = fields
                 else:
@@ -315,6 +333,8 @@ def draft_program(page: dict, ident: tuple[str, str], level: str, catalog: dict[
         "draftWarnings": warnings,
         "leftOut": left_out,
     }
+    if credit_blocks:
+        program_json["program"]["creditBlocks"] = credit_blocks
     program_json["draftHash"] = draft_hash(program_json)
     return Draft(program_json, warnings, left_out)
 

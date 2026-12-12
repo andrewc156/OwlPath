@@ -102,3 +102,13 @@ def test_refresh_clears_only_that_catalog(tmp_path):
     for url, gone in urls.items():
         assert cache_path(tmp_path, url).exists() is not gone
         assert cache_path(tmp_path, url, ".txt").exists() is not gone
+
+
+def test_cache_rebuild_does_not_redate_source_listings(tmp_path):
+    import os
+    crawler = make_crawler(tmp_path, site())
+    crawl_level("undergraduate", crawler)
+    for prefix in ("AA", "BB"):
+        os.utime(cache_path(tmp_path, listing_url(prefix)), (1704067200, 1704067200))
+    crawler.cache_only = True
+    assert crawl_level("undergraduate", crawler).listings_retrieved == "2024-01-01"

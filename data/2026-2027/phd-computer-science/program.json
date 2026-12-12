@@ -19,6 +19,15 @@
           "major-elective"
         ]
       }
+    ],
+    "creditBlocks": [
+      {
+        "label": "Dissertation (24-30 Credit Hours)",
+        "courses": [
+          "CS 9900"
+        ],
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11628&print"
+      }
     ]
   },
   "choices": [],
@@ -88,5 +97,5 @@
     "DS 9700",
     "CS 9900"
   ],
-  "draftHash": "bf9f6920f165ab2373cb3bb27a8570d8ce8e90cfcd84e2579c2ae651ee62771c"
+  "draftHash": "23fd5487c604317bf536d58777b4869d3c2d30d636c1365e0e53917108434490"
 }

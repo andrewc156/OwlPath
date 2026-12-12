@@ -5,7 +5,7 @@ import type { Dataset, NDataset } from './types'
 /** `source` value of the hand-written sample; production builds refuse it. */
 export const SAMPLE_SOURCE = 'SAMPLE'
 
-export type MajorEntry = { id: string; name: string; level: 'undergraduate' | 'graduate'; checked: boolean; college: string }
+export type MajorEntry = { id: string; name: string; level: 'undergraduate' | 'graduate'; checked: boolean; college: string; listingsRetrieved?: string; reviewedOn?: string }
 
 // Local previews only (npm run dev, build:sample). The sample is loaded lazily and the branch folds away in a
 // production build, so it never reaches the shipped bundle.

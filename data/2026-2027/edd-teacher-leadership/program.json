@@ -25,6 +25,16 @@
           "conc-advanced-teacher-leadership"
         ]
       }
+    ],
+    "creditBlocks": [
+      {
+        "label": "Dissertation (12 Credit Hours)",
+        "courses": [
+          "TLED 9950",
+          "TLED 9900"
+        ],
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11564&print"
+      }
     ]
   },
   "choices": [],
@@ -74,5 +84,5 @@
     "TLED 9950",
     "TLED 9900"
   ],
-  "draftHash": "75a30545d773b869dd068eb524c10b8b0b6284a5709d18cb86554b2ca44c5dd7"
+  "draftHash": "3060cd2247f811702f9f37d73ba5063a266fd433d9d5060443f006eacbf26821"
 }

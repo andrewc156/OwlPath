@@ -3,6 +3,7 @@ import dataclasses
 import json
 import re
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 from . import config
@@ -20,6 +21,7 @@ class Snapshot:
     courses: dict[str, RawCourse]
     programs: list[dict]
     out_of_scope: list[ProgramRef]
+    listings_retrieved: str | None = None
 
 
 def crawl_level(level: str, crawler: Crawler) -> Snapshot:
@@ -36,13 +38,17 @@ def crawl_level(level: str, crawler: Crawler) -> Snapshot:
 
     coids: dict[str, int] = {}
     listed: dict[str, RawCourse] = {}
+    listing_times = []
     for prefix in parse_prefixes(courses_html):
         def listing_url(page: int) -> str:
             return config.LISTING_PAGE_URL.format(prefix=prefix, page=page, catoid=catoid, navoid=navoid)
         first = crawler.get(listing_url(1), "Credit Hour")
         pages = [first] + [crawler.get(listing_url(n), "Credit Hour")
                            for n in range(2, listing_page_count(first.html) + 1)]
-        for page in pages:
+        for number, page in enumerate(pages, 1):
+            # Cache-only rebuilds must retain the source date, even months later.
+            path = cache_path(crawler.cache_dir, listing_url(number))
+            listing_times.append(path.stat().st_mtime)
             for cid, found in course_coids(page.html).items():
                 coids.setdefault(cid, found)
             for cid, course in parse_listing(page.text, "").items():
@@ -69,7 +75,8 @@ def crawl_level(level: str, crawler: Crawler) -> Snapshot:
         else:
             url = config.COURSE_LISTING_URL.format(prefix=cid.split()[0], catoid=catoid)
         courses[cid] = dataclasses.replace(course, url=url)
-    return Snapshot(level, courses, programs, out_of_scope)
+    retrieved = datetime.fromtimestamp(max(listing_times), timezone.utc).date().isoformat() if listing_times else None
+    return Snapshot(level, courses, programs, out_of_scope, retrieved)
 
 
 def _dir(level: str, data_dir: Path) -> Path:
@@ -90,6 +97,7 @@ def write_snapshot(snap: Snapshot, data_dir: Path = config.DATA_DIR) -> None:
               **({"catalogNote": c.catalog_note} if c.catalog_note else {})}
         for cid, c in snap.courses.items()}})
     _dump(out / "programs.json", {**head, "programs": snap.programs,
+                                  "listingsRetrieved": snap.listings_retrieved,
                                   "outOfScope": [{"poid": r.poid, "name": r.name} for r in snap.out_of_scope]})
 
 

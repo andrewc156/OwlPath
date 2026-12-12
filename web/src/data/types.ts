@@ -35,7 +35,12 @@ export interface Course {
 /** One "Show" filter option: the courses in any of `groups`, plus their prerequisite chains. */
 export type FilterOption = { label: string; groups: Group[] }
 
-export type Program = { id: string; name: string; filters: FilterOption[] }
+export type Program = {
+  id: string
+  name: string
+  filters: FilterOption[]
+  creditBlocks?: { label: string; courses: string[]; url: string }[]
+}
 
 export interface Dataset {
   catalogYear: string

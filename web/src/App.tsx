@@ -116,7 +116,11 @@ export default function App() {
         <MajorPicker majors={majors} value={entry.id} onChange={changeMajor} />
         {dataset && (
           <>
-            <span className="subtitle">{dataset.program.name} · {dataset.catalogYear} catalog</span>
+            <span className="subtitle">
+              {dataset.program.name} · {dataset.catalogYear} catalog
+              {entry.listingsRetrieved && <> · Listings retrieved <time dateTime={entry.listingsRetrieved}>{entry.listingsRetrieved}</time></>}
+              {entry.checked && entry.reviewedOn && <> · Reviewed <time dateTime={entry.reviewedOn}>{entry.reviewedOn}</time></>}
+            </span>
             <Filters options={dataset.program.filters} courses={dataset.courses} filter={view.filter}
               availability={availability} onAvailability={setAvailability}
               onFilter={setFilter} onSelect={selectFromSearch} />
@@ -132,6 +136,11 @@ export default function App() {
           </p>
         )}
         <AutoBuiltNote checked={entry.checked} />
+        {dataset?.program.creditBlocks?.map(({ label, courses, url }) => (
+          <p className="major-notice" key={label}>
+            <strong>{label}</strong> · {courses.join(', ')} · <a href={url} target="_blank" rel="noopener">Catalog requirements ↗</a>
+          </p>
+        ))}
         {dataset ? (
           <LoadedMajor availability={availability} dataset={dataset} view={view} status={status} setStatus={setStatus}
             setSelected={setSelected} selectFromSearch={selectFromSearch} main={main} />

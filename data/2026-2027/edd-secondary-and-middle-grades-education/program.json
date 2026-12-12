@@ -19,6 +19,18 @@
           "major-elective"
         ]
       }
+    ],
+    "creditBlocks": [
+      {
+        "label": "Dissertation (9 Credit Hours minimum)",
+        "courses": [
+          "CHED 9900",
+          "EDAD 9900",
+          "ENED 9900",
+          "MAED 9900"
+        ],
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11622&print"
+      }
     ]
   },
   "choices": [
@@ -125,5 +137,5 @@
     "ENED 9900",
     "MAED 9900"
   ],
-  "draftHash": "eff15a6dc85e7ac7a55233c479de5950dcecfbbdf075781d2ce04c1d6486d4f6"
+  "draftHash": "e2c8e4a2d72c91d4b426fb2c462339676352c9cddfda43a772c1f8c237d77631"
 }

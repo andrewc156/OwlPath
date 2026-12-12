@@ -499,6 +499,18 @@
   ],
   "lessCommon": [],
   "program": {
+    "creditBlocks": [
+      {
+        "courses": [
+          "CHED 9900",
+          "EDAD 9900",
+          "ENED 9900",
+          "MAED 9900"
+        ],
+        "label": "Dissertation (9 Credit Hours minimum)",
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11622&print"
+      }
+    ],
     "filters": [
       {
         "groups": [

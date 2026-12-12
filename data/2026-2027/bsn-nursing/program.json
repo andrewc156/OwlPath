@@ -14,9 +14,32 @@
           "major-required"
         ]
       }
+    ],
+    "creditBlocks": [
+      {
+        "label": "Carry over one credit from one of these courses",
+        "courses": [
+          "BIOL 1107L",
+          "BIOL 1108L",
+          "CHEM 1151L",
+          "CHEM 1152L",
+          "CHEM 1211L",
+          "CHEM 1212L"
+        ],
+        "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11878&print"
+      }
     ]
   },
-  "choices": [],
+  "choices": [
+    [
+      "BIOL 1107L",
+      "BIOL 1108L",
+      "CHEM 1151L",
+      "CHEM 1152L",
+      "CHEM 1211L",
+      "CHEM 1212L"
+    ]
+  ],
   "courses": {
     "BIOL 1107L": [
       "major-required"
@@ -114,8 +137,7 @@
   },
   "draftWarnings": [],
   "leftOut": [
-    "text: *If PSYC 1101 and/or STAT 1401 are taken to satisfy General Education Core IMPACTS, students may take up to 6 credit hours of free electives or the recommended guided electives: PSYC 2103 , SOCI 1101",
-    "text: One (1) credit hour carried over from General Education Core IMPACTS: Technology & Science from the following:"
+    "text: *If PSYC 1101 and/or STAT 1401 are taken to satisfy General Education Core IMPACTS, students may take up to 6 credit hours of free electives or the recommended guided electives: PSYC 2103 , SOCI 1101"
   ],
-  "draftHash": "993b848f6544079a2ee79c3233d70f42048de2c9aeed6c7e57f9438706cfbb53"
+  "draftHash": "2a62015b265be07c7c4a54a5e8bf4cf65614d8ff8b5a50df613ac7998a94fa43"
 }

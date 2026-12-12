@@ -11,4 +11,3 @@ None.
 ## Left out on purpose
 
 - text: *If PSYC 1101 and/or STAT 1401 are taken to satisfy General Education Core IMPACTS, students may take up to 6 credit hours of free electives or the recommended guided electives: PSYC 2103 , SOCI 1101
-- text: One (1) credit hour carried over from General Education Core IMPACTS: Technology & Science from the following:
