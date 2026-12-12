@@ -8,7 +8,7 @@ import sample from '../src/data/sample.json'
 import type { Dataset } from '../src/data/types'
 import { checkPrograms } from './check-data.mjs'
 
-type Data = { program: { id: string }; choices: Dataset['choices'] }
+type Data = { courses: typeof sample.courses; program: { id: string }; choices: Dataset['choices'] }
 const real = (id: string) => ({ ...sample, source: 'KSU catalog', program: { ...sample.program, id } })
 const CLEAN = '# Build report\n\n## Warnings needing review\n\nNone.\n'
 
@@ -30,7 +30,8 @@ function root(programs: Record<string, Data | null>, opts: Opts = {}) {
     mkdirSync(join(dir, id))
     const checked = (opts.checked ?? []).includes(id)
     const pj = id in (opts.programJson ?? {}) ? opts.programJson![id]
-      : { level: 'undergraduate', program: data?.program ?? real(id).program, choices: data?.choices ?? [], courses: {},
+      : { level: 'undergraduate', program: data?.program ?? real(id).program, choices: data?.choices ?? [],
+        courses: Object.fromEntries((data?.courses ?? []).map((c) => [c.id, c.groups])),
         ...(checked ? { checked: true } : {}), ...(opts.draftWarnings?.[id] ? { draftWarnings: opts.draftWarnings[id] } : {}) }
     if (pj) writeFileSync(join(dir, id, 'program.json'), JSON.stringify(pj))
     if (data) {
@@ -179,4 +180,17 @@ test('a courses.json beside an unreadable program.json refuses', () => {
   const r = checkPrograms(dir)
   expect(r.ok).toBe(false)
   expect(msgs(r)).toMatch(/bs-cs.*program\.json/)
+})
+
+test('reviewed membership and group changes require rebuilding', () => {
+  const data = real('example')
+  const courses = Object.fromEntries(data.courses.map((c) => [c.id, c.groups]))
+  const check = () => checkPrograms(root({ example: data }, {
+    checked: ['example'], programJson: { example: { ...data, checked: true, level: 'undergraduate', courses } },
+  })).ok
+  expect(check()).toBe(true)
+  courses['CS 3305'] = ['major-elective']
+  expect(check()).toBe(false)
+  delete courses['CS 3305']
+  expect(check()).toBe(false)
 })
