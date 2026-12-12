@@ -44,3 +44,20 @@ test('levels and colleges open only when expanded, unless searching', () => {
   expect(searching.filter((r) => r.kind === 'major').length).toBe(3)
   expect(searching[0]).toMatchObject({ kind: 'level', name: 'Undergraduate', count: 3, open: true })
 })
+
+test('the full catalog finds dual masters by paired degree and keeps them outside CCSE', async () => {
+  const { readFileSync } = await import('node:fs')
+  const catalog: MajorEntry[] = JSON.parse(readFileSync(
+    new URL('../../../data/2026-2027/majors.json', import.meta.url), 'utf8'))
+  const results = (query: string) => groupMajors(catalog, query)
+    .flatMap((level) => level.colleges.flatMap((college) => college.items))
+  const pairs = ['MBA/MSCM', 'MBA/MPA', 'MBA/MSTML', 'MPA/MSCJ', 'MPA/MAIGC', 'MBA/MSW']
+  expect(results('dual master')).toHaveLength(pairs.length)
+  for (const pair of pairs) {
+    const found = results(pair)
+    expect(found).toHaveLength(1)
+    expect(found[0].id).toBe(pair.toLowerCase().replace('/', '-'))
+    expect(found[0].college).not.toBe(CCSE)
+    expect(found[0].level).toBe('graduate')
+  }
+})

@@ -1,0 +1,77 @@
+{
+  "catalogYear": "2026-2027",
+  "level": "graduate",
+  "catoid": 83,
+  "poid": 11636,
+  "program": {
+    "id": "mpa-mscj",
+    "name": "Public Administration/ Criminal Justice Dual Master’s Degree (MPA/MSCJ)",
+    "filters": [
+      {
+        "label": "Required courses",
+        "groups": [
+          "major-required"
+        ]
+      }
+    ]
+  },
+  "choices": [
+    [
+      "PAD 6500",
+      "PAD 6600"
+    ]
+  ],
+  "courses": {
+    "CRJU 7702": [
+      "major-required"
+    ],
+    "CRJU 7703": [
+      "major-required"
+    ],
+    "CRJU 7704": [
+      "major-required"
+    ],
+    "CRJU 7705": [
+      "major-required"
+    ],
+    "CRJU 7706": [
+      "major-required"
+    ],
+    "CRJU 7712": [
+      "major-required"
+    ],
+    "CRJU 7998": [
+      "major-required"
+    ],
+    "PAD 6200": [
+      "major-required"
+    ],
+    "PAD 6250": [
+      "major-required"
+    ],
+    "PAD 6300": [
+      "major-required"
+    ],
+    "PAD 6350": [
+      "major-required"
+    ],
+    "PAD 6450": [
+      "major-required"
+    ],
+    "PAD 6500": [
+      "major-required"
+    ],
+    "PAD 6600": [
+      "major-required"
+    ],
+    "PAD 6700": [
+      "major-required"
+    ],
+    "PAD 7998": [
+      "major-required"
+    ]
+  },
+  "draftWarnings": [],
+  "leftOut": [],
+  "draftHash": "c7ddcaf0abf5c23706f42ac7b804850b22be8abb3ca159eb0e700c81ec7ee521"
+}

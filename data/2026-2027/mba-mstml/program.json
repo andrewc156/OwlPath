@@ -1,0 +1,93 @@
+{
+  "catalogYear": "2026-2027",
+  "level": "graduate",
+  "catoid": 83,
+  "poid": 11877,
+  "program": {
+    "id": "mba-mstml",
+    "name": "Business Administration/Technology Management Leadership Dual Master’s Degree (MBA/MSTML)",
+    "filters": [
+      {
+        "label": "Required courses",
+        "groups": [
+          "major-required"
+        ]
+      }
+    ]
+  },
+  "choices": [],
+  "courses": {
+    "ACCT 7000": [
+      "major-required"
+    ],
+    "ECON 7010": [
+      "major-required"
+    ],
+    "ECON 7610": [
+      "major-required"
+    ],
+    "FIN 7020": [
+      "major-required"
+    ],
+    "FIN 7370": [
+      "major-required"
+    ],
+    "IS 7060": [
+      "major-required"
+    ],
+    "IS 7080": [
+      "major-required"
+    ],
+    "IS 7090": [
+      "major-required"
+    ],
+    "IS 7100": [
+      "major-required"
+    ],
+    "IS 7200": [
+      "major-required"
+    ],
+    "IS 7310": [
+      "major-required"
+    ],
+    "IS 7500": [
+      "major-required"
+    ],
+    "IS 7700": [
+      "major-required"
+    ],
+    "IS 7800": [
+      "major-required"
+    ],
+    "IS 7920": [
+      "major-required"
+    ],
+    "MGT 7040": [
+      "major-required"
+    ],
+    "MGT 7050": [
+      "major-required"
+    ],
+    "MGT 7200": [
+      "major-required"
+    ],
+    "MGT 7910": [
+      "major-required"
+    ],
+    "MGT 7999": [
+      "major-required"
+    ],
+    "MKTG 7030": [
+      "major-required"
+    ],
+    "MKTG 7730": [
+      "major-required"
+    ]
+  },
+  "draftWarnings": [],
+  "leftOut": [
+    "text: and",
+    "text: Select 3 credit hours from the following list of courses:"
+  ],
+  "draftHash": "3a3b0ab2bc8f2acc31ba9a9fb4615ab582a7d3bad5de77c4c98ab3c2a697ec43"
+}

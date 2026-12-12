@@ -1,0 +1,304 @@
+{
+  "catalogYear": "2026-2027",
+  "checked": false,
+  "choices": [
+    [
+      "PAD 6500",
+      "PAD 6600"
+    ]
+  ],
+  "courses": [
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132214",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course provides managers with an overview of key accounting issues, with an emphasis on concepts, tools, and international perspectives that will provide direct benefits in the workplace. Areas covered include reporting performance to stakeholders outside the entity, using accounting information inside the entity to make decisions and control behavior, and ensuring the reliability of accounting information. Note: This course may not be used in the MAcc program.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "ACCT 7000",
+      "notes": [
+        "Admission to the Coles MBA program"
+      ],
+      "prereqs": null,
+      "title": "Accounting Insights for Managers"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132375",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "An overview of models and techniques that guide a manager\u2019s decisions regarding resource allocation. Topics include economic profit and value creation, optimization techniques, analysis of costs, transfer pricing, choice under uncertainty, foundations of risk management, real options, revenue management, statistical estimation of demand, and models of strategic decisions.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "ECON 7010",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Resource Allocation and Decision Analysis"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132515",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "The study of financial management as it affects the value of the firm in a competitive business environment. The course focuses on capital investment strategies, cost of capital, rate of return, capital replacement, valuation, and risk taking. The emphasis is on how finance theory translates into practice.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "FIN 7020",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Business Finance"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132991",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "In this introduction course, students learn the principles, applications and management of computer information systems. Criteria to assess the value, risks, and costs associated with computer information systems and how these technologies bring measurable strategic and tactical advantages are analyzed. Issues relating to successful organizational adoption as well as ethical, moral, social, and legal aspects of computer information systems in business processes are discussed. Business cases bolster the theories from text and provide real-world contexts for exploration, understanding and analysis of strategic objectives including those relating to successful implementation of computer information systems in ERP, Supply Chain, CRM, and E-business.",
+      "groups": [
+        "major-elective"
+      ],
+      "id": "IS 7090",
+      "notes": [
+        "Full admission to the MBA program",
+        "permission of the program director"
+      ],
+      "prereqs": null,
+      "title": "Leveraging Information Systems in Business"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132704",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "The objective of this course is to learn how to maximize the overall value to the customer for the least cost possible. The value is the difference between what the final product (or service) is worth to the customer and the effort the system expends in filling the customer\u2019s request. Successful value chain management requires several decisions relating to the flow of information and products or services. Decisions fall into these three categories: (1) value chain strategy, (2) value chain planning, and (3) value chain operations. The topics include competitive scope and the value chain, the value chain and organizational structure, product/process design, capacity/inventory management, location/distribution management, quality, forecasting, shop control, cost evaluation, and their interrelationships.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MGT 7040",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Managing the Value Chain"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132705",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course explores some of the many ways in which human behavior affects how one manages and leads and ultimately how it affects individual, group, and organizational performance. The course will examine behavioral issues from both the macro and micro level with three principal areas of focus: Individual and organizational effectiveness. Organizational behavior what people think, feel, and do in organizations. Leading organizational change. A conceptual understanding and knowledge of the applied consequences of these issues are requisite to understanding business matters as diverse as employee discipline policies, career development, marketing and promotion strategies, and the economics of the firm. The principal areas will be examined with a thorough grounding in theory yet with a focus on how the associated knowledge and skills may be applied to develop better managers, leaders, and global citizens.",
+      "groups": [
+        "major-elective"
+      ],
+      "id": "MGT 7050",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Managing and Leading Work Behavior"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132722",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "An integrative capstone course designed to provide an executive viewpoint of strategy formation and management of an enterprise. Teaches how to audit and analyze complex situations to determine the firm\u2019s strategies for long-run survival and growth in competitive markets. Examines techniques for analysis of environmental conditions and trends, opportunities and threats, resource strengths and limitations. Suggests how to plan, implement, and control organizational efficiency and effectiveness at both the strategic and operational level. This course is designed to be the final experience int he MBA programs.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MGT 7999",
+      "notes": [
+        "Completion of seven MBA core courses",
+        "at least six hours of MBA electives",
+        "permission from the Graduate Business Offices"
+      ],
+      "prereqs": null,
+      "title": "Strategic Management: An Integrative, Capstone Experience"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132726",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "Development of marketing strategies and programs and their application in firm\u2019s decision-making. Examination of the impact of marketing strategies on firm\u2019s financial performance. Cases, competitive marketing simulations, and marketing plan developments will be used to provide for application experience.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MKTG 7030",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Strategic Marketing"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132782",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "Covers the public policymaking process, civil service and administrative agencies, and policy implementation, with brief introductory foray into motivation, leadership, decision making, finance and budgeting, and personnel. Contrasts between public and business administration will be included.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "PAD 6200",
+      "notes": [
+        "Admission to graduate study"
+      ],
+      "prereqs": null,
+      "title": "Fundamentals of Public Administration and Public Service"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132783",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course develops familiarity with methods of research and analysis useful to public service practitioners. It details practical tools for future administrators. Such tools can include, but are not limited to, the use of surveys, qualitative analysis, quantitative analysis, descriptive statistics and inferential statistics. The course explores the uses of research and application of those uses.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "PAD 6250",
+      "notes": [
+        "Admission to graduate study"
+      ],
+      "prereqs": null,
+      "title": "Research Methods and Computer Applications"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132784",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "Offers conceptual and practical perspectives for understanding and managing organizations. A spectrum of theories of organization will be examined. The concepts and issues to be discussed include mechanical and organismic aspects of organizations, organizational culture and politics, organizational psychodynamics, and recent theories of organizing. The implications of the theories for a reflective practice will be the focus of class discussions.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "PAD 6300",
+      "notes": [
+        "Admission to graduate study"
+      ],
+      "prereqs": null,
+      "title": "Public Organization Theory"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132785",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "Techniques of financial management, chiefly in local agencies, covering the origins and types of modern budgeting, from line-item, program and performance, to zero-based budgeting. Attention will be paid to both the politics of the budgetary process and the financial and accounting principles involved, with a strong emphasis on hands-on exercises.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "PAD 6350",
+      "notes": [
+        "Admission to graduate study"
+      ],
+      "prereqs": null,
+      "title": "Public Service Budgeting"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132786",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "Examines the interaction between the federal, state, and local levels of government in the United States and their interaction with nonprofit and other private sector organizations. Special attention is given to the constitutional and fiscal relationships between these levels of government.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "PAD 6450",
+      "notes": [
+        "Admission to graduate study"
+      ],
+      "prereqs": null,
+      "title": "Governmental Relations"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132787",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "Deals with the theoretical issues and practical techniques of policy analysis. Focus will be on problem definition, alternative and criteria formulation, and decision making phases of prospective policy analysis. Students will learn to conduct simple analyses for policy decisions. Policy-analytic report writing and other forms of policy communication will also be emphasized.",
+      "groups": [
+        "major-elective"
+      ],
+      "id": "PAD 6500",
+      "notes": [],
+      "prereqs": "PAD 6250",
+      "title": "Policy Analysis"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132788",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course is designed to introduce the basic methods of policy and program evaluation. These evaluation methods are used in needs assessments, monitoring social programs, and assessing the effectiveness and efficiency of their impacts. Quantitative approaches, such as experimental, quasi-experimental, and reflexive designs and the social, political, and ethical context of evaluation studies will be discussed.",
+      "groups": [
+        "major-elective"
+      ],
+      "id": "PAD 6600",
+      "notes": [],
+      "prereqs": "PAD 6250",
+      "title": "Program Evaluation"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132789",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course addresses theories and principles of managing people in public and nonprofit organizations. Issues that will be addressed are the application of human resources concepts and processes, the legal and political influences impacting human resource management, and the distinctive role of human resource management in public and nonprofit organizations.",
+      "groups": [
+        "major-elective"
+      ],
+      "id": "PAD 6700",
+      "notes": [
+        "Admission to the graduate college"
+      ],
+      "prereqs": null,
+      "title": "Human Resource Management in Public Service"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=133706",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This culminating professional exercise addresses important problems facing public and nonprofit organizations using the knowledge and skills gained in prior coursework. Projects vary based on the needs of the organization, but all require implementing a work plan with the client, collecting and analyzing data, developing findings and recommendations, writing a final report, and presenting findings to the client. Requires a minimum of 75 hours of field work. Students prepare a written paper that summarizes the results of the project and make an oral presentation that demonstrates the student\u2019s abilities as a public service professional.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "PAD 7998",
+      "notes": [
+        "Completion of 21 credit hours in the MPA program",
+        "approval of program director during the semester preceding course enrollment"
+      ],
+      "prereqs": null,
+      "title": "MPA Capstone Seminar"
+    }
+  ],
+  "lessCommon": [],
+  "program": {
+    "filters": [
+      {
+        "groups": [
+          "major-required"
+        ],
+        "label": "Required courses"
+      },
+      {
+        "groups": [
+          "major-elective"
+        ],
+        "label": "Electives"
+      }
+    ],
+    "id": "mba-mpa",
+    "name": "Business Administration/Public Administration Dual Master\u2019s Degree (MBA/MPA)"
+  },
+  "source": "KSU Graduate Catalog 2026-2027 (https://catalog.kennesaw.edu, catoid=83)"
+}

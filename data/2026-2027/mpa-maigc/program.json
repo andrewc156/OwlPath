@@ -1,0 +1,92 @@
+{
+  "catalogYear": "2026-2027",
+  "level": "graduate",
+  "catoid": 83,
+  "poid": 11613,
+  "program": {
+    "id": "mpa-maigc",
+    "name": "Public Administration/Integrated Global Communication Dual Master’s Degree (MPA/MAIGC)",
+    "filters": [
+      {
+        "label": "Required courses",
+        "groups": [
+          "major-required"
+        ]
+      },
+      {
+        "label": "Electives",
+        "groups": [
+          "major-elective"
+        ]
+      }
+    ]
+  },
+  "choices": [
+    [
+      "PAD 6500",
+      "PAD 6600"
+    ],
+    [
+      "COM 7600",
+      "COM 7650"
+    ]
+  ],
+  "courses": {
+    "COM 6670": [
+      "major-required"
+    ],
+    "COM 7100": [
+      "major-required"
+    ],
+    "COM 7300": [
+      "major-required"
+    ],
+    "COM 7350": [
+      "major-required"
+    ],
+    "COM 7400": [
+      "major-required"
+    ],
+    "COM 7500": [
+      "major-required"
+    ],
+    "COM 7600": [
+      "major-required"
+    ],
+    "COM 7650": [
+      "major-required"
+    ],
+    "COM 7900": [
+      "major-required"
+    ],
+    "PAD 6200": [
+      "major-elective"
+    ],
+    "PAD 6250": [
+      "major-elective"
+    ],
+    "PAD 6350": [
+      "major-elective"
+    ],
+    "PAD 6450": [
+      "major-elective"
+    ],
+    "PAD 6500": [
+      "major-elective"
+    ],
+    "PAD 6600": [
+      "major-elective"
+    ],
+    "PAD 6700": [
+      "major-elective"
+    ],
+    "PAD 7998": [
+      "major-elective"
+    ]
+  },
+  "draftWarnings": [],
+  "leftOut": [
+    "text: PAD Elective"
+  ],
+  "draftHash": "3713ee6f0c2595427a30ad0ab96796016e1e1a43ca2856dd5ba9281ee82fe971"
+}
