@@ -722,10 +722,15 @@
         "prereq-only"
       ],
       "id": "MATH 1190",
-      "notes": [
-        "By Placement"
-      ],
-      "prereqs": "MATH 1113",
+      "notes": [],
+      "prereqs": {
+        "or": [
+          "MATH 1113",
+          {
+            "qualification": "qualifying placement"
+          }
+        ]
+      },
       "title": "Calculus I"
     },
     {
@@ -1195,9 +1200,7 @@
         "conc-statistics"
       ],
       "id": "STAT 3125",
-      "notes": [
-        "Or permission of the instructor"
-      ],
+      "notes": [],
       "prereqs": {
         "or": [
           "BIOL 1107",
@@ -1206,6 +1209,9 @@
           },
           {
             "external": "CHEM 1212"
+          },
+          {
+            "qualification": "permission of the instructor"
           }
         ]
       },

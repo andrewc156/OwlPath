@@ -4,10 +4,22 @@
     "notes": []
   },
   "CSE 3801": {
-    "reason": "Parsed tree is right; '(may take concurrently)' applies to IT 3123 and is a note.",
-    "notes": [
-      "IT 3123 may be taken concurrently"
-    ]
+    "reason": "The catalog allows concurrent registration on the IT 3123 branch only.",
+    "notes": [],
+    "prereqs": {
+      "or": [
+        {
+          "and": [
+            "CSE 1322",
+            "CSE 1322L"
+          ]
+        },
+        {
+          "course": "IT 3123",
+          "concurrent": true
+        }
+      ]
+    }
   },
   "CSE 2300": {
     "reason": "Catalog text has an unbalanced bracket. Read as: (CSE 1321 and CSE 1321L, both B or higher, since the grade sits inside their bracket) and (MATH 1113 or MATH 1190 or MATH 1179). Cross-checked against Banner.",
@@ -33,10 +45,18 @@
     "notes": []
   },
   "STAT 3125": {
-    "reason": "Parsed correctly: needs BIOL 1107, BIOL 1108 or CHEM 1212 (all outside this program) or instructor permission. It is an alternative to STAT 3120, so students are not blocked.",
-    "notes": [
-      "Or permission of the instructor"
-    ]
+    "reason": "Instructor permission is an alternative to the three listed prerequisites.",
+    "notes": [],
+    "prereqs": {
+      "or": [
+        "BIOL 1107",
+        "BIOL 1108",
+        "CHEM 1212",
+        {
+          "qualification": "permission of the instructor"
+        }
+      ]
+    }
   },
   "ECON 2300": {
     "reason": "The catalog specifies different math prerequisites for business and non-business majors.",
@@ -240,7 +260,7 @@
     ]
   },
   "CYBR 3397": {
-    "reason": "Catalog: CYBR 3100 and approval by the Career and Internship Advisor; approval is a note. The credit line '3, 6 or 9 Credit Hours' is not parseable and credits cannot be set by an override, so the controller must fix credits.",
+    "reason": "Catalog: CYBR 3100 and approval by the Career and Internship Advisor; approval is a note.",
     "prereqs": "CYBR 3100",
     "notes": [
       "Approval by the Career and Internship Advisor required"
@@ -712,5 +732,38 @@
     "notes": [
       "One year of high school Spanish or the equivalent also satisfies this"
     ]
+  },
+  "MATH 1190": {
+    "reason": "Placement is an alternative to MATH 1113.",
+    "prereqs": {
+      "or": [
+        "MATH 1113",
+        {
+          "qualification": "qualifying placement"
+        }
+      ]
+    },
+    "notes": []
+  },
+  "CHEM 1212": {
+    "reason": "Placement can satisfy only the math branch. CHEM 1211 is still required.",
+    "prereqs": {
+      "and": [
+        "CHEM 1211",
+        {
+          "or": [
+            "MATH 1111",
+            "MATH 1113",
+            "MATH 1190",
+            "MATH 1179",
+            "MATH 2202",
+            {
+              "qualification": "placement into MATH 1113 or higher"
+            }
+          ]
+        }
+      ]
+    },
+    "notes": []
   }
 }

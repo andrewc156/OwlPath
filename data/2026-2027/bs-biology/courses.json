@@ -575,9 +575,7 @@
         "core-field"
       ],
       "id": "CHEM 1212",
-      "notes": [
-        "by placement to MATH 1113 or higher"
-      ],
+      "notes": [],
       "prereqs": {
         "and": [
           "CHEM 1211",
@@ -593,6 +591,9 @@
               },
               {
                 "external": "MATH 2202"
+              },
+              {
+                "qualification": "placement into MATH 1113 or higher"
               }
             ]
           }
@@ -1008,14 +1009,15 @@
         "major-required"
       ],
       "id": "STAT 3125",
-      "notes": [
-        "Or permission of the instructor"
-      ],
+      "notes": [],
       "prereqs": {
         "or": [
           "BIOL 1107",
           "BIOL 1108",
-          "CHEM 1212"
+          "CHEM 1212",
+          {
+            "qualification": "permission of the instructor"
+          }
         ]
       },
       "title": "Biostatistics"

@@ -4,6 +4,10 @@
 
 None.
 
+## Notes
+
+- MATH 1190: added MATH 1113 so (MATH 1113) has an option on the map
+
 ## Left out on purpose
 
 - text: One (1) credit hour carried over from Mathematics & Quantitative Skills.

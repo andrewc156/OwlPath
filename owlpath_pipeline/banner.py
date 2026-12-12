@@ -43,8 +43,8 @@ def _leaves(logic: Logic | None, out: dict[str, str]) -> None:
     elif "and" in logic or "or" in logic:
         for child in logic.get("and", logic.get("or", [])):
             _leaves(child, out)
-    else:
-        ref = logic.get("course") or logic["external"]
+    elif "qualification" not in logic:
+        ref = logic.get("course") or logic.get("courseOrHigher") or logic["external"]
         out.setdefault(ref, logic.get("minGrade", DEFAULT_MIN_GRADE))
 
 

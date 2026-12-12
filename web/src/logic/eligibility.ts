@@ -25,6 +25,7 @@ type RequirementState = boolean | 'conditional'
 function evaluateRequirement(expr: NExpr | null, status: StatusMap, countInProgress: boolean): RequirementState {
   if (expr === null) return true
   switch (expr.kind) {
+    case 'qualification': return 'conditional'
     case 'and':
     case 'or': {
       const decisive = expr.kind === 'or'
@@ -40,7 +41,8 @@ function evaluateRequirement(expr: NExpr | null, status: StatusMap, countInProgr
     case 'course':
     case 'course-or-higher': {
       const progress = status[expr.id]
-      const currentTerm = countInProgress && currentStatus(progress) === 'in-progress' ? 1 : 0
+      const concurrent = expr.kind !== 'course-or-higher' && expr.concurrent
+      const currentTerm = (countInProgress || concurrent) && currentStatus(progress) === 'in-progress' ? 1 : 0
       const terms = passedTerms(progress) + currentTerm
       if (expr.kind === 'course-or-higher' && !terms) return 'conditional'
       if (expr.kind !== 'course-or-higher' && terms < (expr.minTerms ?? 1)) return false

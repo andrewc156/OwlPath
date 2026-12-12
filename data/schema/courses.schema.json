@@ -55,12 +55,16 @@
         { "$ref": "#/$defs/courseId", "description": "In-graph course, minimum grade C" },
         {
           "type": "object", "additionalProperties": false, "required": ["course"],
-          "anyOf": [{ "required": ["inactive"] }, { "required": ["minGrade"] }, { "required": ["minTerms"] }],
-          "properties": { "course": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "inactive": { "const": true }, "minTerms": { "type": "integer", "minimum": 2 } }
+          "anyOf": [{ "required": ["concurrent"] }, { "required": ["inactive"] }, { "required": ["minGrade"] }, { "required": ["minTerms"] }],
+          "properties": { "course": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "inactive": { "const": true }, "concurrent": { "const": true }, "minTerms": { "type": "integer", "minimum": 2 } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["external"],
-          "properties": { "external": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "inactive": { "const": true }, "minTerms": { "type": "integer", "minimum": 2 } }
+          "properties": { "external": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "inactive": { "const": true }, "concurrent": { "const": true }, "minTerms": { "type": "integer", "minimum": 2 } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["qualification"],
+          "properties": { "qualification": { "type": "string", "minLength": 1 } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["courseOrHigher"],
