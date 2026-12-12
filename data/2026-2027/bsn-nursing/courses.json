@@ -331,9 +331,7 @@
         "prereq-only"
       ],
       "id": "CHEM 1212",
-      "notes": [
-        "by placement to MATH 1113 or higher"
-      ],
+      "notes": [],
       "prereqs": {
         "and": [
           "CHEM 1211",
@@ -351,6 +349,9 @@
               },
               {
                 "external": "MATH 2202"
+              },
+              {
+                "qualification": "placement into MATH 1113 or higher"
               }
             ]
           }

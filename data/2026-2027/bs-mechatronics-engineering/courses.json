@@ -382,10 +382,15 @@
         "prereq-only"
       ],
       "id": "MATH 1190",
-      "notes": [
-        "By Placement"
-      ],
-      "prereqs": "MATH 1113",
+      "notes": [],
+      "prereqs": {
+        "or": [
+          "MATH 1113",
+          {
+            "qualification": "qualifying placement"
+          }
+        ]
+      },
       "title": "Calculus I"
     },
     {

@@ -88,3 +88,27 @@ test('IS 2200 also requires ENGL 1101 before the math rule can make eligibility 
   expect(nodeState(course, { 'ENGL 1101': 'complete' })).toBe('conditional')
   expect(nodeState(course, { 'ENGL 1101': 'complete', 'MATH 1001': 'complete' })).toBe('eligible-now')
 })
+
+test('placement or permission can qualify without bypassing an independent requirement', () => {
+  const courses = catalogFixture('bs-biology').byId
+  const chem = courses.get('CHEM 1212')!
+  expect(nodeState(chem, {})).toBe('locked')
+  expect(nodeState(chem, { 'CHEM 1211': 'complete' })).toBe('conditional')
+  expect(nodeState(chem, { 'CHEM 1211': 'complete', 'MATH 1111': 'complete' })).toBe('eligible-now')
+  expect(nodeState(courses.get('STAT 3125')!, {})).toBe('conditional')
+  const calc = catalogFixture('bs-cs').byId.get('MATH 1190')!
+  expect(nodeState(calc, {})).toBe('conditional')
+  expect(nodeState(calc, { 'MATH 1113': 'complete' })).toBe('eligible-now')
+})
+
+test('only the IT 3123 branch of CSE 3801 permits concurrent enrollment', () => {
+  const course = catalogFixture('bs-cs').byId.get('CSE 3801')!
+  expect(nodeState(course, {})).toBe('locked')
+  expect(nodeState(course, { 'IT 3123': 'in-progress' })).toBe('eligible-now')
+  expect(nodeState(course, { 'CSE 1322': 'in-progress', 'CSE 1322L': 'complete' })).toBe('eligible-next-term')
+  expect(describeLogic(course.prereqs)).toContain('may be taken concurrently')
+})
+
+test.each(['STAT 7010', 'STAT 8220'])('%s explains the source of its B minimums', (id) => {
+  expect(catalogFixture('ms-dsa').byId.get(id)!.notes.join(' ')).toMatch(/Banner.*catalog/)
+})

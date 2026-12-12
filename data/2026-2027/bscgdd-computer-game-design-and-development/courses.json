@@ -512,9 +512,7 @@
         "major-required"
       ],
       "id": "CSE 3801",
-      "notes": [
-        "IT 3123 may be taken concurrently"
-      ],
+      "notes": [],
       "prereqs": {
         "or": [
           {
@@ -524,6 +522,7 @@
             ]
           },
           {
+            "concurrent": true,
             "external": "IT 3123"
           }
         ]
@@ -697,10 +696,15 @@
         "prereq-only"
       ],
       "id": "MATH 1190",
-      "notes": [
-        "By Placement"
-      ],
-      "prereqs": "MATH 1113",
+      "notes": [],
+      "prereqs": {
+        "or": [
+          "MATH 1113",
+          {
+            "qualification": "qualifying placement"
+          }
+        ]
+      },
       "title": "Calculus I"
     },
     {

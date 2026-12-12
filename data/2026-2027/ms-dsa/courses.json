@@ -45,7 +45,9 @@
         "major-required"
       ],
       "id": "STAT 7010",
-      "notes": [],
+      "notes": [
+        "Banner registration requires a B or better in both prerequisites. The catalog lists both courses without a grade minimum."
+      ],
       "prereqs": {
         "and": [
           {
@@ -168,7 +170,9 @@
         "major-elective"
       ],
       "id": "STAT 8220",
-      "notes": [],
+      "notes": [
+        "Banner registration requires a B or better in DS 7020 and STAT 8210 (now STAT 7210). The catalog lists both courses without a grade minimum."
+      ],
       "prereqs": {
         "and": [
           {

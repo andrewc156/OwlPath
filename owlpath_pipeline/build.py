@@ -27,7 +27,7 @@ def source(level: str) -> str:
 
 
 def _required_ids(expr: Expr | None, under_or: bool = False) -> list[str]:
-    if expr is None or "courseOrHigher" in expr:
+    if expr is None or "courseOrHigher" in expr or "qualification" in expr:
         return []
     if "course" in expr:
         return [] if under_or else [expr["course"]]
@@ -40,7 +40,7 @@ def _classify(expr: Expr | None, graph: set[str], owner: str, warnings: list[str
     """Turn leaves into course (in graph) or external; warn on an OR with no in-graph alternative."""
     if expr is None:
         return None
-    if "courseOrHigher" in expr:
+    if "courseOrHigher" in expr or "qualification" in expr:
         return expr
     if "course" in expr:
         kind = "course" if expr["course"] in graph else "external"
@@ -58,6 +58,9 @@ def _met(expr: Expr | None, graph: set[str]) -> bool:
     """Whether a requirement can be met with map courses or a course-level rule confirmed separately."""
     if expr is None or "courseOrHigher" in expr:
         return True
+    # Preserve a course path even when placement or permission may also qualify.
+    if "qualification" in expr:
+        return False
     if "course" in expr:
         return expr["course"] in graph
     if "and" in expr:
@@ -69,6 +72,8 @@ def _pullable(expr: Expr, exists: Callable[[str], bool]) -> bool:
     """Whether the catalog has what expr needs: every course of an AND, one option of an OR."""
     if "courseOrHigher" in expr:
         return True
+    if "qualification" in expr:
+        return False
     if "course" in expr:
         return exists(expr["course"])
     if "and" in expr:
@@ -81,7 +86,7 @@ def _pulls(expr: Expr | None, graph: set[str], exists: Callable[[str], bool],
     """Courses to add so expr can be met (auto-built majors). An OR with no option met on the map takes every
     course of its first option that the catalog fully has (an option is a leaf or an AND group), and an OR
     nested in that option is settled the same way. Each OR settled is recorded in found as (its ids, added)."""
-    if expr is None or _met(expr, graph):
+    if expr is None or "qualification" in expr or _met(expr, graph):
         return []
     if "course" in expr:
         return [expr["course"]] if exists(expr["course"]) else []
@@ -96,7 +101,7 @@ def _pulls(expr: Expr | None, graph: set[str], exists: Callable[[str], bool],
 
 
 def _has_available_option(expr: Expr) -> bool:
-    if "course" in expr or "courseOrHigher" in expr:
+    if "course" in expr or "courseOrHigher" in expr or "qualification" in expr:
         return True
     if "external" in expr:
         return False
@@ -114,7 +119,7 @@ def to_output(expr: Expr) -> Logic:
     """Short form: an in-graph course with grade C becomes a plain string."""
     if "course" in expr:
         return expr["course"] if len(expr) == 1 else dict(expr)
-    if "external" in expr or "courseOrHigher" in expr:
+    if "external" in expr or "courseOrHigher" in expr or "qualification" in expr:
         return dict(expr)
     op = "and" if "and" in expr else "or"
     return {op: [to_output(c) for c in expr[op]]}
@@ -152,7 +157,7 @@ def _from_override(logic) -> Expr | None:
         return None
     if isinstance(logic, str):
         return {"course": logic}
-    if "course" in logic or "courseOrHigher" in logic:
+    if "course" in logic or "courseOrHigher" in logic or "qualification" in logic:
         return dict(logic)
     op = "and" if "and" in logic else "or"
     return {op: [_from_override(c) for c in logic[op]]}

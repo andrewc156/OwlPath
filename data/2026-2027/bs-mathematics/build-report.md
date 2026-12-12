@@ -12,6 +12,7 @@ None.
 - ISYE 4500: added ISYE 2600 so (ISYE 2600, STAT 2332) has an option on the map
 - MATH 2202: added MATH 1190 so (MATH 1190, MATH 1179, MATH 1189) has an option on the map
 - STAT 3125: added BIOL 1107 so (BIOL 1107, BIOL 1108, CHEM 1212) has an option on the map
+- MATH 1190: added MATH 1113 so (MATH 1113) has an option on the map
 
 ## Left out on purpose
 

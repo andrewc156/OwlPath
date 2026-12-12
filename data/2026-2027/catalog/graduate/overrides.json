@@ -32,7 +32,10 @@
           "minGrade": "B"
         }
       ]
-    }
+    },
+    "notes": [
+      "Banner registration requires a B or better in both prerequisites. The catalog lists both courses without a grade minimum."
+    ]
   },
   "STAT 8220": {
     "reason": "Catalog lists DS 7020 and STAT 7210 with no grade; Banner requires a B in DS 7020 and in STAT 8210 (the old number for STAT 7210). Show the stricter Banner minimum (user decision).",
@@ -47,7 +50,10 @@
           "minGrade": "B"
         }
       ]
-    }
+    },
+    "notes": [
+      "Banner registration requires a B or better in DS 7020 and STAT 8210 (now STAT 7210). The catalog lists both courses without a grade minimum."
+    ]
   },
   "ANIM 6105": {
     "reason": "Catalog: admission to the MA in Art & Design and ANIM 6100. Admission is a note; ANIM 6100 is the only course prerequisite.",

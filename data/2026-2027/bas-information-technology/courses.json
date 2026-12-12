@@ -118,9 +118,7 @@
         "major-required"
       ],
       "id": "CSE 3801",
-      "notes": [
-        "IT 3123 may be taken concurrently"
-      ],
+      "notes": [],
       "prereqs": {
         "or": [
           {
@@ -133,7 +131,10 @@
               }
             ]
           },
-          "IT 3123"
+          {
+            "concurrent": true,
+            "course": "IT 3123"
+          }
         ]
       },
       "title": "Professional Practices and Ethics"

@@ -28,7 +28,7 @@ function hasCourseOrHigher(expr: NExpr): boolean {
 }
 
 function hasExternalCourse(expr: NExpr): boolean {
-  return isGroup(expr) ? expr.children.some(hasExternalCourse) : expr.kind === 'external'
+  return isGroup(expr) ? expr.children.some(hasExternalCourse) : (expr.kind === 'external' || expr.kind === 'qualification')
 }
 
 function collectCourses(expr: NExpr, out: Set<string>): void {
@@ -59,7 +59,7 @@ export function buildGraph(courses: NCourse[]): Graph {
       if (!isGroup(expr)) {
         if (expr.kind === 'course') {
           if (known.has(expr.id)) link(expr.id, parentId, path, expr.minGrade)
-        } else if (expr.kind === 'external') {
+        } else if (expr.kind === 'external' || expr.kind === 'qualification') {
           if (parent) parent.externals.push(expr)
           else courseNode.externalOnlyGroups += 1
         }

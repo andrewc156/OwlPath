@@ -42,6 +42,13 @@ export function validateDataset(data) {
       children.forEach((child) => check(owner, child))
       return
     }
+    if ('qualification' in logic) {
+      if (typeof logic.qualification !== 'string' || !logic.qualification.trim() || Object.keys(logic).length !== 1) {
+        errors.push(`${owner}: invalid qualification`)
+      }
+      return
+    }
+    if ('concurrent' in logic && logic.concurrent !== true) errors.push(`${owner}: invalid concurrent flag`)
     if ('minTerms' in logic && (!Number.isSafeInteger(logic.minTerms) || logic.minTerms < 2)) {
       errors.push(`${owner}: invalid minTerms "${logic.minTerms}"`)
     }
