@@ -33,10 +33,10 @@ type CatalogMajor = {
 
 type ProgramSeoEntry = CatalogMajor & { catalogYear: string }
 
-function readCcseMajors(): CatalogMajor[] {
+function readSiteMajors(): CatalogMajor[] {
   const catalog: CatalogMajor[] = existsSync(INDEX_PATH)
     ? JSON.parse(readFileSync(INDEX_PATH, 'utf8')) : []
-  return catalog.filter((major) => major.college === CCSE_COLLEGE)
+  return catalog.filter((major) => major.college === CCSE_COLLEGE && major.level === 'undergraduate')
 }
 
 function readProgramCatalogYear(id: string): string {
@@ -50,13 +50,13 @@ function readProgramCatalogYear(id: string): string {
   }
 }
 
-function readCcseSeoEntries(): ProgramSeoEntry[] {
-  return readCcseMajors().map((major) => ({ ...major, catalogYear: readProgramCatalogYear(major.id) }))
+function readSiteSeoEntries(): ProgramSeoEntry[] {
+  return readSiteMajors().map((major) => ({ ...major, catalogYear: readProgramCatalogYear(major.id) }))
 }
 
 // Generate only the lazy imports the site offers. A wildcard import would ship
 // course maps for every college, even if the picker hid most of them.
-function ccseMajors(): Plugin {
+function siteMajors(): Plugin {
   const moduleId = 'virtual:owlpath-majors'
   return {
     name: 'owlpath-majors',
@@ -66,9 +66,9 @@ function ccseMajors(): Plugin {
     load(id) {
       if (id !== '\0' + moduleId) return
       this.addWatchFile(INDEX_PATH)
-      const majors = readCcseMajors()
+      const majors = readSiteMajors()
       if (!majors.length && this.environment.config.command === 'build' && !process.env.VITE_ALLOW_SAMPLE) {
-        this.error('OwlPath: no CCSE majors in the catalog index')
+        this.error('OwlPath: no undergraduate CCSE majors in the catalog index')
       }
       const dates = new Map<string, string>()
       for (const level of new Set(majors.map((m) => m.level))) {
@@ -89,8 +89,6 @@ function ccseMajors(): Plugin {
   }
 }
 
-// Emit static HTML entry pages per CCSE program alongside robots.txt and sitemap.xml so
-// search crawlers and social link unfurlers see program-specific metadata on static hosting.
 function seoPages(): Plugin {
   let base = SITE_BASE
   let siteUrl = buildSiteUrl(process.env.VITE_SITE_ORIGIN || SITE_ORIGIN, base)
@@ -109,7 +107,7 @@ function seoPages(): Plugin {
         const url = new URL(ctx.originalUrl, 'https://owlpath.local')
         const requested = url.searchParams.get('major') || majorFromPath(url.pathname, base)
         if (!requested) return applyPageMeta(html, siteMeta(siteUrl))
-        const major = readCcseSeoEntries().find((m) => m.id === requested)
+        const major = readSiteSeoEntries().find((m) => m.id === requested)
         return applyPageMeta(html, major ? programMeta(major, siteUrl) : siteMeta(siteUrl))
       },
     },
@@ -120,7 +118,7 @@ function seoPages(): Plugin {
         ? indexAsset.source
         : new TextDecoder().decode(indexAsset.source)
 
-      const programs = readCcseSeoEntries()
+      const programs = readSiteSeoEntries()
         .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
 
       indexAsset.source = applyPageMeta(
@@ -158,7 +156,7 @@ function seoPages(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), ccseMajors(), seoPages()],
+  plugins: [react(), siteMajors(), seoPages()],
   base: '/OwlPath/',
   // The app imports the dataset from ../data at the repo root.
   server: { fs: { allow: ['..'] } },

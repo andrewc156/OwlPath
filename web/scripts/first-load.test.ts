@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs'
 import { build } from 'vite'
 import { expect, test } from 'vitest'
 
-test('the production bundle contains one lazy course map per indexed CCSE major', async () => {
-  const catalog: { id: string; college: string }[] = JSON.parse(readFileSync(
+test('the production bundle contains one lazy course map per indexed undergraduate CCSE major', async () => {
+  const catalog: { id: string; college: string; level: string }[] = JSON.parse(readFileSync(
     new URL('../../data/2026-2027/majors.json', import.meta.url), 'utf8'))
-  const expected = catalog.filter((m) => m.college === 'College of Computing and Software Engineering')
+  const expected = catalog
+    .filter((m) => m.college === 'College of Computing and Software Engineering' && m.level === 'undergraduate')
     .map((m) => m.id).sort()
   expect(expected).toContain('bs-cs')
 

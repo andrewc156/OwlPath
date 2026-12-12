@@ -2,6 +2,7 @@
 import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, test, vi } from 'vitest'
+import { catalogFixture } from '../scripts/catalogFixture'
 import App from './App'
 import { AUTO_BUILT_TEXT } from './components/stateLabels'
 import { loadMajor } from './data/dataset'
@@ -42,7 +43,7 @@ test('a failed major load keeps the main landmark and offers Retry outside the a
 })
 
 test('the auto-built warning stays in the main landmark as a major loads', async () => {
-  const id = 'ms-cybersecurity'
+  const id = 'bs-artificial-intelligence'
   const dataset = await loadMajor(id)
   let finishLoad!: () => void
   vi.spyOn(majorLoad, 'fetchMajor').mockReturnValue(new Promise((resolve) => {
@@ -83,7 +84,7 @@ test('document metadata tracks root, program path, legacy query, unavailable lin
   const dsMap = new Map([
     ['bs-cs', await loadMajor('bs-cs')],
     ['bs-dsa', await loadMajor('bs-dsa')],
-    ['ms-cybersecurity', await loadMajor('ms-cybersecurity')],
+    ['bs-artificial-intelligence', await loadMajor('bs-artificial-intelligence')],
   ])
   vi.spyOn(majorLoad, 'fetchMajor').mockImplementation(async (id) => ({ status: 'ready', data: dsMap.get(id)! }))
   const originalUrl = window.location.href
@@ -116,14 +117,15 @@ test('document metadata tracks root, program path, legacy query, unavailable lin
     await act(async () => root.unmount())
 
     // Legacy ?major= URL still works and canonicalizes to the static program route.
-    root = await renderAt('/OwlPath/?major=ms-cybersecurity')
-    expect(document.title).toBe('MS Cybersecurity Prerequisite Map — OwlPath')
-    expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/programs/ms-cybersecurity/')
+    root = await renderAt('/OwlPath/?major=bs-artificial-intelligence')
+    expect(document.title).toBe('BS Artificial Intelligence Prerequisite Map — OwlPath')
+    expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/programs/bs-artificial-intelligence/')
     expect(head('meta[name="description"]', 'content')).toContain('not yet checked')
     await act(async () => root.unmount())
 
     // Unavailable major links keep root metadata.
-    root = await renderAt('/OwlPath/?major=bba-accounting')
+    root = await renderAt('/OwlPath/?major=ms-dsa')
+    expect(container.querySelector('.major-notice')?.textContent).toContain('undergraduate CCSE majors')
     expect(document.title).toBe('OwlPath — KSU CCSE Prerequisite Map')
     expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/')
 
@@ -166,16 +168,20 @@ test('document metadata tracks root, program path, legacy query, unavailable lin
   }
 })
 
-test('doctoral program shows the listing date and linked dissertation block', async () => {
+test('the app shows the listing date and links to catalog requirements for credit blocks', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
   const originalUrl = window.location.href
-  window.history.replaceState(null, '', '?major=phd-computer-science')
+  window.history.replaceState(null, '', '?major=bs-cs')
+  const data = await loadMajor('bs-cs')
+  const { creditBlocks } = catalogFixture('phd-computer-science').program
+  vi.spyOn(majorLoad, 'fetchMajor').mockResolvedValue({
+    status: 'ready', data: { ...data, program: { ...data.program, creditBlocks } },
+  })
   const container = document.createElement('div')
   const root = createRoot(container)
   try {
     await act(async () => root.render(createElement(App)))
-    await act(async () => vi.dynamicImportSettled())
     expect(container.querySelector('.subtitle time')?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     const block = container.querySelector('a[href*="poid=11628"]')?.parentElement
     expect(block?.textContent).toContain('CS 9900')
@@ -183,6 +189,7 @@ test('doctoral program shows the listing date and linked dissertation block', as
   } finally {
     act(() => root.unmount())
     window.history.replaceState(null, '', originalUrl)
+    vi.restoreAllMocks()
     vi.unstubAllGlobals()
   }
 })

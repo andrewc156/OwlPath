@@ -30,7 +30,7 @@ export type PageMeta = {
 const SITE_NAME = 'OwlPath'
 const SITE_TITLE = 'OwlPath — KSU CCSE Prerequisite Map'
 const SITE_DESCRIPTION =
-  'Interactive prerequisite map for Kennesaw State University CCSE degree programs. Explore course prerequisites, track progress, and see what unlocks next.'
+  'Explore course prerequisites for undergraduate CCSE majors at Kennesaw State University. Track your progress and see which courses you can take next.'
 
 /** Ensures a URL base path begins and ends with `/`. */
 export function normalizeBase(base = SITE_BASE): string {
@@ -191,7 +191,7 @@ export function renderSiteNoscript(programs: Pick<ProgramMetaInput, 'id' | 'name
     .join('\n')
   return [
     '    <noscript>',
-    `      <p>${escapeHtml(SITE_DESCRIPTION)} Enable JavaScript to explore the interactive map, or choose a CCSE program below:</p>`,
+    `      <p>${escapeHtml(SITE_DESCRIPTION)} Enable JavaScript to explore the interactive map, or choose a program below.</p>`,
     '      <ul>',
     items,
     '      </ul>',
@@ -204,7 +204,7 @@ export function renderProgramNoscript(program: ProgramMetaInput, base = SITE_BAS
   const rootHref = escapeHtml(normalizeBase(base))
   return [
     '    <noscript>',
-    `      <p>${escapeHtml(meta.description)} Enable JavaScript to view the interactive prerequisite map, or <a href="${rootHref}">browse all CCSE programs</a>.</p>`,
+    `      <p>${escapeHtml(meta.description)} Enable JavaScript to view the interactive prerequisite map, or <a href="${rootHref}">browse undergraduate CCSE programs</a>.</p>`,
     '    </noscript>',
   ].join('\n')
 }
