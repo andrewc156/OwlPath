@@ -540,7 +540,9 @@
         "major-elective"
       ],
       "id": "GEOG 4405",
-      "notes": [],
+      "notes": [
+        "ArcGIS software is used in class."
+      ],
       "prereqs": {
         "and": [
           "GEOG 3305",
@@ -559,7 +561,9 @@
         "major-elective"
       ],
       "id": "GEOG 4410",
-      "notes": [],
+      "notes": [
+        "ArcGIS software is used in this course."
+      ],
       "prereqs": "SURV 3320",
       "title": "Introduction to Remote Sensing"
     },
@@ -604,7 +608,9 @@
         "major-elective"
       ],
       "id": "GWST 2000",
-      "notes": [],
+      "notes": [
+        "All sections include a required supervised civic and community engagement project."
+      ],
       "prereqs": null,
       "title": "Introduction to Gender and Women\u2019s Studies"
     },

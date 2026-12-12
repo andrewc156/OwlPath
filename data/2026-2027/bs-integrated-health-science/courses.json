@@ -245,7 +245,8 @@
         "60 credit hours",
         "a major in the Wellstar College of Health",
         "Human Services",
-        "Non-majors with permission of department"
+        "Non-majors with permission of department",
+        "It is highly recommended that students complete the statistical pathway by registering for DATA 1501 or STAT 1401 to meet their Impact Mathematics & Quantitative Skills Requirement or Impact Technology, Mathematics & Sciences requirement."
       ],
       "prereqs": {
         "or": [
@@ -471,7 +472,9 @@
         "major-required"
       ],
       "id": "PH 3330",
-      "notes": [],
+      "notes": [
+        "This course is cross-listed with NURS 3330."
+      ],
       "prereqs": {
         "or": [
           {

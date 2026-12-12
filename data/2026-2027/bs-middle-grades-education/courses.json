@@ -142,7 +142,8 @@
       "id": "EDMG 4650",
       "notes": [
         "Pre-service certification and admission to Yearlong Clinical Experience required",
-        "Corequisite: two of EDMG 4401, EDMG 4402, EDMG 4403, EDMG 4404, EDMG 4408"
+        "Corequisite: two of EDMG 4401, EDMG 4402, EDMG 4403, EDMG 4404, EDMG 4408",
+        "Proof of liability insurance is required."
       ],
       "prereqs": "INED 4431",
       "title": "Yearlong Clinical Experience I"
@@ -158,7 +159,8 @@
       ],
       "id": "EDMG 4660",
       "notes": [
-        "Complete any two of EDMG 4401, EDMG 4402, EDMG 4403, and EDMG 4404."
+        "Complete any two of EDMG 4401, EDMG 4402, EDMG 4403, and EDMG 4404.",
+        "Proof of liability insurance is required."
       ],
       "prereqs": {
         "and": [
@@ -273,7 +275,9 @@
         "major-required"
       ],
       "id": "EDUC 2110",
-      "notes": [],
+      "notes": [
+        "Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": null,
       "title": "Investigating Critical & Contemporary Issues in Education"
     },
@@ -287,7 +291,9 @@
         "major-required"
       ],
       "id": "EDUC 2120",
-      "notes": [],
+      "notes": [
+        "Students will participate in 15 hours of service-learning field experiences. The field experience will consist of a placement in a community organization. Verification of professional liability insurance and a criminal background check are required prior to receiving a service-learning field placement."
+      ],
       "prereqs": null,
       "title": "Exploring Socio-Cultural Perspectives in Educational Contexts"
     },
@@ -301,7 +307,9 @@
         "major-required"
       ],
       "id": "EDUC 2130",
-      "notes": [],
+      "notes": [
+        "Students will participate in a combination of 15 hours of in-person and virtual field experiences. The in-person field experience will consist of a minimum of 5 hours of placement in a public school. Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": {
         "or": [
           "EDUC 2110",
@@ -365,7 +373,8 @@
       "notes": [
         "Admission to teacher education",
         "An issued pre-service certificate",
-        "The corequisite depends on the program"
+        "The corequisite depends on the program",
+        "Please see your advisor to confirm your academic program of study and scheduling."
       ],
       "prereqs": null,
       "title": "Introduction to the Yearlong Clinical Experience"
@@ -768,7 +777,8 @@
       ],
       "id": "HIST 4391",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "Course may be cross-leveled with HIST 6391."
       ],
       "prereqs": null,
       "title": "Emerging Themes in African History"
@@ -803,7 +813,8 @@
       ],
       "id": "INED 3300",
       "notes": [
-        "Admission to Teacher Education"
+        "Admission to Teacher Education",
+        "This course may be cross-leveled with INED 6400"
       ],
       "prereqs": null,
       "title": "Educating Students with Exceptionalities in Inclusive Settings"
@@ -838,7 +849,8 @@
       ],
       "id": "ISCI 2002",
       "notes": [
-        "Any four-hour laboratory science course at the 1000 or 2000 level"
+        "Any four-hour laboratory science course at the 1000 or 2000 level",
+        "Not acceptable for use as General Education requirement."
       ],
       "prereqs": null,
       "title": "Physical Science"

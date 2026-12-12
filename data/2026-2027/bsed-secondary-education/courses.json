@@ -420,7 +420,9 @@
         "conc-chemistry-teaching-field"
       ],
       "id": "CHEM 3700",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with CHEM 5700"
+      ],
       "prereqs": null,
       "title": "Environmental Chemistry"
     },
@@ -462,7 +464,8 @@
       ],
       "id": "EDSM 4414",
       "notes": [
-        "Admission to the Teacher Education Program : Obtain Pre-Service Certificate"
+        "Admission to the Teacher Education Program : Obtain Pre-Service Certificate",
+        "Proof of professional liability insurance and a pre-service teaching certificate is required."
       ],
       "prereqs": null,
       "title": "Teaching Secondary Math and Science- Practicum I"
@@ -477,7 +480,9 @@
         "major-required"
       ],
       "id": "EDUC 2110",
-      "notes": [],
+      "notes": [
+        "Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": null,
       "title": "Investigating Critical & Contemporary Issues in Education"
     },
@@ -491,7 +496,9 @@
         "major-required"
       ],
       "id": "EDUC 2120",
-      "notes": [],
+      "notes": [
+        "Students will participate in 15 hours of service-learning field experiences. The field experience will consist of a placement in a community organization. Verification of professional liability insurance and a criminal background check are required prior to receiving a service-learning field placement."
+      ],
       "prereqs": null,
       "title": "Exploring Socio-Cultural Perspectives in Educational Contexts"
     },
@@ -505,7 +512,9 @@
         "major-required"
       ],
       "id": "EDUC 2130",
-      "notes": [],
+      "notes": [
+        "Students will participate in a combination of 15 hours of in-person and virtual field experiences. The in-person field experience will consist of a minimum of 5 hours of placement in a public school. Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": {
         "or": [
           "EDUC 2110",
@@ -567,7 +576,8 @@
       "notes": [
         "Admission to teacher education",
         "An issued pre-service certificate",
-        "The corequisite depends on the program"
+        "The corequisite depends on the program",
+        "Please see your advisor to confirm your academic program of study and scheduling."
       ],
       "prereqs": null,
       "title": "Introduction to the Yearlong Clinical Experience"
@@ -600,7 +610,8 @@
       ],
       "id": "INED 3300",
       "notes": [
-        "Admission to Teacher Education"
+        "Admission to Teacher Education",
+        "This course may be cross-leveled with INED 6400"
       ],
       "prereqs": null,
       "title": "Educating Students with Exceptionalities in Inclusive Settings"
@@ -854,7 +865,9 @@
         "conc-mathematics-teaching-field"
       ],
       "id": "MAED 4426",
-      "notes": [],
+      "notes": [
+        "Proof of professional liability insurance and a pre-service teaching certificate is required."
+      ],
       "prereqs": "MAED 4424",
       "title": "Teaching Secondary Mathematics- Practicum II"
     },
@@ -888,7 +901,8 @@
       ],
       "id": "MAED 4650",
       "notes": [
-        "Admission to Teacher Education Program"
+        "Admission to Teacher Education Program",
+        "Proof of professional liability insurance and a pre-service teaching certificate is required."
       ],
       "prereqs": null,
       "title": "Yearlong Clinical Experience I"
@@ -904,7 +918,8 @@
       ],
       "id": "MAED 4660",
       "notes": [
-        "eligibility to take GACE"
+        "eligibility to take GACE",
+        "Proof of liability insurance is required as well as a background check."
       ],
       "prereqs": "MAED 4650",
       "title": "Yearlong Clinical Experience II"

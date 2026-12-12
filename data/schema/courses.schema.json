@@ -55,12 +55,12 @@
         { "$ref": "#/$defs/courseId", "description": "In-graph course, minimum grade C" },
         {
           "type": "object", "additionalProperties": false, "required": ["course"],
-          "anyOf": [{ "required": ["minGrade"] }, { "required": ["minTerms"] }],
-          "properties": { "course": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "minTerms": { "type": "integer", "minimum": 2 } }
+          "anyOf": [{ "required": ["inactive"] }, { "required": ["minGrade"] }, { "required": ["minTerms"] }],
+          "properties": { "course": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "inactive": { "const": true }, "minTerms": { "type": "integer", "minimum": 2 } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["external"],
-          "properties": { "external": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "minTerms": { "type": "integer", "minimum": 2 } }
+          "properties": { "external": { "$ref": "#/$defs/courseId" }, "minGrade": { "$ref": "#/$defs/grade" }, "inactive": { "const": true }, "minTerms": { "type": "integer", "minimum": 2 } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["courseOrHigher"],
@@ -83,7 +83,7 @@
       "properties": {
         "id": { "$ref": "#/$defs/courseId" },
         "title": { "type": "string", "minLength": 1 },
-        "credits": { "type": "string", "pattern": "^\\d+(-\\d+)?$" },
+        "credits": { "type": "string", "pattern": "^\\d+(-\\d+|(, \\d+)* or \\d+)?$" },
         "description": { "type": "string" },
         "catalogYear": { "type": "string" },
         "catalogUrl": { "type": "string", "pattern": "^https://catalog\\.kennesaw\\.edu/", "description": "The course's KSU catalog page; it feeds a link href in the app." },

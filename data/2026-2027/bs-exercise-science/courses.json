@@ -130,7 +130,9 @@
         "core-field"
       ],
       "id": "BIOL 2252",
-      "notes": [],
+      "notes": [
+        "Cannot be used for credit toward a degree in Biology"
+      ],
       "prereqs": "BIOL 2251",
       "title": "Anatomy & Physiology II"
     },

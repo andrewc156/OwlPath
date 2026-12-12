@@ -103,7 +103,8 @@
       ],
       "id": "TPS 1510",
       "notes": [
-        "TPS Major"
+        "TPS Major",
+        "Students can expect to meet for up to three hours a week."
       ],
       "prereqs": null,
       "title": "Devising Performance Lab"
@@ -169,7 +170,9 @@
         "core-field"
       ],
       "id": "TPS 2713",
-      "notes": [],
+      "notes": [
+        "This course may be repeated for up to 6 credit hours."
+      ],
       "prereqs": "TPS 1713",
       "title": "Scenic and Lighting Production"
     },
@@ -183,7 +186,9 @@
         "core-field"
       ],
       "id": "TPS 2714",
-      "notes": [],
+      "notes": [
+        "This course may be repeated for up to 6 credit hours."
+      ],
       "prereqs": "TPS 1713",
       "title": "Costume Production"
     },
@@ -266,7 +271,8 @@
       ],
       "id": "TPS 3050",
       "notes": [
-        "Enrollment by audition only"
+        "Enrollment by audition only",
+        "This course may be repeatable for up to 6 credit hours."
       ],
       "prereqs": null,
       "title": "Applied Performance and Production"
@@ -282,7 +288,8 @@
       ],
       "id": "TPS 3051",
       "notes": [
-        "Enrollment by application only"
+        "Enrollment by application only",
+        "This course may be repeatable for up to 6 credit hours."
       ],
       "prereqs": null,
       "title": "Design and Production"
@@ -298,7 +305,8 @@
       ],
       "id": "TPS 3052",
       "notes": [
-        "Enrollment by application only"
+        "Enrollment by application only",
+        "This course may be repeatable for up to 6 credit hours."
       ],
       "prereqs": null,
       "title": "Production Creative Team"
@@ -314,7 +322,8 @@
       ],
       "id": "TPS 3053",
       "notes": [
-        "Enrollment by application only"
+        "Enrollment by application only",
+        "This course may be repeated for up to 6 credit hours."
       ],
       "prereqs": null,
       "title": "Dramaturgy for Production"
@@ -510,7 +519,9 @@
         "conc-performance-studies"
       ],
       "id": "TPS 3510",
-      "notes": [],
+      "notes": [
+        "Students should expect to complete 10-25 hours of coursework off campus at a community partner site outside of designated class time. Some sites may require a background check and/or volunteer training."
+      ],
       "prereqs": "TPS 1500",
       "title": "Applied Theatre in Community"
     },
@@ -685,7 +696,8 @@
       ],
       "id": "TPS 4010",
       "notes": [
-        "permission of the instructor . Audition required"
+        "permission of the instructor . Audition required",
+        "May be taken three times for a total of 6 credit hours."
       ],
       "prereqs": "TPS 1600",
       "title": "Storytelling Practicum"
@@ -745,7 +757,8 @@
       ],
       "id": "TPS 4050",
       "notes": [
-        "Enrollment by audition only"
+        "Enrollment by audition only",
+        "This course may be repeated for up to 8 credit hours."
       ],
       "prereqs": null,
       "title": "Advanced Applied Performance and Production"
@@ -761,7 +774,8 @@
       ],
       "id": "TPS 4051",
       "notes": [
-        "Enrollment by application only"
+        "Enrollment by application only",
+        "This course may be repeated for up to 8 credit hours."
       ],
       "prereqs": null,
       "title": "Advanced Design and Production"
@@ -777,7 +791,8 @@
       ],
       "id": "TPS 4052",
       "notes": [
-        "Enrollment by application only"
+        "Enrollment by application only",
+        "This course may be repeated for up to 8 credit hours."
       ],
       "prereqs": null,
       "title": "Advanced Production Creative Team"
@@ -967,7 +982,9 @@
         "major-required"
       ],
       "id": "TPS 4860",
-      "notes": [],
+      "notes": [
+        "This course may be repeated for up to 9 credit hours."
+      ],
       "prereqs": {
         "and": [
           "TPS 1713",

@@ -188,7 +188,9 @@
         "conc-pharmaceutical-chemistry"
       ],
       "id": "CHEM 3010",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with CHEM 5010"
+      ],
       "prereqs": {
         "and": [
           "CHEM 1212",
@@ -318,7 +320,9 @@
         "major-required"
       ],
       "id": "CHEM 3500",
-      "notes": [],
+      "notes": [
+        "Biochemistry majors are required to take CHEM 3501, CHEM 3501L, and CHEM 3502."
+      ],
       "prereqs": {
         "and": [
           "CHEM 3361",
@@ -429,7 +433,9 @@
         "conc-pharmaceutical-chemistry"
       ],
       "id": "CHEM 3800",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with CHEM 5800"
+      ],
       "prereqs": {
         "and": [
           "CHEM 2800",

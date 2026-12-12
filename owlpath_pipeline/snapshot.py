@@ -86,7 +86,8 @@ def write_snapshot(snap: Snapshot, data_dir: Path = config.DATA_DIR) -> None:
     head = {"catalogYear": config.CATALOG_YEAR, "level": snap.level, "catoid": config.catoid(snap.level)}
     _dump(out / "catalog-courses.json", {**head, "courses": {
         cid: {"title": c.title, "credits": c.credits, "description": c.description,
-              "prereqText": c.prereq_text, "coreqText": c.coreq_text, "url": c.url, "warnings": c.warnings}
+              "prereqText": c.prereq_text, "coreqText": c.coreq_text, "url": c.url, "warnings": c.warnings,
+              **({"catalogNote": c.catalog_note} if c.catalog_note else {})}
         for cid, c in snap.courses.items()}})
     _dump(out / "programs.json", {**head, "programs": snap.programs,
                                   "outOfScope": [{"poid": r.poid, "name": r.name} for r in snap.out_of_scope]})
@@ -96,7 +97,7 @@ def load_courses(level: str, data_dir: Path = config.DATA_DIR) -> dict[str, RawC
     raw = json.loads((_dir(level, data_dir) / "catalog-courses.json").read_text(encoding="utf-8"))
     return {cid: RawCourse(id=cid, title=c["title"], credits=c["credits"], description=c["description"],
                            prereq_text=c["prereqText"], coreq_text=c["coreqText"], url=c["url"],
-                           warnings=list(c["warnings"]))
+                           warnings=list(c["warnings"]), catalog_note=c.get("catalogNote"))
             for cid, c in raw["courses"].items()}
 
 

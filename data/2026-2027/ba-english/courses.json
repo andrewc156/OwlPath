@@ -41,7 +41,9 @@
         "conc-literature-and-culture"
       ],
       "id": "AMST 3740",
-      "notes": [],
+      "notes": [
+        "Course may be repeated for credit provided the content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "American Popular Culture"
     },
@@ -242,7 +244,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 3232",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Topics in Drama"
     },
@@ -256,7 +260,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 3320",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Scriptural Literature"
     },
@@ -270,7 +276,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 3324",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "New Testament as Literature"
     },
@@ -371,7 +379,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 3510",
-      "notes": [],
+      "notes": [
+        "This course may be cross-listed with BLCK 3510."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Black Women Writers"
     },
@@ -415,7 +425,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4230",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 2145",
       "title": "Theory-Based Studies in Literature"
     },
@@ -443,7 +455,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4360",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "American Literature Before 1800"
     },
@@ -499,7 +513,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4380",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "World Literature Before 1800"
     },
@@ -527,7 +543,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4460",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "19th-Century American Literature"
     },
@@ -541,7 +559,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4470",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "19th-Century British Literature"
     },
@@ -555,7 +575,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4480",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "19th-Century World Literature"
     },
@@ -569,7 +591,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4560",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "20th-Century and 21st-Century American Literature"
     },
@@ -583,7 +607,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4570",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "20th-Century and 21st-Century British Literature"
     },
@@ -597,7 +623,9 @@
         "conc-literature-and-culture"
       ],
       "id": "ENGL 4580",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "20th-Century and 21st-Century World Literature"
     },
@@ -629,7 +657,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "FILM 3105",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with STVW 6490"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Screenwriting"
     },
@@ -870,10 +900,12 @@
             "external": "ENGL 2120"
           },
           {
-            "external": "ENGL 2121"
+            "external": "ENGL 2121",
+            "inactive": true
           },
           {
-            "external": "ENGL 2122"
+            "external": "ENGL 2122",
+            "inactive": true
           },
           {
             "external": "ENGL 2130"
@@ -885,7 +917,8 @@
             "external": "ENGL 2132"
           },
           {
-            "external": "ENGL 2300"
+            "external": "ENGL 2300",
+            "inactive": true
           }
         ]
       },
@@ -916,7 +949,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "LING 3030",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering. This course may be cross-leveled with PRWR 6730."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Applied Linguistics"
     },
@@ -1017,7 +1052,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "LING 3760",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6760"
+      ],
       "prereqs": "ENGL 1102",
       "title": "World Englishes"
     },
@@ -1046,7 +1083,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3100",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6470"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Poetry Writing"
     },
@@ -1060,7 +1099,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3110",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6480"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Playwriting"
     },
@@ -1074,7 +1115,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3111",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6440"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Professional Editing"
     },
@@ -1088,7 +1131,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3120",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6460"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Fiction Writing"
     },
@@ -1116,7 +1161,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3130",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6520"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Creative Nonfiction"
     },
@@ -1160,7 +1207,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3151",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6151."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Digital Storytelling"
     },
@@ -1188,7 +1237,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3160",
-      "notes": [],
+      "notes": [
+        "These courses can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Argumentative Writing"
     },
@@ -1202,7 +1253,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3170",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once if content differs entirely from a previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Environmental Writing and Literature"
     },
@@ -1230,7 +1283,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3650",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6650."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Literacy Studies"
     },
@@ -1244,7 +1299,9 @@
         "conc-writing-and-linguistics"
       ],
       "id": "WRIT 3810",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 7810"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Research Methods for Writers"
     },

@@ -434,7 +434,9 @@
         "core-field"
       ],
       "id": "EDG 1211",
-      "notes": [],
+      "notes": [
+        "Students must provide a notebook computer with a Windows OS and inclusive hardware facilitating the efficient operation of SolidWorks. Students must provide a stable Internet connection in support of out-of-class work and assignment submissions."
+      ],
       "prereqs": null,
       "title": "Engineering Graphics I"
     },
@@ -795,7 +797,9 @@
         "major-elective"
       ],
       "id": "MATH 2335",
-      "notes": [],
+      "notes": [
+        "Not intended for mathematics or mathematics education majors. Not intended for mathematics or mathematics education majors."
+      ],
       "prereqs": {
         "and": [
           "MATH 2202",
@@ -855,7 +859,9 @@
         "major-elective"
       ],
       "id": "MATH 3261",
-      "notes": [],
+      "notes": [
+        "Extensive computer use will be incorporated"
+      ],
       "prereqs": {
         "and": [
           "MATH 3260",
@@ -882,7 +888,9 @@
         "core-field"
       ],
       "id": "ME 1311",
-      "notes": [],
+      "notes": [
+        "This course will provide an introduction to fundamental computing principles and programming concepts. Students will use the high-level programming language, MATLAB, to develop and implement programs to solve engineering problems. Basic programming concepts covered include: algorithm design, data types, flow control, functions, sorting, plotting, simulation, and numerical methods."
+      ],
       "prereqs": "MATH 1190",
       "title": "MATLAB for Engineers with Applications"
     },
@@ -999,7 +1007,9 @@
         "major-elective"
       ],
       "id": "ME 4304",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with ME 6304"
+      ],
       "prereqs": {
         "and": [
           "ME 3101",

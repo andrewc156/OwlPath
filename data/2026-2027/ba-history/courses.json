@@ -803,7 +803,8 @@
       ],
       "id": "HIST 4391",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "Course may be cross-leveled with HIST 6391."
       ],
       "prereqs": null,
       "title": "Emerging Themes in African History"
@@ -1123,7 +1124,8 @@
       ],
       "id": "HIST 4471",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "Course may be cross-leveled with HIST 6471."
       ],
       "prereqs": null,
       "title": "Recent United States History"
@@ -1139,7 +1141,8 @@
       ],
       "id": "HIST 4495",
       "notes": [
-        "Departmental Approval"
+        "Departmental Approval",
+        "This course should not be taken before the second semester of the junior year and may be repeated once for credit."
       ],
       "prereqs": "HIST 3100",
       "title": "Research Seminar in US History"
@@ -1155,7 +1158,8 @@
       ],
       "id": "HIST 4496",
       "notes": [
-        "Departmental Approval"
+        "Departmental Approval",
+        "This course should not be taken before the second semester of the junior year and may be repeated once for credit."
       ],
       "prereqs": "HIST 3100",
       "title": "Research Seminar in European History"
@@ -1171,7 +1175,8 @@
       ],
       "id": "HIST 4497",
       "notes": [
-        "Departmental Approval"
+        "Departmental Approval",
+        "This course should not be taken before the second semester of the junior year and may be repeated once for credit."
       ],
       "prereqs": "HIST 3100",
       "title": "Research Seminar in non-Western History"
@@ -1187,7 +1192,8 @@
       ],
       "id": "HIST 4498",
       "notes": [
-        "Departmental Approval"
+        "Departmental Approval",
+        "This course should not be taken before the second semester of the junior year and may be repeated once for credit."
       ],
       "prereqs": "HIST 3100",
       "title": "Research Seminar in World History"
@@ -1331,7 +1337,8 @@
       ],
       "id": "HIST 4640",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "This course may be cross-leveled with HIST 6640."
       ],
       "prereqs": null,
       "title": "Modern Ireland"
@@ -1347,7 +1354,8 @@
       ],
       "id": "HIST 4654",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "This course may be cross-leveled with HIST 6654."
       ],
       "prereqs": null,
       "title": "Russia to 1861"
@@ -1363,7 +1371,8 @@
       ],
       "id": "HIST 4655",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "Course may be cross-leveled with HIST 6655."
       ],
       "prereqs": null,
       "title": "Russia Since 1861"

@@ -185,7 +185,9 @@
         "major-required"
       ],
       "id": "FILM 3105",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with STVW 6490"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Screenwriting"
     },
@@ -234,7 +236,8 @@
       "id": "JOUR 3360",
       "notes": [
         "must be a declared major in the School of Communication",
-        "Media. Non-Majors: Permission of the School required"
+        "Media. Non-Majors: Permission of the School required",
+        "Personal digital camera required."
       ],
       "prereqs": "COMM 2340",
       "title": "Photojournalism"
@@ -680,7 +683,9 @@
         "major-required"
       ],
       "id": "WRIT 3151",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with PRWR 6151."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Digital Storytelling"
     },

@@ -823,7 +823,9 @@
         "core-field"
       ],
       "id": "MATH 2345",
-      "notes": [],
+      "notes": [
+        "Not intended for mathematics or mathematics education majors."
+      ],
       "prereqs": {
         "or": [
           "MATH 1113",

@@ -463,7 +463,9 @@
         "major-elective"
       ],
       "id": "POLS 3850",
-      "notes": [],
+      "notes": [
+        "This course may be cross-listed with HS 3850."
+      ],
       "prereqs": null,
       "title": "Introduction to Nongovernmental Organizations and Development"
     },

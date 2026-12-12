@@ -10,3 +10,8 @@ test('CS 3305 reads naturally', () =>
   ))
 test('single leaf', () => expect(describeLogic(prereqsOf('MATH 1190'))).toBe('MATH 1113'))
 test('null', () => expect(describeLogic(null)).toBe('None'))
+
+test('inactive courses retain their IDs for past credit', () => {
+  expect(describeLogic({ kind: 'external', id: 'ENGL 2121', minGrade: 'C', inactive: true }))
+    .toBe('ENGL 2121 (outside program) [inactive]')
+})

@@ -38,3 +38,4 @@ class RawCourse:
     coreq_text: str | None
     url: str
     warnings: list[str] = field(default_factory=list)  # reader problems, reported by the build
+    catalog_note: str | None = None

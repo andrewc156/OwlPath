@@ -318,14 +318,15 @@
       "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=84&coid=138378",
       "catalogYear": "2026-2027",
       "coreqs": null,
-      "credits": "3-9",
+      "credits": "3, 6 or 9",
       "description": "This course offers engaging, measurable, and scalable methods of learning to enlist a new generation of cybersecurity professionals. The course revolves around participation in various experiential learning opportunities, which are designed to provide practical experiences and challenges to help students develop and improve their skills and problem-solving abilities. Students are responsible for securing their own experiential learning opportunity prior to enrolling in this course.",
       "groups": [
         "major-elective"
       ],
       "id": "CYBR 3397",
       "notes": [
-        "Approval by the Career and Internship Advisor required"
+        "Approval by the Career and Internship Advisor required",
+        "Hours per week 3 credit hours = 10-18 hours/week, 150 total hours 6 credit hours = 19- 28 hours/week, 300 total hours 9 credit hours = 29-38 hours/week, 450 total hours"
       ],
       "prereqs": "CYBR 3100",
       "title": "Experiential Learning in Cybersecurity"

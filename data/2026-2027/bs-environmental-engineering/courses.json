@@ -555,7 +555,9 @@
         "major-required"
       ],
       "id": "ENVS 2202",
-      "notes": [],
+      "notes": [
+        "This course is managed through the cooperative academic agreement known as eCore."
+      ],
       "prereqs": null,
       "title": "Environmental Science"
     },

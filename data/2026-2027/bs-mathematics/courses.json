@@ -77,7 +77,9 @@
         "prereq-only"
       ],
       "id": "ACCT 2102",
-      "notes": [],
+      "notes": [
+        "Exams are held at locations and times other than normal class meeting times. Students will receive an email during the registration period from the department with the date and time of the exams."
+      ],
       "prereqs": "ACCT 2101",
       "title": "Principles of Accounting II"
     },
@@ -674,7 +676,9 @@
         "prereq-only"
       ],
       "id": "MATH 1101",
-      "notes": [],
+      "notes": [
+        "This course is managed through the cooperative academic agreement known as eCore."
+      ],
       "prereqs": null,
       "title": "Introduction to Mathematical Modeling"
     },
@@ -790,7 +794,9 @@
         "prereq-only"
       ],
       "id": "MATH 2345",
-      "notes": [],
+      "notes": [
+        "Not intended for mathematics or mathematics education majors."
+      ],
       "prereqs": {
         "or": [
           "MATH 1113",
@@ -869,7 +875,9 @@
         "conc-computational-and-applied-mathematics"
       ],
       "id": "MATH 3261",
-      "notes": [],
+      "notes": [
+        "Extensive computer use will be incorporated"
+      ],
       "prereqs": {
         "and": [
           "MATH 3260",
@@ -904,7 +912,9 @@
         "conc-discrete-mathematics-and-operations-research"
       ],
       "id": "MATH 3272",
-      "notes": [],
+      "notes": [
+        "Selected applications will be discussed."
+      ],
       "prereqs": "MATH 3260",
       "title": "Introduction to Linear Programming"
     },
@@ -958,7 +968,9 @@
         "major-required"
       ],
       "id": "MATH 3332",
-      "notes": [],
+      "notes": [
+        "The MINITAB statistical software package is used."
+      ],
       "prereqs": "MATH 2203",
       "title": "Probability Theory"
     },

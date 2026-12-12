@@ -57,7 +57,9 @@
         "prereq-only"
       ],
       "id": "ACCT 2102",
-      "notes": [],
+      "notes": [
+        "Exams are held at locations and times other than normal class meeting times. Students will receive an email during the registration period from the department with the date and time of the exams."
+      ],
       "prereqs": "ACCT 2101",
       "title": "Principles of Accounting II"
     },
@@ -229,7 +231,9 @@
         "conc-human-environmental"
       ],
       "id": "ENVS 3720",
-      "notes": [],
+      "notes": [
+        "This course is cross-listed with BIOL 3720."
+      ],
       "prereqs": {
         "or": [
           {
@@ -679,7 +683,9 @@
         "major-required"
       ],
       "id": "GEOG 4405",
-      "notes": [],
+      "notes": [
+        "ArcGIS software is used in class."
+      ],
       "prereqs": {
         "and": [
           "GEOG 3305",
@@ -698,7 +704,9 @@
         "major-required"
       ],
       "id": "GEOG 4410",
-      "notes": [],
+      "notes": [
+        "ArcGIS software is used in this course."
+      ],
       "prereqs": "SURV 3320",
       "title": "Introduction to Remote Sensing"
     },

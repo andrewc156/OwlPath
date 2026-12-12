@@ -357,7 +357,9 @@
         "major-required"
       ],
       "id": "ISYE 1001L",
-      "notes": [],
+      "notes": [
+        "This is the preferred lab in the 2-course orientation sequence for Industrial and Systems Engineering majors, along with the required lecture ENGR 1000. However, it is open to all students, and it is an allowable lab for all engineering majors' orientation lab requirement."
+      ],
       "prereqs": "ENGR 1000",
       "title": "Introduction to Industrial and Systems Engineering Lab"
     },

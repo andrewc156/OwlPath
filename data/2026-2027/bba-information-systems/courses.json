@@ -54,7 +54,9 @@
         "core-field"
       ],
       "id": "ACCT 2102",
-      "notes": [],
+      "notes": [
+        "Exams are held at locations and times other than normal class meeting times. Students will receive an email during the registration period from the department with the date and time of the exams."
+      ],
       "prereqs": "ACCT 2101",
       "title": "Principles of Accounting II"
     },
@@ -381,7 +383,9 @@
         "conc-financial-technology-fintech"
       ],
       "id": "FTA 3810",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with FIS 6810."
+      ],
       "prereqs": null,
       "title": "Payments Processing"
     },
@@ -395,7 +399,9 @@
         "conc-financial-technology-fintech"
       ],
       "id": "FTA 3860",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with FIS 6860."
+      ],
       "prereqs": null,
       "title": "Emerging Payments Technology"
     },
@@ -409,7 +415,9 @@
         "major-project"
       ],
       "id": "FTA 3890",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with FIS 6890."
+      ],
       "prereqs": null,
       "title": "Experiential Learning"
     },
@@ -568,14 +576,15 @@
       "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=84&coid=137175",
       "catalogYear": "2026-2027",
       "coreqs": null,
-      "credits": "0-3",
+      "credits": "0 or 3",
       "description": "This course offers engaging, measurable, and scalable methods of learning to enlist a new generation of information systems professionals. The course revolves around participation in various experiential learning opportunities, which are designed to provide hands\u2010on experiences and challenges to help students to develop and improve their skills and problem-solving abilities. Students are responsible for securing their own experiential learning opportunity prior to enrolling in this course.",
       "groups": [
         "major-required"
       ],
       "id": "IS 3397",
       "notes": [
-        "Approval of the Career and Internship Advisor (KSU Career Planning and Development) required"
+        "Approval of the Career and Internship Advisor (KSU Career Planning and Development) required",
+        "This course is repeatable for credit. If the student chooses to complete this course for three credit hours, their experience must include 150 field hours."
       ],
       "prereqs": "IS 3100",
       "title": "Experiential Learning in Information Systems"

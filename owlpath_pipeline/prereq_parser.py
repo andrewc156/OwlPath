@@ -349,6 +349,9 @@ def _clauses(text: str) -> list[str]:
 
 def parse_requirement(text: str) -> ParseResult:
     warnings: list[str] = []
+    if re.match(r"Admission to .+ Program,", text, re.I) and not re.search(r"\b[A-Z]{2,4} \d{4}", text):
+        return ParseResult(None, [text.strip()])
+    inactive = set(re.findall(r"([A-Z]{2,4} \d{4}[A-Z]?)\s*\[inactive\]", text, re.I))
     clean = _normalize(text)
     clauses = [re.sub(r"^and\s+", "", c, flags=re.IGNORECASE) for c in _clauses(clean)]
     if len(clauses) > 1 and any(re.search(r":(\s|$)", c) and re.search(r"[A-Z]{2,4} \d{4}", c) for c in clauses):
@@ -380,4 +383,14 @@ def parse_requirement(text: str) -> ParseResult:
         return ParseResult(None, extra_notes, warnings)
     notes: list[str] = []
     expr = exprs[0] if len(exprs) == 1 else {"and": exprs}
-    return ParseResult(_finish(expr, notes), notes + extra_notes, warnings)
+    result = _finish(expr, notes)
+
+    def mark_inactive(node: Expr) -> None:
+        if node.get("course") in inactive:
+            node["inactive"] = True
+        for child in node.get("and", node.get("or", [])):
+            mark_inactive(child)
+
+    if inactive and result:
+        mark_inactive(result)
+    return ParseResult(result, notes + extra_notes, warnings)

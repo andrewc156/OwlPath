@@ -161,7 +161,9 @@
         "major-required"
       ],
       "id": "NURS 3330",
-      "notes": [],
+      "notes": [
+        "This course is cross-listed with PH 3330."
+      ],
       "prereqs": {
         "or": [
           "PH 2100",
@@ -249,7 +251,9 @@
         "major-required"
       ],
       "id": "PH 3330",
-      "notes": [],
+      "notes": [
+        "This course is cross-listed with NURS 3330."
+      ],
       "prereqs": {
         "or": [
           "PH 2100",

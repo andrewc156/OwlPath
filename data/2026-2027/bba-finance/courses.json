@@ -52,7 +52,9 @@
         "core-field"
       ],
       "id": "ACCT 2102",
-      "notes": [],
+      "notes": [
+        "Exams are held at locations and times other than normal class meeting times. Students will receive an email during the registration period from the department with the date and time of the exams."
+      ],
       "prereqs": "ACCT 2101",
       "title": "Principles of Accounting II"
     },
@@ -778,7 +780,8 @@
       "id": "ECON 4810",
       "notes": [
         "Admission to a Coles BBA Program",
-        "a Coles Partner Student"
+        "a Coles Partner Student",
+        "This course may be cross-leveled with ECON 7730."
       ],
       "prereqs": {
         "and": [
@@ -800,7 +803,8 @@
       "id": "ECON 4850",
       "notes": [
         "Admission to a Coles BBA Program",
-        "a Coles Partner Student"
+        "a Coles Partner Student",
+        "This course may be cross-leveled with ECON 7750."
       ],
       "prereqs": {
         "and": [
@@ -829,7 +833,8 @@
       "id": "ECON 4870",
       "notes": [
         "Admission to a Coles BBA Program",
-        "a Coles Partner Student"
+        "a Coles Partner Student",
+        "This course may be cross-leveled with ECON 7770"
       ],
       "prereqs": "ECON 2300",
       "title": "Advanced Operations Research"
@@ -1290,7 +1295,8 @@
       ],
       "id": "MATH 1160",
       "notes": [
-        "By Placement"
+        "By Placement",
+        "This course is not intended for majors within the College of Science and Mathematics or the Southern Polytechnic College of Engineering."
       ],
       "prereqs": {
         "or": [

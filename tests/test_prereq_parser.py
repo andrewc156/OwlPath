@@ -232,7 +232,7 @@ def test_missing_operator_is_fine_when_and_or_or_give_the_same_requirement():
 
 def test_inactive_markers_and_one_of_the_following_prefix():
     r = parse_requirement("One of the following courses: ENGL 2110, ENGL 2121 [Inactive], or ENGL 2300 [Inactive] .")
-    assert r.expr == {"or": [C("ENGL 2110"), C("ENGL 2121"), C("ENGL 2300")]} and r.warnings == []
+    assert r.expr == {"or": [C("ENGL 2110"), {**C("ENGL 2121"), "inactive": True}, {**C("ENGL 2300"), "inactive": True}]} and r.warnings == []
 
 
 def test_recommended_clause_is_a_note():
@@ -258,3 +258,9 @@ def test_more_requirement_words():
     for text in ["DANC 3200 or Dance Major or Dance Minor", "ENGL 2110 and Completion of 90 hours",
                  "ARH 3990 and ENGL 1102; senior status.", "POLS 2280 and consent of the department chair"]:
         assert parse_requirement(text).warnings == [], text
+
+
+def test_admission_program_names_are_one_clause():
+    text = "Admission to Computer Science Ph.D. Program, Computer Science M.S. Program, or Analytics and Data Science Ph.D. Program"
+    result = parse_requirement(text)
+    assert result.expr is None and result.notes == [text] and not result.warnings

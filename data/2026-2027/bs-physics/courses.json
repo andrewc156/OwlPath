@@ -39,7 +39,9 @@
         "conc-mechanical-engineering"
       ],
       "id": "EDG 1211",
-      "notes": [],
+      "notes": [
+        "Students must provide a notebook computer with a Windows OS and inclusive hardware facilitating the efficient operation of SolidWorks. Students must provide a stable Internet connection in support of out-of-class work and assignment submissions."
+      ],
       "prereqs": null,
       "title": "Engineering Graphics I"
     },
