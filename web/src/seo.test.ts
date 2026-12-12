@@ -16,9 +16,10 @@ import {
   siteMeta,
 } from './seo'
 
-test('siteMeta describes OwlPath CCSE maps with canonical production URLs', () => {
+test('siteMeta describes undergraduate CCSE maps with canonical production URLs', () => {
   const meta = siteMeta()
   expect(meta.title).toBe('OwlPath — KSU CCSE Prerequisite Map')
+  expect(meta.description).toContain('undergraduate CCSE')
   expect(meta.description.length).toBeGreaterThanOrEqual(80)
   expect(meta.description.length).toBeLessThanOrEqual(160)
   expect(meta.canonicalUrl).toBe('https://andrewc156.github.io/OwlPath/')

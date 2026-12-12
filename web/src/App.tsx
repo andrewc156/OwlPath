@@ -134,7 +134,7 @@ export default function App() {
         {view.unavailableChoice && (
           <p className="major-notice" role="status">
             {view.unavailableChoice === 'link' ? 'The major in this link' : 'Your saved major'} is unavailable.
-            OwlPath currently covers CCSE majors. Showing {entry.name}.
+            OwlPath currently covers undergraduate CCSE majors. Showing {entry.name}.
           </p>
         )}
         <AutoBuiltNote checked={entry.checked} />

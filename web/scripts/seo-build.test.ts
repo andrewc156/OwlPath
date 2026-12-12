@@ -3,17 +3,17 @@ import { build } from 'vite'
 import { expect, test } from 'vitest'
 import { escapeHtml, programMeta, siteMeta } from '../src/seo'
 
-type CatalogEntry = { id: string; name: string; checked: boolean; college: string }
+type CatalogEntry = { id: string; name: string; checked: boolean; college: string; level: string }
 
 test('the production build emits SEO metadata, per-program share pages, robots.txt, and sitemap.xml', async () => {
   const catalog: CatalogEntry[] = JSON.parse(readFileSync(
     new URL('../../data/2026-2027/majors.json', import.meta.url), 'utf8'))
-  const ccse = catalog
-    .filter((m) => m.college === 'College of Computing and Software Engineering')
+  const undergraduateCcse = catalog
+    .filter((m) => m.college === 'College of Computing and Software Engineering' && m.level === 'undergraduate')
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
-  const nonCcse = catalog.filter((m) => m.college !== 'College of Computing and Software Engineering')
-  expect(ccse.length).toBeGreaterThan(0)
-  expect(nonCcse.length).toBeGreaterThan(0)
+  const excluded = catalog.filter((m) => !undergraduateCcse.includes(m))
+  expect(undergraduateCcse.length).toBeGreaterThan(0)
+  expect(excluded.map((m) => m.id)).toContain('ms-dsa')
 
   const result = await build({ logLevel: 'silent', build: { write: false } })
   if (!('output' in result)) throw new Error('Expected a single app build')
@@ -43,11 +43,10 @@ test('the production build emits SEO metadata, per-program share pages, robots.t
   expect(scriptTag).toBeDefined()
   expect(styleTag).toBeDefined()
 
-  // One generated HTML page per CCSE program, and none for excluded colleges.
   const programPages = [...assets.keys()].filter((name) => name.startsWith('programs/')).sort()
-  expect(programPages).toEqual(ccse.map((m) => `programs/${m.id}/index.html`))
+  expect(programPages).toEqual(undergraduateCcse.map((m) => `programs/${m.id}/index.html`))
 
-  for (const major of ccse) {
+  for (const major of undergraduateCcse) {
     expect(rootHtml).toContain(`href="/OwlPath/programs/${major.id}/"`)
 
     const html = assets.get(`programs/${major.id}/index.html`)!
@@ -68,16 +67,14 @@ test('the production build emits SEO metadata, per-program share pages, robots.t
     else expect(meta.description).toContain('not yet checked')
   }
 
-  for (const excluded of nonCcse.slice(0, 10)) {
-    expect(assets.has(`programs/${excluded.id}/index.html`)).toBe(false)
-    expect(rootHtml).not.toContain(`/programs/${excluded.id}/`)
+  for (const major of excluded) {
+    expect(rootHtml).not.toContain(`/programs/${major.id}/`)
   }
 
   // robots.txt points crawlers at the sitemap.
   const robots = assets.get('robots.txt')
   expect(robots).toBe('User-agent: *\nAllow: /\n\nSitemap: https://andrewc156.github.io/OwlPath/sitemap.xml\n')
 
-  // sitemap.xml lists the root and every CCSE program page, with no query URLs or duplicates.
   const sitemap = assets.get('sitemap.xml')
   expect(sitemap).toBeDefined()
   expect(sitemap).toContain('<?xml version="1.0" encoding="UTF-8"?>')
@@ -85,7 +82,7 @@ test('the production build emits SEO metadata, per-program share pages, robots.t
   const locs = [...sitemap!.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
   expect(locs).toEqual([
     'https://andrewc156.github.io/OwlPath/',
-    ...ccse.map((m) => `https://andrewc156.github.io/OwlPath/programs/${m.id}/`),
+    ...undergraduateCcse.map((m) => `https://andrewc156.github.io/OwlPath/programs/${m.id}/`),
   ])
   expect(new Set(locs).size).toBe(locs.length)
   for (const loc of locs) expect(loc).not.toContain('?')

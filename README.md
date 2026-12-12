@@ -10,12 +10,12 @@ OwlPath is inspired by GradGT, Georgia Tech's prerequisite chart, but built inde
 
 ## Majors covered
 
-Search the major picker for an undergraduate or graduate CCSE degree from the 2026–27 catalogs. OwlPath currently focuses on CCSE so course-map reviews can concentrate on one college.
+Search the major picker for an undergraduate CCSE degree from the 2026–27 catalog.
 
-- **Checked** majors were reviewed by a person against the catalog: BS in Computer Science (`bs-cs`), BS in Data Science and Analytics (`bs-dsa`) and MS in Data Science and Analytics (`ms-dsa`).
+- **Checked** maps include the BS in Computer Science (`bs-cs`) and BS in Data Science and Analytics (`bs-dsa`). A person reviewed both against the catalog.
 - **Not yet checked** majors are built automatically from the catalog and nobody has reviewed them. They carry a "not yet checked" tag, and the map says so. Requirements can be missed or misread, so confirm with the catalog and your advisor. A program the automatic build can't read cleanly isn't published until someone fixes it.
 
-The offline catalog also indexes programs from other colleges, including six dual master’s degrees. Search the full index in `data/2026-2027/majors.json` by paired abbreviation, such as `MBA/MSCM`. The public picker filters the index to CCSE.
+The offline catalog still includes graduate degrees and programs from other colleges, including six dual master’s degrees. Search the full index in `data/2026-2027/majors.json` by paired abbreviation, such as `MBA/MSCM`.
 
 Each map covers the program's requirements and listed electives (and concentrations where it has them), plus every course needed to reach them, including MATH and other prefixes.
 
@@ -60,7 +60,7 @@ npm test             # run the Vitest tests
 npm run build        # typecheck and build for production
 ```
 
-`npm run build` validates the catalog data and bundles the available CCSE maps. It refuses if a checked major is held, a `courses.json` is the sample or invalid, or `majors.json` is out of date. For a local preview against whatever data is present, use `npm run build:sample`.
+`npm run build` validates the catalog data and bundles the available undergraduate CCSE maps. It refuses if a checked major is held, a `courses.json` is the sample or invalid, or `majors.json` is out of date. For a local preview against whatever data is present, use `npm run build:sample`.
 
 ## Building the course data
 
