@@ -5,6 +5,7 @@ import { searchCourses } from '../logic/search'
 import { STATE_LABEL } from './stateLabels'
 
 type Props = {
+  concealed?: boolean
   courses: NCourse[]
   states: Record<string, NodeState>
   visible: Set<string> | null
@@ -13,7 +14,7 @@ type Props = {
 }
 
 /** Small-screen replacement for the graph. */
-export function CourseList({ courses, states, visible, hidden, onSelect }: Props) {
+export function CourseList({ concealed, courses, states, visible, hidden, onSelect }: Props) {
   const [query, setQuery] = useState('')
   const hasQuery = query.trim().length > 0
   const shown = hasQuery
@@ -21,10 +22,10 @@ export function CourseList({ courses, states, visible, hidden, onSelect }: Props
     : courses.filter((c) => !hidden.has(c.id) && (visible === null || visible.has(c.id)))
       .sort((a, b) => a.id.localeCompare(b.id))
   return (
-    <div className="course-list">
+    <div className="course-list" hidden={concealed}>
       <input type="search" placeholder="Search courses" aria-label="Search courses" value={query} onChange={(e) => setQuery(e.target.value)} />
       <p className="course-list-empty" role="status">
-        {hasQuery && shown.length === 0 ? 'No courses match your search.' : null}
+        {shown.length === 0 ? (hasQuery ? 'No courses match your search.' : 'No courses match these filters.') : null}
       </p>
       <ul>
         {shown.map((c) => {

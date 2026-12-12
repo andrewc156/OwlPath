@@ -82,7 +82,7 @@ test('search navigation skips headings and resets as matches change', () => {
 test('mouse hover activates a matching degree without scrolling', () => {
   const picker = openPicker()
   picker.type('dsa')
-  const option = [...container.querySelectorAll('[role="option"]')].find((row) => row.textContent === majors[1].name)!
+  const option = [...container.querySelectorAll('[role="treeitem"]')].find((row) => row.textContent === majors[1].name)!
   scrollIntoView.mockClear()
   act(() => option.dispatchEvent(new MouseEvent('mousemove', { bubbles: true })))
   expect(picker.activeText()).toBe(majors[1].name)
@@ -94,6 +94,8 @@ test('Enter still expands a heading while browsing without a query', () => {
   picker.press('Escape')
   picker.press('ArrowDown')
   const heading = document.getElementById(picker.input.getAttribute('aria-activedescendant') ?? '')
+  expect(picker.input.getAttribute('aria-haspopup')).toBe('tree')
+  expect(heading?.getAttribute('role')).toBe('treeitem')
   expect(heading?.textContent).toContain('Graduate')
   expect(scrollIntoView.mock.contexts.at(-1)).toBe(heading)
   expect(heading?.getAttribute('aria-expanded')).toBe('false')

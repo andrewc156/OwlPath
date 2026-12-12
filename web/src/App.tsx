@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { AutoBuiltNote } from './components/AutoBuiltNote'
 import { CourseList } from './components/CourseList'
 import { DetailPanel } from './components/DetailPanel'
 import { Filters } from './components/Filters'
 import { Footer } from './components/Footer'
-import { GraphView } from './components/GraphView'
+import { buildGraph } from './logic/graph'
 import { MajorPicker } from './components/MajorPicker'
 import { ResetButton } from './components/ResetButton'
 import { useIsSmallScreen } from './components/useIsSmallScreen'
@@ -14,7 +14,7 @@ import { choicesForCourse, hiddenCourses } from './logic/choices'
 import { nodeState, type CourseProgress, type StatusMap } from './logic/eligibility'
 import { filterSet, highlightSets } from './logic/highlight'
 import { fetchMajor, type LoadState } from './logic/majorLoad'
-import { programView, switchMajor, type MajorState } from './logic/programView'
+import { switchMajor, type MajorState } from './logic/controls'
 import type { ViewCtx } from './logic/view'
 import { SITE_BASE, buildSiteUrl, programMeta, siteMeta } from './seo'
 import { applyDocumentMeta } from './state/head'
@@ -23,6 +23,7 @@ import { useStatus } from './state/status'
 
 // The first load carries only the list of majors; a major's data loads when it's picked, and each
 // graph and layout is built the first time it's shown.
+const GraphView = lazy(() => import('./components/GraphView'))
 const majors = loadIndex()
 const majorIds = majors.map((m) => m.id)
 
@@ -62,10 +63,28 @@ export default function App() {
     return () => { current = false }
   }, [entry.id])
 
+  const [availability, setAvailability] = useState('')
+  useEffect(() => {
+    function restore(event: PopStateEvent) {
+      const base = resolveAppBase()
+      const requested = majorFromLocation(window.location, base)
+      const resolved = !requested && majorIds.includes(event.state?.major)
+        ? { major: event.state.major } : resolveMajor(window.location, browserStorage(), majorIds, base)
+      saveMajor(browserStorage(), resolved.major)
+      setAvailability('')
+      setView((v) => ({ ...switchMajor(v, resolved.major), ...resolved,
+        programInUrl: Boolean(requested && majorIds.includes(requested)) }))
+    }
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [])
+
   const changeMajor = (id: string) => {
     if (id === view.major && !view.unavailableChoice) return
     saveMajor(browserStorage(), id)
-    window.history.replaceState(null, '', majorUrl(window.location.href, id))
+    setAvailability('')
+    window.history.replaceState({ ...window.history.state, major: view.major }, '')
+    window.history.pushState({ major: id }, '', majorUrl(window.location.href, id))
     setView((v) => ({ ...switchMajor(v, id), programInUrl: true }))
   }
   const retryMajor = () => {
@@ -99,6 +118,7 @@ export default function App() {
           <>
             <span className="subtitle">{dataset.program.name} · {dataset.catalogYear} catalog</span>
             <Filters options={dataset.program.filters} courses={dataset.courses} filter={view.filter}
+              availability={availability} onAvailability={setAvailability}
               onFilter={setFilter} onSelect={selectFromSearch} />
           </>
         )}
@@ -113,7 +133,7 @@ export default function App() {
         )}
         <AutoBuiltNote checked={entry.checked} />
         {dataset ? (
-          <LoadedMajor dataset={dataset} view={view} status={status} setStatus={setStatus}
+          <LoadedMajor availability={availability} dataset={dataset} view={view} status={status} setStatus={setStatus}
             setSelected={setSelected} selectFromSearch={selectFromSearch} main={main} />
         ) : (
           <div className="app-main load-state">
@@ -132,6 +152,7 @@ export default function App() {
 }
 
 type LoadedProps = {
+  availability: string
   main: RefObject<HTMLElement | null>
   dataset: NDataset
   view: MajorState
@@ -141,15 +162,15 @@ type LoadedProps = {
   selectFromSearch: (id: string) => void
 }
 
-function LoadedMajor({ main, dataset, view, status, setStatus, setSelected, selectFromSearch }: LoadedProps) {
-  const { graph, layout } = programView(dataset)
+function LoadedMajor({ availability, main, dataset, view, status, setStatus, setSelected, selectFromSearch }: LoadedProps) {
+  const graph = useMemo(() => buildGraph(dataset.courses), [dataset])
   const small = useIsSmallScreen()
   const graphActivation = useRef<{ courseId: string; trigger: HTMLElement; focusPanel: boolean } | null>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const titles = useMemo(() => Object.fromEntries(dataset.courses.map((c) => [c.id, c.title])), [dataset])
 
   const filterOption = view.filter === null ? undefined : dataset.program.filters[view.filter]
-  const visible = useMemo(
+  const group = useMemo(
     () => (filterOption ? filterSet(graph, dataset.courses, filterOption.groups) : null),
     [graph, dataset, filterOption],
   )
@@ -157,10 +178,15 @@ function LoadedMajor({ main, dataset, view, status, setStatus, setSelected, sele
     () => Object.fromEntries(dataset.courses.map((c) => [c.id, nodeState(c, status)])),
     [dataset, status],
   )
+  const visible = useMemo(() => availability
+    ? new Set(Object.keys(states).filter((id) => states[id] === availability && (!group || group.has(id))))
+    : group, [availability, group, states])
   const selectedCourse = view.selected ? dataset.byId.get(view.selected) : undefined
+  const highlight = useMemo(() => selectedCourse ? highlightSets(graph, selectedCourse.id) : null,
+    [graph, selectedCourse])
   const hidden = useMemo(
-    () => hiddenCourses(dataset.lessCommon, dataset.choices, status, selectedCourse?.id ?? null),
-    [dataset, status, selectedCourse],
+    () => hiddenCourses(dataset.lessCommon, dataset.choices, status, selectedCourse?.id ?? null, highlight?.ancestors),
+    [dataset, status, selectedCourse, highlight],
   )
   useLayoutEffect(() => {
     const activation = graphActivation.current
@@ -178,10 +204,10 @@ function LoadedMajor({ main, dataset, view, status, setStatus, setSelected, sele
   }, [hidden, main, selectedCourse, view])
   const ctx: ViewCtx = useMemo(
     () => ({
-      highlight: selectedCourse ? highlightSets(graph, selectedCourse.id) : null,
+      highlight,
       filter: visible, states, choices: dataset.choices, hidden, titles,
     }),
-    [graph, selectedCourse, visible, states, dataset, hidden, titles],
+    [highlight, visible, states, dataset, hidden, titles],
   )
 
   const panel = selectedCourse && (
@@ -193,18 +219,23 @@ function LoadedMajor({ main, dataset, view, status, setStatus, setSelected, sele
   return (
     <div className="app-main">
       {small ? (
-        panel ?? <CourseList courses={dataset.courses} states={states} visible={visible} hidden={hidden}
-          onSelect={setSelected} />
+        <>
+          <CourseList concealed={Boolean(panel)} courses={dataset.courses} states={states} visible={visible} hidden={hidden}
+            onSelect={setSelected} />
+          {panel}
+        </>
       ) : (
         <>
-          <GraphView key={dataset.program.id} graph={graph} layout={layout} ctx={ctx} focus={view.focus}
-            onSelect={(id, trigger) => {
-              graphActivation.current = { courseId: id, trigger, focusPanel: true }
-              setSelected(id)
-            }} onClear={() => {
-              graphActivation.current = null
-              setSelected(null)
-            }} />
+          <Suspense fallback={<p role="status">Loading map…</p>}>
+            <GraphView key={dataset.program.id} dataset={dataset} ctx={ctx} focus={view.focus}
+              onSelect={(id, trigger) => {
+                graphActivation.current = { courseId: id, trigger, focusPanel: true }
+                setSelected(id)
+              }} onClear={() => {
+                graphActivation.current = null
+                setSelected(null)
+              }} />
+          </Suspense>
           {panel}
         </>
       )}

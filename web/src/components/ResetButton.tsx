@@ -1,4 +1,4 @@
-import { askAndReset } from '../logic/programView'
+import { askAndReset } from '../logic/controls'
 
 type Props = { disabled: boolean; onReset: () => void; confirm?: (text: string) => boolean }
 

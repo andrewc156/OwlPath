@@ -1,4 +1,4 @@
-import type { Edge, Node } from '@xyflow/react'
+import { MarkerType, type Edge, type Node } from '@xyflow/react'
 import type { NExpr } from '../data/types'
 import type { NodeState } from './eligibility'
 import type { Graph } from './graph'
@@ -80,7 +80,10 @@ export function toFlow(graph: Graph, { positions, routes }: Layout, ctx: ViewCtx
           edge.label = e.optionLabels.join(' / ')
           edge.ariaLabel = `${e.source} to ${e.target}, ${edge.label}`
         }
-      } else if (e.minGrade) edge.label = e.minGrade
+      } else {
+        edge.markerEnd = { type: MarkerType.ArrowClosed, color: 'var(--muted)' }
+        if (e.minGrade) edge.label = e.minGrade
+      }
       return edge
     })
 

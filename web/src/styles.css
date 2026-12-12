@@ -87,10 +87,15 @@ body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -app
 /* The map isn't editable, so connection dots only add clutter. */
 .react-flow__handle { opacity: 0; }
 
-.react-flow__node.dimmed { opacity: 0.25; }
+.react-flow__node.dimmed :is(.course-node, .junction-node) { background: var(--bg); border-color: var(--border); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.map-key { background: var(--surface); padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; max-width: 260px; }
+.map-key summary { cursor: pointer; }
+.map-key .before { border-bottom: 3px solid var(--ancestor); }
+.map-key .after { border-bottom: 3px solid var(--descendant); }
 .react-flow__node-course:focus-visible { opacity: 1; outline: none; }
 .react-flow__node-course:focus-visible .course-node { outline: 3px solid var(--accent); }
-.react-flow__edge.dimmed { opacity: 0.15; }
+.react-flow__edge.dimmed .react-flow__edge-path { opacity: 0.15; }
 .react-flow__node.selected .course-node { outline: 3px solid var(--accent); }
 /* Highlights colour three sides only, so the left stripe keeps showing the course's state. */
 .react-flow__node.ancestor .course-node { border-top-color: var(--ancestor); border-right-color: var(--ancestor); border-bottom-color: var(--ancestor); }
