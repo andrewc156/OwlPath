@@ -39,7 +39,8 @@ test('mobile search opens BS Data Science alternatives hidden from browsing', as
       await act(async () => container.querySelector<HTMLButtonElement>('.course-list button')!.click())
       expect(container.querySelector('.app-main h2')?.textContent).toBe(id)
       await act(async () => container.querySelector<HTMLButtonElement>('[aria-label="Close details"]')!.click())
-      expect(browseIds()).not.toContain(id)
+      expect(search.value).toBe(id)
+      expect(browseIds()).toEqual([id])
     }
   } finally {
     await act(async () => root.unmount())

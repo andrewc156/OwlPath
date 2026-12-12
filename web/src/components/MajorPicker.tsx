@@ -73,6 +73,20 @@ export function MajorPicker({ majors, value, onChange }: Props) {
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); move(1) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1) }
+    else if (open && !searching && active && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault()
+      scrollToActive.current = true
+      if (e.key === 'ArrowRight') {
+        if (active.kind !== 'major') {
+          if (active.open) move(1)
+          else toggle(active.key)
+        }
+      } else if (active.kind !== 'major' && active.open) toggle(active.key)
+      else if (active.kind !== 'level') {
+        const kind = active.kind === 'major' ? 'college' : 'level'
+        setActiveKey(flat.slice(0, activeIndex).reverse().find((row) => row.kind === kind)?.key)
+      }
+    }
     else if (e.key === 'Enter' && open && active) { e.preventDefault(); activate(active) }
     else if (e.key === 'Escape' && open) { e.preventDefault(); close() }
   }
@@ -81,7 +95,7 @@ export function MajorPicker({ majors, value, onChange }: Props) {
     <div className="major-picker">
       <label htmlFor={`${uid}-input`}>CCSE major</label>
       <input id={`${uid}-input`} type="text" role="combobox" autoComplete="off" spellCheck={false}
-        aria-expanded={open} aria-controls={open ? listId : undefined} aria-autocomplete="list"
+        aria-haspopup="tree" aria-expanded={open} aria-controls={open ? listId : undefined} aria-autocomplete="list"
         aria-activedescendant={activeId}
         placeholder="Search CCSE majors"
         value={open ? query : current?.name ?? ''}
@@ -95,8 +109,8 @@ export function MajorPicker({ majors, value, onChange }: Props) {
         }}
         onBlur={close} onKeyDown={onKeyDown} />
       {open && (
-        <div id={listId} role="listbox" aria-label="CCSE majors" className="major-list">
-          {flat.length === 0 && <div className="major-empty">No matching CCSE majors.</div>}
+        <div id={listId} role="tree" aria-label="CCSE majors" className="major-list">
+          {flat.length === 0 && <div role="treeitem" aria-disabled="true" className="major-empty">No matching CCSE majors.</div>}
           {flat.map((r) => {
             const common = {
               id: rowId(r.key),
@@ -110,7 +124,7 @@ export function MajorPicker({ majors, value, onChange }: Props) {
             }
             if (r.kind === 'major') {
               return (
-                <div key={r.key} {...common} role="option" aria-selected={r.major.id === value}
+                <div key={r.key} {...common} role="treeitem" aria-level={3} aria-selected={r.major.id === value}
                   className={`major-option${r.key === active?.key ? ' active' : ''}`}>
                   {r.major.name}
                   {!r.major.checked && <span className="major-tag">not yet checked</span>}
@@ -118,7 +132,7 @@ export function MajorPicker({ majors, value, onChange }: Props) {
               )
             }
             return (
-              <div key={r.key} {...common} role="option" aria-selected={false} aria-expanded={r.open}
+              <div key={r.key} {...common} role="treeitem" aria-level={r.kind === 'level' ? 1 : 2} aria-expanded={r.open}
                 aria-disabled={searching || undefined}
                 className={`major-${r.kind}${r.key === active?.key ? ' active' : ''}`}>
                 <span className="major-caret" aria-hidden="true">{r.open ? '▾' : '▸'}</span>

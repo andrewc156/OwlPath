@@ -22,9 +22,9 @@ export function choiceLabel(choices: NChoice[], id: string): string {
 
 /** Selecting any member reveals the full choice, including hidden members of the selected option. */
 export function hiddenCourses(lessCommon: Set<string>, choices: NChoice[], status: StatusMap,
-  selected: string | null): Set<string> {
+  selected: string | null, ancestors?: ReadonlySet<string>): Set<string> {
   const revealed = new Set(selected ? choicesForCourse(choices, selected).flat(2) : [])
-  return new Set([...lessCommon].filter((id) => !revealed.has(id) && (status[id] ?? 'not-taken') === 'not-taken'))
+  return new Set([...lessCommon].filter((id) => !revealed.has(id) && !ancestors?.has(id) && (status[id] ?? 'not-taken') === 'not-taken'))
 }
 
 /** Anchor each hidden course to a course from a fully visible alternative for layout. */

@@ -31,3 +31,7 @@ test('selecting a sequence reveals all of its members and alternative options', 
   expect(hiddenCourses(hidden, choices, {}, 'A')).toEqual(new Set())
   expect(shownPartners(hidden, choices)).toEqual(new Map([['B', 'E'], ['D', 'E']]))
 })
+
+test('selecting DATA 4030 reveals STAT 3125 through the prerequisite chain', () => {
+  expect([...hiddenCourses(less, choices, {}, 'DATA 4030', new Set(['STAT 3125']))]).toEqual([])
+})

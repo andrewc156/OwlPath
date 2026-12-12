@@ -2,7 +2,8 @@ import { expect, test, vi } from 'vitest'
 import sampleJson from '../data/sample.json'
 import { normalize } from '../data/normalize'
 import type { Dataset } from '../data/types'
-import { RESET_TEXT, askAndReset, programView, switchMajor } from './programView'
+import { RESET_TEXT, askAndReset, switchMajor } from './controls'
+import { programView } from './programView'
 
 const sample = sampleJson as Dataset
 const a = normalize(sample)
