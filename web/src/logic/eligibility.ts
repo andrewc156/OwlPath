@@ -1,7 +1,7 @@
-import type { NCourse, NExpr } from '../data/types'
+import type { Grade, NCourse, NExpr } from '../data/types'
 
 export type Status = 'not-taken' | 'in-progress' | 'complete'
-export type TermProgress = { passedTerms: number; inProgress: boolean }
+export type TermProgress = { passedTerms: number; inProgress: boolean; grade?: Grade }
 export type CourseProgress = Status | TermProgress
 
 export function passedTerms(progress?: CourseProgress): number {
@@ -42,9 +42,13 @@ function evaluateRequirement(expr: NExpr | null, status: StatusMap, countInProgr
       const progress = status[expr.id]
       const currentTerm = countInProgress && currentStatus(progress) === 'in-progress' ? 1 : 0
       const terms = passedTerms(progress) + currentTerm
-      if (expr.kind !== 'course-or-higher') return terms >= (expr.minTerms ?? 1)
-      // The named course qualifies. Higher-course substitutions require confirmation.
-      return terms >= 1 || 'conditional'
+      if (expr.kind === 'course-or-higher' && !terms) return 'conditional'
+      if (expr.kind !== 'course-or-higher' && terms < (expr.minTerms ?? 1)) return false
+      const grade = typeof progress === 'object' ? progress.grade : undefined
+      // Legacy completion implies the standard C threshold, never a higher grade.
+      if (!grade) return expr.minGrade === 'A' || expr.minGrade === 'B' ? 'conditional' : true
+      if (grade <= expr.minGrade) return true
+      return currentTerm || expr.kind === 'course-or-higher' ? 'conditional' : false
     }
   }
 }

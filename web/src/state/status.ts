@@ -22,6 +22,9 @@ export function loadStatus(storage: Storage | null): StatusMap {
           && value.passedTerms >= 0 && typeof value.inProgress === 'boolean') {
         if (value.passedTerms > 0 || value.inProgress) {
           out[id] = { passedTerms: value.passedTerms, inProgress: value.inProgress }
+          if (value.passedTerms && typeof value.grade === 'string' && /^[ABCD]$/.test(value.grade)) {
+            out[id].grade = value.grade
+          }
         }
       } else if (typeof value === 'string' && VALID.has(value)) out[id] = value as Status
     }

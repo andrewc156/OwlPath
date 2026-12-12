@@ -1,5 +1,5 @@
 import type { Ref } from 'react'
-import type { NChoice, NCourse } from '../data/types'
+import type { Grade, NChoice, NCourse } from '../data/types'
 import { corequisiteGroups } from '../logic/corequisites'
 import { currentStatus, evaluate, passedTerms, type CourseProgress, type Status, type StatusMap } from '../logic/eligibility'
 import { ProgramRequirement } from './ProgramRequirement'
@@ -29,6 +29,7 @@ const STATUS_OPTIONS: { value: Status; label: string }[] = [
 export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSelectCourse, status, onStatus, onClose, closeButtonRef }: Props) {
   const progress = status[course.id]
   const current = currentStatus(progress)
+  const grade = typeof progress === 'object' ? progress.grade : undefined
   const passed = passedTerms(progress)
   const inProgress = current === 'in-progress'
   return (
@@ -72,7 +73,7 @@ export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSele
       )}
 
       <h3>My status</h3>
-      {requiredTerms || typeof progress === 'object' ? (
+      {requiredTerms || (typeof progress === 'object' && (progress.passedTerms > 1 || progress.inProgress)) ? (
         <div className="term-progress">
           <label>Passed semesters{' '}
             <input type="number" min="0" step="1" value={passed} onChange={(event) => {
@@ -98,6 +99,18 @@ export function DetailPanel({ requiredTerms, course, choices, lessCommon, onSele
         </div>
       )}
 
+      {current === 'complete' && !requiredTerms && passed === 1 && (
+        <label>Grade earned{' '}
+          <select value={grade ?? ''} onChange={(event) => {
+            const value = event.target.value as Grade | ''
+            onStatus(course.id, value ? { passedTerms: 1, inProgress: false, grade: value } : 'complete')
+          }}>
+            <option value="">Unspecified</option>
+            {['A', 'B', 'C', 'D'].map((g) => <option key={g}>{g}</option>)}
+          </select>
+        </label>
+      )}
+      <p className="muted">Completion assumes at least a C. For an A or B minimum, eligibility stays conditional until you enter the required grade.</p>
       <p><a href={course.catalogUrl} target="_blank" rel="noopener">View in catalog ↗</a></p>
     </aside>
   )
