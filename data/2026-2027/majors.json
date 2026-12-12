@@ -1,6 +1,34 @@
 [
   {
     "checked": false,
+    "college": "Coles College of Business",
+    "id": "mba-mscm",
+    "level": "graduate",
+    "name": "Business Administration/Conflict Management Dual Master\u2019s Degree (MBA/MSCM)"
+  },
+  {
+    "checked": false,
+    "college": "Coles College of Business",
+    "id": "mba-mpa",
+    "level": "graduate",
+    "name": "Business Administration/Public Administration Dual Master\u2019s Degree (MBA/MPA)"
+  },
+  {
+    "checked": false,
+    "college": "Wellstar College of Health and Human Services",
+    "id": "mba-msw",
+    "level": "graduate",
+    "name": "Business Administration/Social Work Dual Master\u2019s Degree (MBA/MSW)"
+  },
+  {
+    "checked": false,
+    "college": "Coles College of Business",
+    "id": "mba-mstml",
+    "level": "graduate",
+    "name": "Business Administration/Technology Management Leadership Dual Master\u2019s Degree (MBA/MSTML)"
+  },
+  {
+    "checked": false,
     "college": "Bagwell College of Education",
     "id": "edd-educational-leadership",
     "level": "graduate",
@@ -404,6 +432,20 @@
     "id": "phd-international-conflict-management",
     "level": "graduate",
     "name": "PhD International Conflict Management"
+  },
+  {
+    "checked": false,
+    "college": "Radow College of Humanities and Social Sciences",
+    "id": "mpa-mscj",
+    "level": "graduate",
+    "name": "Public Administration/ Criminal Justice Dual Master\u2019s Degree (MPA/MSCJ)"
+  },
+  {
+    "checked": false,
+    "college": "Radow College of Humanities and Social Sciences",
+    "id": "mpa-maigc",
+    "level": "graduate",
+    "name": "Public Administration/Integrated Global Communication Dual Master\u2019s Degree (MPA/MAIGC)"
   },
   {
     "checked": false,

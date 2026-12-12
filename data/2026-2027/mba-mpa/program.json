@@ -1,0 +1,89 @@
+{
+  "catalogYear": "2026-2027",
+  "level": "graduate",
+  "catoid": 83,
+  "poid": 11543,
+  "program": {
+    "id": "mba-mpa",
+    "name": "Business Administration/Public Administration Dual Master’s Degree (MBA/MPA)",
+    "filters": [
+      {
+        "label": "Required courses",
+        "groups": [
+          "major-required"
+        ]
+      },
+      {
+        "label": "Electives",
+        "groups": [
+          "major-elective"
+        ]
+      }
+    ]
+  },
+  "choices": [
+    [
+      "PAD 6500",
+      "PAD 6600"
+    ]
+  ],
+  "courses": {
+    "ACCT 7000": [
+      "major-required"
+    ],
+    "ECON 7010": [
+      "major-required"
+    ],
+    "FIN 7020": [
+      "major-required"
+    ],
+    "IS 7090": [
+      "major-elective"
+    ],
+    "MGT 7040": [
+      "major-required"
+    ],
+    "MGT 7050": [
+      "major-elective"
+    ],
+    "MGT 7999": [
+      "major-required"
+    ],
+    "MKTG 7030": [
+      "major-required"
+    ],
+    "PAD 6200": [
+      "major-required"
+    ],
+    "PAD 6250": [
+      "major-required"
+    ],
+    "PAD 6300": [
+      "major-required"
+    ],
+    "PAD 6350": [
+      "major-required"
+    ],
+    "PAD 6450": [
+      "major-required"
+    ],
+    "PAD 6500": [
+      "major-elective"
+    ],
+    "PAD 6600": [
+      "major-elective"
+    ],
+    "PAD 6700": [
+      "major-elective"
+    ],
+    "PAD 7998": [
+      "major-required"
+    ]
+  },
+  "draftWarnings": [],
+  "leftOut": [
+    "text: 1 MBA elective (must be international business course)",
+    "text: 1 MPA elective"
+  ],
+  "draftHash": "eea1faa19df221f4cd96a173fef8aec65f4131fb065f0eb8da4869ce18edc319"
+}

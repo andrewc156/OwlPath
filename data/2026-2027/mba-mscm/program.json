@@ -1,0 +1,98 @@
+{
+  "catalogYear": "2026-2027",
+  "level": "graduate",
+  "catoid": 83,
+  "poid": 11592,
+  "program": {
+    "id": "mba-mscm",
+    "name": "Business Administration/Conflict Management Dual Master’s Degree (MBA/MSCM)",
+    "filters": [
+      {
+        "label": "Required courses",
+        "groups": [
+          "major-required"
+        ]
+      },
+      {
+        "label": "Electives",
+        "groups": [
+          "major-elective"
+        ]
+      }
+    ]
+  },
+  "choices": [],
+  "courses": {
+    "ACCT 7000": [
+      "major-elective"
+    ],
+    "ECON 7010": [
+      "major-elective"
+    ],
+    "FIN 7020": [
+      "major-elective"
+    ],
+    "IS 7090": [
+      "major-elective"
+    ],
+    "MGT 7040": [
+      "major-required"
+    ],
+    "MGT 7050": [
+      "major-required"
+    ],
+    "MGT 7999": [
+      "major-required"
+    ],
+    "MKTG 7030": [
+      "major-elective"
+    ],
+    "MSCM 7205": [
+      "major-required"
+    ],
+    "MSCM 7210": [
+      "major-required"
+    ],
+    "MSCM 7220": [
+      "major-required"
+    ],
+    "MSCM 7230": [
+      "major-required"
+    ],
+    "MSCM 7310": [
+      "major-required"
+    ],
+    "MSCM 7315": [
+      "major-required"
+    ],
+    "MSCM 7320": [
+      "major-required"
+    ],
+    "MSCM 7325": [
+      "major-elective"
+    ],
+    "MSCM 7335": [
+      "major-elective"
+    ],
+    "MSCM 7355": [
+      "major-elective"
+    ],
+    "MSCM 7365": [
+      "major-elective"
+    ],
+    "MSCM 7400": [
+      "major-required"
+    ],
+    "MSCM 7500": [
+      "major-required"
+    ],
+    "MSCM 7705": [
+      "major-required"
+    ]
+  },
+  "draftWarnings": [],
+  "leftOut": [
+    "text: Plus one international MBA elective"
+  ],
+  "draftHash": "7bcd0cd8a348931e1b7202d73003f0513387892ff556c1ae1252d26baf3a5709"
+}

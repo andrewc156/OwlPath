@@ -105,18 +105,6 @@
    "poid": 11588
   },
   {
-   "name": "Business Administration/Conflict Management Dual Master’s Degree (MBA/MSCM)",
-   "poid": 11592
-  },
-  {
-   "name": "Business Administration/Public Administration Dual Master’s Degree (MBA/MPA)",
-   "poid": 11543
-  },
-  {
-   "name": "Business Administration/Technology Management Leadership Dual Master’s Degree (MBA/MSTML)",
-   "poid": 11877
-  },
-  {
    "name": "Business Intelligence Certificate",
    "poid": 11616
   },
@@ -131,14 +119,6 @@
   {
    "name": "Business Research Methods Post-Master’s Certificate",
    "poid": 11635
-  },
-  {
-   "name": "Public Administration/ Criminal Justice Dual Master’s Degree (MPA/MSCJ)",
-   "poid": 11636
-  },
-  {
-   "name": "Public Administration/Integrated Global Communication Dual Master’s Degree (MPA/MAIGC)",
-   "poid": 11613
   },
   {
    "name": "American Studies Certificate",
@@ -171,10 +151,6 @@
   {
    "name": "Systems Engineering Certificate",
    "poid": 11598
-  },
-  {
-   "name": "Business Administration/Social Work Dual Master’s Degree (MBA/MSW)",
-   "poid": 11607
   },
   {
    "name": "Leadership in Sport and Exercise Certificate",
@@ -6286,6 +6262,461 @@
    "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11544&print"
   },
   {
+   "college": "Michael J. Coles College of Business",
+   "name": "Business Administration/Conflict Management Dual Master’s Degree (MBA/MSCM)",
+   "poid": 11592,
+   "sections": [
+    {
+     "heading": "Business Administration Courses (18 Credit Hours)",
+     "items": [
+      {
+       "id": "IS 7090",
+       "kind": "course",
+       "title": "Leveraging Information Systems in Business"
+      },
+      {
+       "id": "ACCT 7000",
+       "kind": "course",
+       "title": "Accounting Insights for Managers"
+      },
+      {
+       "id": "ECON 7010",
+       "kind": "course",
+       "title": "Resource Allocation and Decision Analysis"
+      },
+      {
+       "id": "FIN 7020",
+       "kind": "course",
+       "title": "Business Finance"
+      },
+      {
+       "id": "MKTG 7030",
+       "kind": "course",
+       "title": "Strategic Marketing"
+      },
+      {
+       "kind": "text",
+       "text": "Plus one international MBA elective"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Conflict Management Courses (18 Credit Hours)",
+     "items": [],
+     "level": 2
+    },
+    {
+     "heading": "Required Courses",
+     "items": [
+      {
+       "id": "MSCM 7205",
+       "kind": "course",
+       "title": "Basic Mediation Training Clinic"
+      },
+      {
+       "id": "MSCM 7230",
+       "kind": "course",
+       "title": "Foundations and Theories of Conflict Management: ADR Continuum"
+      },
+      {
+       "id": "MSCM 7315",
+       "kind": "course",
+       "title": "Organizational and Workplace Conflict"
+      },
+      {
+       "id": "MSCM 7320",
+       "kind": "course",
+       "title": "Critical Knowledge and Skills of Conflict Management: Public Policy Disputes, Cross-Cultural and International Conflict Resolution"
+      },
+      {
+       "id": "MSCM 7400",
+       "kind": "course",
+       "title": "Conflict Management Research Methods"
+      },
+      {
+       "id": "MSCM 7500",
+       "kind": "course",
+       "title": "Conflict Management Systems Design"
+      },
+      {
+       "id": "MSCM 7705",
+       "kind": "course",
+       "title": "Domestic Relations Mediation"
+      }
+     ],
+     "level": 3
+    },
+    {
+     "heading": "Electives",
+     "items": [
+      {
+       "id": "MSCM 7325",
+       "kind": "course",
+       "title": "Advanced Civil Mediation Clinic"
+      },
+      {
+       "id": "MSCM 7335",
+       "kind": "course",
+       "title": "Organizational Leadership"
+      },
+      {
+       "id": "MSCM 7355",
+       "kind": "course",
+       "title": "Advanced International Mediation Clinic"
+      },
+      {
+       "id": "MSCM 7365",
+       "kind": "course",
+       "title": "Humanitarian Crisis Intervention"
+      }
+     ],
+     "level": 3
+    },
+    {
+     "heading": "Dual Credit MBA Courses (9 Credit Hours)",
+     "items": [
+      {
+       "id": "MGT 7040",
+       "kind": "course",
+       "title": "Managing the Value Chain"
+      },
+      {
+       "id": "MGT 7050",
+       "kind": "course",
+       "title": "Managing and Leading Work Behavior"
+      },
+      {
+       "id": "MGT 7999",
+       "kind": "course",
+       "title": "Strategic Management: An Integrative, Capstone Experience"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MSCM Courses (9 Credit Hours)",
+     "items": [
+      {
+       "id": "MSCM 7210",
+       "kind": "course",
+       "title": "Foundations and Theories of Conflict Management: Conflict Theory"
+      },
+      {
+       "id": "MSCM 7220",
+       "kind": "course",
+       "title": "Foundations and Theories of Conflict Management: Negotiation Theory"
+      },
+      {
+       "id": "MSCM 7310",
+       "kind": "course",
+       "title": "Interpersonal, Intergroup, and Community Conflict"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Program Total (54 Credit Hours)",
+     "items": [],
+     "level": 2
+    }
+   ],
+   "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11592&print"
+  },
+  {
+   "college": "Michael J. Coles College of Business",
+   "name": "Business Administration/Public Administration Dual Master’s Degree (MBA/MPA)",
+   "poid": 11543,
+   "sections": [
+    {
+     "heading": "Business Administration Required Courses (18 Credit Hours)",
+     "items": [
+      {
+       "id": "ACCT 7000",
+       "kind": "course",
+       "title": "Accounting Insights for Managers"
+      },
+      {
+       "id": "ECON 7010",
+       "kind": "course",
+       "title": "Resource Allocation and Decision Analysis"
+      },
+      {
+       "id": "FIN 7020",
+       "kind": "course",
+       "title": "Business Finance"
+      },
+      {
+       "id": "MGT 7040",
+       "kind": "course",
+       "title": "Managing the Value Chain"
+      },
+      {
+       "id": "MGT 7999",
+       "kind": "course",
+       "title": "Strategic Management: An Integrative, Capstone Experience"
+      },
+      {
+       "id": "MKTG 7030",
+       "kind": "course",
+       "title": "Strategic Marketing"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Public Administration Required Courses (18 Credit Hours)",
+     "items": [
+      {
+       "id": "PAD 6200",
+       "kind": "course",
+       "title": "Fundamentals of Public Administration and Public Service"
+      },
+      {
+       "id": "PAD 6250",
+       "kind": "course",
+       "title": "Research Methods and Computer Applications"
+      },
+      {
+       "id": "PAD 6300",
+       "kind": "course",
+       "title": "Public Organization Theory"
+      },
+      {
+       "id": "PAD 6350",
+       "kind": "course",
+       "title": "Public Service Budgeting"
+      },
+      {
+       "id": "PAD 6450",
+       "kind": "course",
+       "title": "Governmental Relations"
+      },
+      {
+       "id": "PAD 7998",
+       "kind": "course",
+       "title": "MPA Capstone Seminar"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MBA Courses (9 Credit Hours)",
+     "items": [
+      {
+       "id": "IS 7090",
+       "kind": "course",
+       "title": "Leveraging Information Systems in Business"
+      },
+      {
+       "id": "MGT 7050",
+       "kind": "course",
+       "title": "Managing and Leading Work Behavior"
+      },
+      {
+       "kind": "text",
+       "text": "1 MBA elective (must be international business course)"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MPA Courses (9 Credit Hours)",
+     "items": [
+      {
+       "id": "PAD 6500",
+       "kind": "course",
+       "title": "Policy Analysis"
+      },
+      {
+       "kind": "or"
+      },
+      {
+       "id": "PAD 6600",
+       "kind": "course",
+       "title": "Program Evaluation"
+      },
+      {
+       "id": "PAD 6700",
+       "kind": "course",
+       "title": "Human Resource Management in Public Service"
+      },
+      {
+       "kind": "text",
+       "text": "1 MPA elective"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Electives",
+     "items": [],
+     "level": 2
+    },
+    {
+     "heading": "Program Total (54 Credit Hours)",
+     "items": [],
+     "level": 2
+    }
+   ],
+   "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11543&print"
+  },
+  {
+   "college": "Michael J. Coles College of Business",
+   "name": "Business Administration/Technology Management Leadership Dual Master’s Degree (MBA/MSTML)",
+   "poid": 11877,
+   "sections": [
+    {
+     "heading": "MBA Required Courses (18 Credit Hours)",
+     "items": [
+      {
+       "id": "ACCT 7000",
+       "kind": "course",
+       "title": "Accounting Insights for Managers"
+      },
+      {
+       "id": "ECON 7010",
+       "kind": "course",
+       "title": "Resource Allocation and Decision Analysis"
+      },
+      {
+       "id": "FIN 7020",
+       "kind": "course",
+       "title": "Business Finance"
+      },
+      {
+       "id": "MGT 7040",
+       "kind": "course",
+       "title": "Managing the Value Chain"
+      },
+      {
+       "id": "MKTG 7030",
+       "kind": "course",
+       "title": "Strategic Marketing"
+      },
+      {
+       "kind": "text",
+       "text": "and"
+      },
+      {
+       "kind": "text",
+       "text": "Select 3 credit hours from the following list of courses:"
+      },
+      {
+       "id": "ECON 7610",
+       "kind": "course",
+       "title": "International Business Perspectives"
+      },
+      {
+       "id": "FIN 7370",
+       "kind": "course",
+       "title": "Multinational Financial Management"
+      },
+      {
+       "id": "MGT 7200",
+       "kind": "course",
+       "title": "International Supply Chain Management"
+      },
+      {
+       "id": "MGT 7910",
+       "kind": "course",
+       "title": "International Management"
+      },
+      {
+       "id": "MKTG 7730",
+       "kind": "course",
+       "title": "International Marketing Management"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "MSTML Required Courses (18 Credit Hours)",
+     "items": [
+      {
+       "id": "IS 7060",
+       "kind": "course",
+       "title": "Information Systems Development Methods and Technologies"
+      },
+      {
+       "id": "IS 7100",
+       "kind": "course",
+       "title": "Advanced IT Project Management"
+      },
+      {
+       "id": "IS 7310",
+       "kind": "course",
+       "title": "Governance, Risk Management, and Compliance"
+      },
+      {
+       "id": "IS 7500",
+       "kind": "course",
+       "title": "Emerging Technologies"
+      },
+      {
+       "id": "IS 7800",
+       "kind": "course",
+       "title": "IT Leadership"
+      },
+      {
+       "id": "IS 7920",
+       "kind": "course",
+       "title": "IT Customer Relationship Management"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MBA Courses (9 Credit Hours)",
+     "items": [
+      {
+       "id": "IS 7090",
+       "kind": "course",
+       "title": "Leveraging Information Systems in Business"
+      },
+      {
+       "id": "MGT 7050",
+       "kind": "course",
+       "title": "Managing and Leading Work Behavior"
+      },
+      {
+       "id": "MGT 7999",
+       "kind": "course",
+       "title": "Strategic Management: An Integrative, Capstone Experience"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MSTML Courses (9 Credit Hours)",
+     "items": [
+      {
+       "id": "IS 7080",
+       "kind": "course",
+       "title": "Database Application Design and Implementation"
+      },
+      {
+       "id": "IS 7200",
+       "kind": "course",
+       "title": "Legal and Ethical Issues in Information Systems"
+      },
+      {
+       "id": "IS 7700",
+       "kind": "course",
+       "title": "Information Systems Policy and Strategy"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Program Total (54 Credit Hours)",
+     "items": [],
+     "level": 2
+    }
+   ],
+   "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11877&print"
+  },
+  {
    "college": "Norman J. Radow College of Humanities and Social Sciences",
    "name": "American Studies, M.A.",
    "poid": 11540,
@@ -8070,6 +8501,262 @@
    "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11558&print"
   },
   {
+   "college": "Norman J. Radow College of Humanities and Social Sciences",
+   "name": "Public Administration/ Criminal Justice Dual Master’s Degree (MPA/MSCJ)",
+   "poid": 11636,
+   "sections": [
+    {
+     "heading": "Master of Public Administration Required Courses (12 Credit Hours)",
+     "items": [
+      {
+       "id": "PAD 6250",
+       "kind": "course",
+       "title": "Research Methods and Computer Applications"
+      },
+      {
+       "id": "PAD 6200",
+       "kind": "course",
+       "title": "Fundamentals of Public Administration and Public Service"
+      },
+      {
+       "id": "PAD 6450",
+       "kind": "course",
+       "title": "Governmental Relations"
+      },
+      {
+       "id": "PAD 7998",
+       "kind": "course",
+       "title": "MPA Capstone Seminar"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Master of Science in Criminal Justice Required Courses (15 Credit Hours)",
+     "items": [
+      {
+       "id": "CRJU 7702",
+       "kind": "course",
+       "title": "Advanced Criminological Theory"
+      },
+      {
+       "id": "CRJU 7703",
+       "kind": "course",
+       "title": "Advanced Law Enforcement"
+      },
+      {
+       "id": "CRJU 7704",
+       "kind": "course",
+       "title": "Institutional and Community Corrections"
+      },
+      {
+       "id": "CRJU 7712",
+       "kind": "course",
+       "title": "Applied Statistics and Data Analysis in CJ"
+      },
+      {
+       "id": "CRJU 7998",
+       "kind": "course",
+       "title": "Demonstration Project"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MPA Courses (12 Credit Hours)",
+     "items": [
+      {
+       "id": "PAD 6350",
+       "kind": "course",
+       "title": "Public Service Budgeting"
+      },
+      {
+       "id": "PAD 6300",
+       "kind": "course",
+       "title": "Public Organization Theory"
+      },
+      {
+       "id": "PAD 6700",
+       "kind": "course",
+       "title": "Human Resource Management in Public Service"
+      },
+      {
+       "id": "PAD 6500",
+       "kind": "course",
+       "title": "Policy Analysis"
+      },
+      {
+       "kind": "or"
+      },
+      {
+       "id": "PAD 6600",
+       "kind": "course",
+       "title": "Program Evaluation"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MSCJ Courses (6 Credit Hours)",
+     "items": [
+      {
+       "id": "CRJU 7705",
+       "kind": "course",
+       "title": "Law and the Legal Process"
+      },
+      {
+       "id": "CRJU 7706",
+       "kind": "course",
+       "title": "Advanced Research Methods"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Electives (6 Credit Hours)",
+     "items": [],
+     "level": 2
+    },
+    {
+     "heading": "Program Total (51 Credit Hours)",
+     "items": [],
+     "level": 2
+    }
+   ],
+   "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11636&print"
+  },
+  {
+   "college": "Norman J. Radow College of Humanities and Social Sciences",
+   "name": "Public Administration/Integrated Global Communication Dual Master’s Degree (MPA/MAIGC)",
+   "poid": 11613,
+   "sections": [
+    {
+     "heading": "Master of Public Administration (24 Credit Hours)",
+     "items": [
+      {
+       "id": "PAD 6200",
+       "kind": "course",
+       "title": "Fundamentals of Public Administration and Public Service"
+      },
+      {
+       "id": "PAD 6250",
+       "kind": "course",
+       "title": "Research Methods and Computer Applications"
+      },
+      {
+       "id": "PAD 6350",
+       "kind": "course",
+       "title": "Public Service Budgeting"
+      },
+      {
+       "id": "PAD 6450",
+       "kind": "course",
+       "title": "Governmental Relations"
+      },
+      {
+       "id": "PAD 6700",
+       "kind": "course",
+       "title": "Human Resource Management in Public Service"
+      },
+      {
+       "id": "PAD 6500",
+       "kind": "course",
+       "title": "Policy Analysis"
+      },
+      {
+       "kind": "or"
+      },
+      {
+       "id": "PAD 6600",
+       "kind": "course",
+       "title": "Program Evaluation"
+      },
+      {
+       "id": "PAD 7998",
+       "kind": "course",
+       "title": "MPA Capstone Seminar"
+      },
+      {
+       "kind": "text",
+       "text": "PAD Elective"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Master of Arts in Integrated Global Communication (18 Credit Hours)",
+     "items": [
+      {
+       "id": "COM 7100",
+       "kind": "course",
+       "title": "Survey of Global Communication"
+      },
+      {
+       "id": "COM 7300",
+       "kind": "course",
+       "title": "International Public Relations"
+      },
+      {
+       "id": "COM 7400",
+       "kind": "course",
+       "title": "Communication Research Methods"
+      },
+      {
+       "id": "COM 7500",
+       "kind": "course",
+       "title": "Communication for Multinational Corporations"
+      },
+      {
+       "id": "COM 7600",
+       "kind": "course",
+       "title": "Communication and Technology Seminar"
+      },
+      {
+       "kind": "or"
+      },
+      {
+       "id": "COM 7650",
+       "kind": "course",
+       "title": "Health Communication Challenges and Opportunities"
+      },
+      {
+       "id": "COM 7900",
+       "kind": "course",
+       "title": "Integrated Global Communication Capstone"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MAIGC Courses (6 Credit Hours)",
+     "items": [
+      {
+       "id": "COM 6670",
+       "kind": "course",
+       "title": "Crisis Leadership Communication"
+      },
+      {
+       "id": "COM 7350",
+       "kind": "course",
+       "title": "Principles of Strategic Communication"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit International Experience (6 Credit Hours)",
+     "items": [],
+     "level": 2
+    },
+    {
+     "heading": "Program Total (54 Credit Hours)",
+     "items": [],
+     "level": 2
+    }
+   ],
+   "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11613&print"
+  },
+  {
    "college": "Robert S. Geer Family College of The Arts",
    "name": "Art and Design, M.A.",
    "poid": 11618,
@@ -9746,6 +10433,257 @@
     }
    ],
    "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11562&print"
+  },
+  {
+   "college": "Wellstar College of Health and Human Services",
+   "name": "Business Administration/Social Work Dual Master’s Degree (MBA/MSW)",
+   "poid": 11607,
+   "sections": [
+    {
+     "heading": "Social Work Major Course Requirements (30-54 Credit Hours)",
+     "items": [],
+     "level": 2
+    },
+    {
+     "heading": "Foundational Track (54 Credit Hours)",
+     "items": [],
+     "level": 3
+    },
+    {
+     "heading": "Foundational Required Courses (48 Credit Hours)",
+     "items": [
+      {
+       "id": "SW 7700",
+       "kind": "course",
+       "title": "Social Work Foundations"
+      },
+      {
+       "id": "SW 7701",
+       "kind": "course",
+       "title": "Social Work Practice I"
+      },
+      {
+       "id": "SW 7703",
+       "kind": "course",
+       "title": "Social Work Practice II"
+      },
+      {
+       "id": "SW 7704",
+       "kind": "course",
+       "title": "Human Behavior in a Social Environment I"
+      },
+      {
+       "id": "SW 7705",
+       "kind": "course",
+       "title": "Human Behavior in a Social Environment II"
+      },
+      {
+       "id": "SW 7708",
+       "kind": "course",
+       "title": "Generalist Internship/Integrative Seminar I"
+      },
+      {
+       "id": "SW 7709",
+       "kind": "course",
+       "title": "Generalist Internship/Integrative Seminar II"
+      },
+      {
+       "id": "SW 7710",
+       "kind": "course",
+       "title": "Social Work Group Practice"
+      },
+      {
+       "id": "SW 7802",
+       "kind": "course",
+       "title": "Advanced Clinical Practice I: Working With Individuals"
+      },
+      {
+       "id": "SW 7803",
+       "kind": "course",
+       "title": "Advance Clinical Practice II - Working with Family Systems"
+      },
+      {
+       "id": "SW 7807",
+       "kind": "course",
+       "title": "Practice Focused Research Methods"
+      },
+      {
+       "id": "SW 7812",
+       "kind": "course",
+       "title": "Specialized Internship III/Integrative Seminar III"
+      },
+      {
+       "id": "SW 7813",
+       "kind": "course",
+       "title": "Specialized Internship IV/Integrative Seminar IV"
+      },
+      {
+       "id": "SW 7830",
+       "kind": "course",
+       "title": "Psychopathology and Clinical Assessment, Diagnosis, and Service Planning I"
+      },
+      {
+       "id": "SW 7831",
+       "kind": "course",
+       "title": "Psychopathology and Clinical Assessment, Diagnosis, and Service Planning II"
+      },
+      {
+       "kind": "text",
+       "text": "Select 3 credit hours from SW 79xx coursework."
+      }
+     ],
+     "level": 4
+    },
+    {
+     "heading": "Foundational Dual Credit SW Courses (6 Credit Hours)",
+     "items": [
+      {
+       "id": "SW 7702",
+       "kind": "course",
+       "title": "Social Welfare Policy and Services"
+      },
+      {
+       "id": "SW 7706",
+       "kind": "course",
+       "title": "Introduction to Social Work Research"
+      }
+     ],
+     "level": 4
+    },
+    {
+     "heading": "Advanced Standing Track (30 Credit Hours)",
+     "items": [],
+     "level": 3
+    },
+    {
+     "heading": "Advanced Standing Required Courses (24 Credit Hours)",
+     "items": [
+      {
+       "id": "SW 7801",
+       "kind": "course",
+       "title": "Applied Social Work Practice"
+      },
+      {
+       "id": "SW 7802",
+       "kind": "course",
+       "title": "Advanced Clinical Practice I: Working With Individuals"
+      },
+      {
+       "id": "SW 7803",
+       "kind": "course",
+       "title": "Advance Clinical Practice II - Working with Family Systems"
+      },
+      {
+       "id": "SW 7812",
+       "kind": "course",
+       "title": "Specialized Internship III/Integrative Seminar III"
+      },
+      {
+       "id": "SW 7813",
+       "kind": "course",
+       "title": "Specialized Internship IV/Integrative Seminar IV"
+      },
+      {
+       "id": "SW 7830",
+       "kind": "course",
+       "title": "Psychopathology and Clinical Assessment, Diagnosis, and Service Planning I"
+      },
+      {
+       "id": "SW 7831",
+       "kind": "course",
+       "title": "Psychopathology and Clinical Assessment, Diagnosis, and Service Planning II"
+      },
+      {
+       "id": "SW 7929",
+       "kind": "course",
+       "title": "Crisis Intervention"
+      }
+     ],
+     "level": 4
+    },
+    {
+     "heading": "Advanced Standing Dual Credit SW Courses (6 Credit Hours)",
+     "items": [
+      {
+       "id": "SW 7807",
+       "kind": "course",
+       "title": "Practice Focused Research Methods"
+      },
+      {
+       "id": "SW 7931",
+       "kind": "course",
+       "title": "Social Entrepreneurship"
+      }
+     ],
+     "level": 4
+    },
+    {
+     "heading": "Business Administration Major Course Requirements (24 Credit Hours)",
+     "items": [
+      {
+       "id": "ACCT 7000",
+       "kind": "course",
+       "title": "Accounting Insights for Managers"
+      },
+      {
+       "id": "FIN 7020",
+       "kind": "course",
+       "title": "Business Finance"
+      },
+      {
+       "id": "MGT 7040",
+       "kind": "course",
+       "title": "Managing the Value Chain"
+      },
+      {
+       "id": "MGT 7999",
+       "kind": "course",
+       "title": "Strategic Management: An Integrative, Capstone Experience"
+      },
+      {
+       "id": "MKTG 7030",
+       "kind": "course",
+       "title": "Strategic Marketing"
+      },
+      {
+       "id": "ECON 7010",
+       "kind": "course",
+       "title": "Resource Allocation and Decision Analysis"
+      },
+      {
+       "id": "IS 7090",
+       "kind": "course",
+       "title": "Leveraging Information Systems in Business"
+      },
+      {
+       "kind": "text",
+       "text": "MBA Elective 1"
+      }
+     ],
+     "level": 2
+    },
+    {
+     "heading": "Dual Credit MBA Courses (6 Credit Hours)",
+     "items": [
+      {
+       "id": "MGT 7050",
+       "kind": "course",
+       "title": "Managing and Leading Work Behavior"
+      },
+      {
+       "kind": "text",
+       "text": "MBA study abroad, if student is unable to participate in study abroad substitute any MBA international business elective"
+      }
+     ],
+     "level": 3
+    },
+    {
+     "heading": "Program Total (84 Credit Hours or 60 Credit Hours for Advanced Standing)",
+     "items": [],
+     "level": 2
+    }
+   ],
+   "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=83&poid=11607&print"
   }
  ]
 }

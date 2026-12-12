@@ -1,0 +1,121 @@
+{
+  "catalogYear": "2026-2027",
+  "level": "graduate",
+  "catoid": 83,
+  "poid": 11607,
+  "program": {
+    "id": "mba-msw",
+    "name": "Business Administration/Social Work Dual Master’s Degree (MBA/MSW)",
+    "filters": [
+      {
+        "label": "Required courses",
+        "groups": [
+          "major-required"
+        ]
+      },
+      {
+        "label": "Foundational",
+        "groups": [
+          "conc-foundational"
+        ]
+      },
+      {
+        "label": "Advanced Standing",
+        "groups": [
+          "conc-advanced-standing"
+        ]
+      }
+    ]
+  },
+  "choices": [],
+  "courses": {
+    "ACCT 7000": [
+      "major-required"
+    ],
+    "ECON 7010": [
+      "major-required"
+    ],
+    "FIN 7020": [
+      "major-required"
+    ],
+    "IS 7090": [
+      "major-required"
+    ],
+    "MGT 7040": [
+      "major-required"
+    ],
+    "MGT 7050": [
+      "major-required"
+    ],
+    "MGT 7999": [
+      "major-required"
+    ],
+    "MKTG 7030": [
+      "major-required"
+    ],
+    "SW 7700": [
+      "conc-foundational"
+    ],
+    "SW 7701": [
+      "conc-foundational"
+    ],
+    "SW 7702": [
+      "conc-foundational"
+    ],
+    "SW 7703": [
+      "conc-foundational"
+    ],
+    "SW 7704": [
+      "conc-foundational"
+    ],
+    "SW 7705": [
+      "conc-foundational"
+    ],
+    "SW 7706": [
+      "conc-foundational"
+    ],
+    "SW 7710": [
+      "conc-foundational"
+    ],
+    "SW 7801": [
+      "conc-advanced-standing"
+    ],
+    "SW 7802": [
+      "conc-foundational",
+      "conc-advanced-standing"
+    ],
+    "SW 7803": [
+      "conc-foundational",
+      "conc-advanced-standing"
+    ],
+    "SW 7807": [
+      "conc-foundational",
+      "conc-advanced-standing"
+    ],
+    "SW 7830": [
+      "conc-foundational",
+      "conc-advanced-standing"
+    ],
+    "SW 7831": [
+      "conc-foundational",
+      "conc-advanced-standing"
+    ],
+    "SW 7929": [
+      "conc-advanced-standing"
+    ],
+    "SW 7931": [
+      "conc-advanced-standing"
+    ]
+  },
+  "draftWarnings": [],
+  "leftOut": [
+    "text: Select 3 credit hours from SW 79xx coursework.",
+    "SW 7708",
+    "SW 7709",
+    "SW 7812",
+    "SW 7813",
+    "text: MBA Elective 1",
+    "text: MBA study abroad, if student is unable to participate in study abroad substitute any MBA international business elective"
+  ],
+  "draftHash": "2ad7613082790ea1daf4e4397f06778913086f3db6f8e263870f42f6b39680b1"
+}

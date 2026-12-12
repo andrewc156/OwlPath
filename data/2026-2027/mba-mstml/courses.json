@@ -1,0 +1,377 @@
+{
+  "catalogYear": "2026-2027",
+  "checked": false,
+  "choices": [],
+  "courses": [
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132214",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course provides managers with an overview of key accounting issues, with an emphasis on concepts, tools, and international perspectives that will provide direct benefits in the workplace. Areas covered include reporting performance to stakeholders outside the entity, using accounting information inside the entity to make decisions and control behavior, and ensuring the reliability of accounting information. Note: This course may not be used in the MAcc program.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "ACCT 7000",
+      "notes": [
+        "Admission to the Coles MBA program"
+      ],
+      "prereqs": null,
+      "title": "Accounting Insights for Managers"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132375",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "An overview of models and techniques that guide a manager\u2019s decisions regarding resource allocation. Topics include economic profit and value creation, optimization techniques, analysis of costs, transfer pricing, choice under uncertainty, foundations of risk management, real options, revenue management, statistical estimation of demand, and models of strategic decisions.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "ECON 7010",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Resource Allocation and Decision Analysis"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132376",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This is a three-credit hour graduate level course in international economics primarily designed to provide an understanding of the theories of international trade and finance as well as the institutional frameworks that govern international trade, finance and open economy macroeconomics. Topics covered in the course include why countries trade, the determinants of the pattern of trade, the consequences of trade on economic welfare and factor incomes, trade policy, the determination and movement of exchange rates and its impact on domestic economic activity, the effect of monetary and fiscal policy on exchange rates and the balance of payments.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "ECON 7610",
+      "notes": [],
+      "prereqs": "ECON 7010",
+      "title": "International Business Perspectives"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132515",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "The study of financial management as it affects the value of the firm in a competitive business environment. The course focuses on capital investment strategies, cost of capital, rate of return, capital replacement, valuation, and risk taking. The emphasis is on how finance theory translates into practice.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "FIN 7020",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Business Finance"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132521",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "An introduction to the concepts, institutions, and financial structure facing multinational firms and the consequent implications for financial decision making in a multi-currency environment.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "FIN 7370",
+      "notes": [],
+      "prereqs": null,
+      "title": "Multinational Financial Management"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132636",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course examines the Systems Development Life Cycle and the technologies used to implement high-quality information systems. A variety of modeling techniques will be used by students to articulate client requirements and convert them into implementable specifications. Prototyping and methodology engineering will be covered.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7060",
+      "notes": [
+        "Admission to the Business Administration/Information Systems Dual Master's Degree MBA/MSIS , Digital Financial Technologies, MSDFT, Technology Management and Leadership, MSTML, Public Administration, MPA, or Business Administration, MBA, or permission of the program director"
+      ],
+      "prereqs": null,
+      "title": "Information Systems Development Methods and Technologies"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132637",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course examines contemporary strategies for the design and implementation of applications supported by back-end database systems. Topics include data administration, data mining, user-interface design, reporting, data integrity issues, and distributed databases. Relational and object-oriented technologies are covered.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7080",
+      "notes": [
+        "Full admission to the MSIS program",
+        "permission of the graduate program director"
+      ],
+      "prereqs": null,
+      "title": "Database Application Design and Implementation"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132991",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "In this introduction course, students learn the principles, applications and management of computer information systems. Criteria to assess the value, risks, and costs associated with computer information systems and how these technologies bring measurable strategic and tactical advantages are analyzed. Issues relating to successful organizational adoption as well as ethical, moral, social, and legal aspects of computer information systems in business processes are discussed. Business cases bolster the theories from text and provide real-world contexts for exploration, understanding and analysis of strategic objectives including those relating to successful implementation of computer information systems in ERP, Supply Chain, CRM, and E-business.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7090",
+      "notes": [
+        "Full admission to the MBA program",
+        "permission of the program director"
+      ],
+      "prereqs": null,
+      "title": "Leveraging Information Systems in Business"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132638",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "Implementation and reflection of project management principles for Information Systems projects. Students will analyze case studies and readings that address project risk management, project portfolio management, project management for global teams, integrated project teams, and virtual project teams. Project management software will be used to facilitate team projects and project reporting.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7100",
+      "notes": [
+        "Admission to the MSIS program",
+        "permission of the program director"
+      ],
+      "prereqs": null,
+      "title": "Advanced IT Project Management"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132641",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course is a case based survey of contemporary legal and ethical issues faced by IS professionals. Topics include a review of applicable statutes and regulations that impact the IS organization. Students will conduct on-line research and explore ethical issues at the leading edge of the organization\u2019s technology frontiers.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7200",
+      "notes": [
+        "Admission to the MSIS/MBA program",
+        "permission of the MSIS program director"
+      ],
+      "prereqs": null,
+      "title": "Legal and Ethical Issues in Information Systems"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132986",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course includes detailed examinations of critical information security and information systems requirements for governance, risk management, and compliance planning. It includes an examination of policies, procedures, and staffing functions necessary to organize and administrate ongoing security functions in the organization to support secure business and information system operations. Subjects to be covered include IT/InfoSec Governance, security planning and practices, legal and regulatory compliance, continuity planning, and disaster recovery planning.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7310",
+      "notes": [
+        "Admission to the MSIS/MBA program",
+        "permission of the MSIS program director"
+      ],
+      "prereqs": null,
+      "title": "Governance, Risk Management, and Compliance"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132644",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course addresses emerging technologies, how they evolve, how to identify them, and the effect of international, political, social, economic, and cultural factors on them. This course describes the business impacts of disruptive technologies, international perspectives on emerging technologies, and forecasting methodologies, such as monitoring, expert opinion, trend analysis, and scenario construction.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7500",
+      "notes": [
+        "Admission to the Business Administration/Information Systems Dual Master's Degree MBA/MSIS , Digital Financial Technologies, MSDFT, Technology Management and Leadership, MSTML, Public Administration, MPA, or Business Administration, MBA, or permission of the program director"
+      ],
+      "prereqs": null,
+      "title": "Emerging Technologies"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132646",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "A capstone course, which integrates the program\u2019s coursework into comprehensive, IS policies and procedures, which support the organization\u2019s mission. Students will review and evaluate actual corporate IS strategies in a case-study format.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7700",
+      "notes": [
+        "Admission to the Business Administration/Information Systems Dual Master's Degree MBA/MSIS , Digital Financial Technologies, MSDFT, Technology Management and Leadership, MSTML, Public Administration, MPA, or Business Administration, MBA, or permission of the program director"
+      ],
+      "prereqs": null,
+      "title": "Information Systems Policy and Strategy"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132650",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course focuses on the IT leadership of an overall organizational system consisting of the enterprise itself, the IS function and its role in using IT and information assets to support the organization, and the information technology architecture. Basic concepts of the leader, follower, and situation that influence IT decision-making are discussed. The role of the CIO within the organization is also discussed.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7800",
+      "notes": [
+        "Admission to the Business Administration/Information Systems Dual Master's Degree MBA/MSIS , Digital Financial Technologies, MSDFT, Technology Management and Leadership, MSTML, Public Administration, MPA, or Business Administration, MBA, or permission of the program director"
+      ],
+      "prereqs": null,
+      "title": "IT Leadership"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132654",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "In this course, applications such as customer relationship management, enterprise resource planning, and supply chain management in the context of e-business are explored. Business cases are an integral part of this coursework, and provide real-world contexts for the exploration and understandings of the strategic objectives, sources of revenue, core competencies, market competitiveness, critical success factors, and IT infrastructures required for successful implementation of e-business initiatives.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "IS 7920",
+      "notes": [
+        "Admission to the MSIS program",
+        "permission of the program director"
+      ],
+      "prereqs": null,
+      "title": "IT Customer Relationship Management"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132704",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "The objective of this course is to learn how to maximize the overall value to the customer for the least cost possible. The value is the difference between what the final product (or service) is worth to the customer and the effort the system expends in filling the customer\u2019s request. Successful value chain management requires several decisions relating to the flow of information and products or services. Decisions fall into these three categories: (1) value chain strategy, (2) value chain planning, and (3) value chain operations. The topics include competitive scope and the value chain, the value chain and organizational structure, product/process design, capacity/inventory management, location/distribution management, quality, forecasting, shop control, cost evaluation, and their interrelationships.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MGT 7040",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Managing the Value Chain"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132705",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course explores some of the many ways in which human behavior affects how one manages and leads and ultimately how it affects individual, group, and organizational performance. The course will examine behavioral issues from both the macro and micro level with three principal areas of focus: Individual and organizational effectiveness. Organizational behavior what people think, feel, and do in organizations. Leading organizational change. A conceptual understanding and knowledge of the applied consequences of these issues are requisite to understanding business matters as diverse as employee discipline policies, career development, marketing and promotion strategies, and the economics of the firm. The principal areas will be examined with a thorough grounding in theory yet with a focus on how the associated knowledge and skills may be applied to develop better managers, leaders, and global citizens.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MGT 7050",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Managing and Leading Work Behavior"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132706",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course focuses upon the strategic importance of supply chain management. The purpose of the course is to design and manage business- to-business to retail supply chain purchasing and distribution systems, and to formulate an integrated supply chain strategy that is supportive of various corporate strategies. New purchasing and distribution opportunities for businesses and inter/intra company communications systems designed for creating a more efficient marketplace are explored.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MGT 7200",
+      "notes": [
+        "equivalent"
+      ],
+      "prereqs": "MGT 7040",
+      "title": "International Supply Chain Management"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132720",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "This course deals with theoretical and practical aspects of managing international business operations in the global market. It offers a cross-cultural perspective on the challenge of managing business organizations in multiple national markets, and it focuses on issues of cultural diversity in socio-political and economic systems. This course offers an in-depth examination of the conditions that confront domestic enterprises when they undertake international expansion and the common business practices employed under such conditions.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MGT 7910",
+      "notes": [
+        "Admission to the Coles MBA program"
+      ],
+      "prereqs": null,
+      "title": "International Management"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132722",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "An integrative capstone course designed to provide an executive viewpoint of strategy formation and management of an enterprise. Teaches how to audit and analyze complex situations to determine the firm\u2019s strategies for long-run survival and growth in competitive markets. Examines techniques for analysis of environmental conditions and trends, opportunities and threats, resource strengths and limitations. Suggests how to plan, implement, and control organizational efficiency and effectiveness at both the strategic and operational level. This course is designed to be the final experience int he MBA programs.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MGT 7999",
+      "notes": [
+        "Completion of seven MBA core courses",
+        "at least six hours of MBA electives",
+        "permission from the Graduate Business Offices"
+      ],
+      "prereqs": null,
+      "title": "Strategic Management: An Integrative, Capstone Experience"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132726",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "Development of marketing strategies and programs and their application in firm\u2019s decision-making. Examination of the impact of marketing strategies on firm\u2019s financial performance. Cases, competitive marketing simulations, and marketing plan developments will be used to provide for application experience.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MKTG 7030",
+      "notes": [
+        "Admission to the Coles MBA or MAcc program"
+      ],
+      "prereqs": null,
+      "title": "Strategic Marketing"
+    },
+    {
+      "catalogUrl": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=83&coid=132729",
+      "catalogYear": "2026-2027",
+      "coreqs": null,
+      "credits": "3",
+      "description": "The course focuses on the application of marketing management strategies and tactics in a global economy. Using case studies, the course analyzes how varying environmental forces influence adaptation of the marketing mix and how homogenizing forces influence global standardization of marketing strategy.",
+      "groups": [
+        "major-required"
+      ],
+      "id": "MKTG 7730",
+      "notes": [
+        "equivalent"
+      ],
+      "prereqs": "MKTG 7030",
+      "title": "International Marketing Management"
+    }
+  ],
+  "lessCommon": [],
+  "program": {
+    "filters": [
+      {
+        "groups": [
+          "major-required"
+        ],
+        "label": "Required courses"
+      }
+    ],
+    "id": "mba-mstml",
+    "name": "Business Administration/Technology Management Leadership Dual Master\u2019s Degree (MBA/MSTML)"
+  },
+  "source": "KSU Graduate Catalog 2026-2027 (https://catalog.kennesaw.edu, catoid=83)"
+}

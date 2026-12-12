@@ -4,7 +4,7 @@
 
 | Level | Checked | Auto | Held |
 |---|---|---|---|
-| graduate | 1 | 57 | 0 |
+| graduate | 1 | 63 | 0 |
 | undergraduate | 2 | 73 | 0 |
 
 ## Held majors
@@ -126,10 +126,6 @@ None.
 - American Studies Certificate
 - Artificial Intelligence & Writing Technologies Certificate
 - Autism Spectrum Disorder Certificate
-- Business Administration/Conflict Management Dual Master’s Degree (MBA/MSCM)
-- Business Administration/Public Administration Dual Master’s Degree (MBA/MPA)
-- Business Administration/Social Work Dual Master’s Degree (MBA/MSW)
-- Business Administration/Technology Management Leadership Dual Master’s Degree (MBA/MSTML)
 - Business Intelligence Certificate
 - Business Research Methods Post-Master’s Certificate
 - Coaching Certificate
@@ -156,8 +152,6 @@ None.
 - Professional Editing and Publishing Certificate
 - Professional Writing for International Audiences Certificate
 - Psychiatric Mental Health Nurse Practitioner Post-Master’s Certificate
-- Public Administration/ Criminal Justice Dual Master’s Degree (MPA/MSCJ)
-- Public Administration/Integrated Global Communication Dual Master’s Degree (MPA/MAIGC)
 - Reading Education Certificate Endorsement
 - STEM Education Endorsement Certificate
 - Screen & Television Writing Certificate
