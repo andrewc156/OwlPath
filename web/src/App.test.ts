@@ -128,6 +128,7 @@ test('document metadata tracks root, program path, legacy query, unavailable lin
     expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/')
 
     // Switching majors updates the address bar to /programs/<id>/ and refreshes document metadata.
+    const previousMajor = container.querySelector('.subtitle')?.textContent
     const picker = container.querySelector<HTMLInputElement>('input[role="combobox"]')!
     const setInputValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
     await act(async () => {
@@ -140,6 +141,18 @@ test('document metadata tracks root, program path, legacy query, unavailable lin
     })
     expect(window.location.pathname).toBe('/OwlPath/programs/bs-dsa/')
     expect(window.location.search).toBe('')
+    const navigate = async (direction: 'back' | 'forward') => {
+      await act(async () => {
+        const restored = new Promise<void>((resolve) => window.addEventListener('popstate', () => resolve(), { once: true }))
+        window.history[direction]()
+        await restored
+      })
+    }
+    await navigate('back')
+    expect(container.querySelector('.subtitle')?.textContent).toBe(previousMajor)
+    expect(container.querySelector('.major-notice')?.textContent).toContain('unavailable')
+    await navigate('forward')
+    expect(container.querySelector('.subtitle')?.textContent).toContain('BS Data Science and Analytics')
     expect(document.title).toBe('BS Data Science and Analytics Prerequisite Map — OwlPath')
     expect(head('link[rel="canonical"]', 'href')).toBe('https://andrewc156.github.io/OwlPath/programs/bs-dsa/')
     await act(async () => root.unmount())

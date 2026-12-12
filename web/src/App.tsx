@@ -68,12 +68,14 @@ export default function App() {
     function restore(event: PopStateEvent) {
       const base = resolveAppBase()
       const requested = majorFromLocation(window.location, base)
-      const resolved = !requested && majorIds.includes(event.state?.major)
-        ? { major: event.state.major } : resolveMajor(window.location, browserStorage(), majorIds, base)
+      const validLink = Boolean(requested && majorIds.includes(requested))
+      const resolved = !validLink && majorIds.includes(event.state?.major)
+        ? { major: event.state.major, unavailableChoice: event.state.unavailableChoice }
+        : resolveMajor(window.location, browserStorage(), majorIds, base)
       saveMajor(browserStorage(), resolved.major)
       setAvailability('')
       setView((v) => ({ ...switchMajor(v, resolved.major), ...resolved,
-        programInUrl: Boolean(requested && majorIds.includes(requested)) }))
+        programInUrl: validLink }))
     }
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
@@ -83,7 +85,7 @@ export default function App() {
     if (id === view.major && !view.unavailableChoice) return
     saveMajor(browserStorage(), id)
     setAvailability('')
-    window.history.replaceState({ ...window.history.state, major: view.major }, '')
+    window.history.replaceState({ ...window.history.state, major: view.major, unavailableChoice: view.unavailableChoice }, '')
     window.history.pushState({ major: id }, '', majorUrl(window.location.href, id))
     setView((v) => ({ ...switchMajor(v, id), programInUrl: true }))
   }
@@ -122,7 +124,7 @@ export default function App() {
               {entry.checked && entry.reviewedOn && <> · Reviewed <time dateTime={entry.reviewedOn}>{entry.reviewedOn}</time></>}
             </span>
             <Filters options={dataset.program.filters} courses={dataset.courses} filter={view.filter}
-              availability={availability} onAvailability={setAvailability}
+              availability={availability} onAvailability={(value) => { setSelected(null); setAvailability(value) }}
               onFilter={setFilter} onSelect={selectFromSearch} />
           </>
         )}
@@ -236,7 +238,7 @@ function LoadedMajor({ availability, main, dataset, view, status, setStatus, set
       ) : (
         <>
           <Suspense fallback={<p role="status">Loading map…</p>}>
-            <GraphView key={dataset.program.id} dataset={dataset} ctx={ctx} focus={view.focus}
+            <GraphView key={dataset.program.id} dataset={dataset} graph={graph} ctx={ctx} focus={view.focus}
               onSelect={(id, trigger) => {
                 graphActivation.current = { courseId: id, trigger, focusPanel: true }
                 setSelected(id)

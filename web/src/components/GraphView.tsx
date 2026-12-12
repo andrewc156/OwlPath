@@ -1,5 +1,6 @@
 import { Background, Controls, Panel, ReactFlow, useReactFlow, type EdgeTypes, type NodeTypes } from '@xyflow/react'
 import { useEffect, useMemo } from 'react'
+import type { Graph } from '../logic/graph'
 import type { NDataset } from '../data/types'
 import { programView } from '../logic/programView'
 import { STATE_LABEL } from './stateLabels'
@@ -15,7 +16,7 @@ const edgeTypes: EdgeTypes = { routed: RoutedEdge }
 export type FocusRequest = { id: string; seq: number }
 
 type Props = {
-  dataset: NDataset; ctx: ViewCtx; focus: FocusRequest | null
+  dataset: NDataset; graph: Graph; ctx: ViewCtx; focus: FocusRequest | null
   onSelect: (courseId: string, trigger: HTMLElement) => void
   onClear: () => void
 }
@@ -28,8 +29,8 @@ function FocusOn({ focus }: { focus: FocusRequest | null }) {
   return null
 }
 
-export default function GraphView({ dataset, ctx, focus, onSelect, onClear }: Props) {
-  const { graph, layout } = programView(dataset)
+export default function GraphView({ dataset, graph, ctx, focus, onSelect, onClear }: Props) {
+  const { layout } = programView(dataset, graph)
   const { nodes, edges } = useMemo(() => toFlow(graph, layout, ctx), [graph, layout, ctx])
   return (
     <ReactFlow

@@ -20,7 +20,9 @@ Each map covers the program's requirements and listed electives (and concentrati
 ## How it works
 
 - **Prerequisites** come from the KSU catalog and support `and`, `or` and minimum grades. Alternatives outside the program show as text, not nodes.
-- **Corequisites and notes** (placement, standing, permission) are shown but never block eligibility.
+- **Grades** are optional when marking a course complete. Completion assumes a C unless you enter a grade. An A or B minimum stays conditional until you confirm the grade.
+- **Placement and instructor permission** can provide a conditional path where the catalog lists them as alternatives. Corequisites and informational notes never block eligibility.
+- **Eligibility** filters combine with the program groups under Show. Use the map legend to read the arrows and status symbols, or search for a specific course.
 - **Either/or requirements** ("take one of these") are labeled on the map.
 - **Progress** is saved in your browser and shared across majors, so switching majors keeps what you've marked. The reset button clears it.
 
