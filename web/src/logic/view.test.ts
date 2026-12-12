@@ -46,6 +46,7 @@ test('coreq edges show only while one of their courses is selected', () => {
 test('prereq edges follow layout routes', () => {
   const e = flow({}).edges.find((e) => e.id.startsWith('prereq:'))!
   expect(e.type).toBe('routed')
+  expect(e.markerEnd).toMatchObject({ type: 'arrowclosed' })
   expect((e.data as { points: unknown[] }).points.length).toBeGreaterThanOrEqual(2)
 })
 
