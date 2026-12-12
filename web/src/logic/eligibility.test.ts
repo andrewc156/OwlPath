@@ -5,13 +5,23 @@ import { describeLogic } from './describe'
 import { nodeState, type StatusMap } from './eligibility'
 import { c } from './testSample'
 
+const b = { passedTerms: 1, inProgress: false, grade: 'B' } as const
+
+test('CS 3622 requires two confirmed B grades', async () => {
+  const course = (await loadMajor('bs-cs')).byId.get('CS 3622')!
+  expect(nodeState(course, { 'CSE 1322': 'complete', 'CSE 1322L': 'complete' })).toBe('conditional')
+  expect(nodeState(course, { 'CSE 1322': b, 'CSE 1322L': 'complete' })).toBe('conditional')
+  expect(nodeState(course, { 'CSE 1322': b, 'CSE 1322L': { ...b, grade: 'C' } })).toBe('locked')
+  expect(nodeState(course, { 'CSE 1322': b, 'CSE 1322L': b })).toBe('eligible-now')
+})
+
 test('no prereqs -> eligible-now', () => expect(nodeState(c('CSE 1321'), {})).toBe('eligible-now'))
 test('own status wins', () => expect(nodeState(c('CS 3305'), { 'CS 3305': 'complete' })).toBe('complete'))
 test('AND needs all', () => expect(nodeState(c('CSE 1322'), { 'CSE 1321': 'complete' })).toBe('locked'))
-test('in-progress prereqs -> eligible-next-term', () =>
-  expect(nodeState(c('CSE 1322'), { 'CSE 1321': 'in-progress', 'CSE 1321L': 'complete' })).toBe('eligible-next-term'))
-test('OR satisfied by one in-graph branch', () =>
-  expect(nodeState(c('CS 3305'), { 'MATH 2345': 'complete', 'CSE 1322': 'complete', 'CSE 1322L': 'complete' })).toBe('eligible-now'))
+test('in-progress prerequisites with B minimums need confirmation', () =>
+  expect(nodeState(c('CSE 1322'), { 'CSE 1321': 'in-progress', 'CSE 1321L': 'complete' })).toBe('conditional'))
+test('OR satisfied by one in-graph branch with confirmed grades', () =>
+  expect(nodeState(c('CS 3305'), { 'MATH 2345': 'complete', 'CSE 1322': b, 'CSE 1322L': b })).toBe('eligible-now'))
 test('unmarked external prerequisite stays locked', () => expect(nodeState(c('CSE 4983'), {})).toBe('locked'))
 test('coreqs do not block', () => expect(nodeState(c('CSE 1321'), {})).toBe('eligible-now'))
 test('notes do not block', () => expect(nodeState(c('MATH 1190'), { 'MATH 1113': 'complete' })).toBe('eligible-now'))

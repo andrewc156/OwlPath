@@ -154,3 +154,12 @@ test('progress and reset still work in memory when storage writes fail', () => {
   act(() => tab()[2]())
   expect(tab()[0]).toEqual({})
 })
+
+test('keeps valid grades and discards malformed grades without losing progress', () => {
+  const storage = new MemoryStorage()
+  const progress = { passedTerms: 1, inProgress: false }
+  storage.setItem(STATUS_KEY, JSON.stringify({
+    'CSE 1322': { ...progress, grade: 'A' }, 'CSE 1322L': { ...progress, grade: 'bogus' },
+  }))
+  expect(loadStatus(storage)).toEqual({ 'CSE 1322': { ...progress, grade: 'A' }, 'CSE 1322L': progress })
+})
