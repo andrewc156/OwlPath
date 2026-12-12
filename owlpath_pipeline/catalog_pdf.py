@@ -41,12 +41,14 @@ def _lines(text: str) -> list[str]:
 
 
 def _loose_credits(line: str) -> str:
-    """Any other "... Credit Hours" line with whole numbers ("1 to 5", "3, 6 or 9", "(0-1)"): their range."""
+    """Any other "... Credit Hours" line with whole numbers ("1 to 5", "3, 6 or 9", "(0-1)"): keep enumerated options distinct from ranges."""
     if not re.search(r"credit hours?$", line, re.IGNORECASE) or re.search(r"\d\.\d", line):
         return ""
     nums = [int(n) for n in re.findall(r"\d+", line)]
     if not nums:
         return ""
+    if len(nums) > 1 and re.search(r"\bor\b", line, re.IGNORECASE):
+        return ", ".join(map(str, nums[:-1])) + " or " + str(nums[-1])
     lo, hi = min(nums), max(nums)
     return str(lo) if lo == hi else f"{lo}-{hi}"
 
@@ -73,6 +75,9 @@ def _course(cid: str, title: str, body: list[str], url: str) -> RawCourse:
                 current = description
         elif line == "Description":
             current, skipping = description, False
+        elif line.startswith("Notes:"):
+            current, skipping = fields.setdefault("Notes", []), False
+            current.append(line.removeprefix("Notes:").strip())
         elif SECTION_END.match(line):
             current, skipping = None, True
         elif NEAR_FIELD.match(line):
@@ -95,7 +100,7 @@ def _course(cid: str, title: str, body: list[str], url: str) -> RawCourse:
         " and ".join(f"({p})" for p in coreq_parts) or None)
     return RawCourse(id=cid, title=title, credits=credits, description=" ".join(description),
                      prereq_text=joined("Prerequisite"), coreq_text=coreq, url=url,
-                     warnings=warnings)
+                     warnings=warnings, catalog_note=joined("Notes"))
 
 
 def parse_listing(text: str, url: str) -> dict[str, RawCourse]:

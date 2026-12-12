@@ -13,7 +13,9 @@
         "core-field"
       ],
       "id": "ECE 2270",
-      "notes": [],
+      "notes": [
+        "Fifteen hours of observation in appropriate elementary/early childhood environment is required."
+      ],
       "prereqs": null,
       "title": "Child Development and Families"
     },
@@ -52,7 +54,8 @@
       ],
       "id": "ECE 3313",
       "notes": [
-        "Admission to the Teacher Education program"
+        "Admission to the Teacher Education program",
+        "Verification of professional liability insurance is required prior to placement in the field experience."
       ],
       "prereqs": null,
       "title": "Preschool Curriculum and Assessment"
@@ -74,7 +77,8 @@
       ],
       "id": "ECE 3320",
       "notes": [
-        "Admission to the Teacher Education program"
+        "Admission to the Teacher Education program",
+        "Admission to teacher education, an issued GaPSC Preservice Certificate, and proof of liability insurance are required."
       ],
       "prereqs": "EDUC 2130",
       "title": "Literacy Assessment and Instruction in P-2"
@@ -94,7 +98,9 @@
         "major-required"
       ],
       "id": "ECE 3330",
-      "notes": [],
+      "notes": [
+        "Admission to teacher education, an issued GaPSC Preservice Certificate, and proof of liability insurance are required."
+      ],
       "prereqs": {
         "and": [
           "ECE 3320",
@@ -129,7 +135,9 @@
         "major-required"
       ],
       "id": "ECE 4402",
-      "notes": [],
+      "notes": [
+        "Verification of professional liability insurance is required prior to placement in the field experience."
+      ],
       "prereqs": {
         "and": [
           "ISCI 2001",
@@ -253,7 +261,8 @@
       ],
       "id": "ECE 4660",
       "notes": [
-        "Eligibility to take GACE"
+        "Eligibility to take GACE",
+        "Proof of liability insurance is required."
       ],
       "prereqs": "ECE 4650",
       "title": "Yearlong Clinical Experience II (P-5)"
@@ -268,7 +277,9 @@
         "core-field"
       ],
       "id": "EDUC 2120",
-      "notes": [],
+      "notes": [
+        "Students will participate in 15 hours of service-learning field experiences. The field experience will consist of a placement in a community organization. Verification of professional liability insurance and a criminal background check are required prior to receiving a service-learning field placement."
+      ],
       "prereqs": null,
       "title": "Exploring Socio-Cultural Perspectives in Educational Contexts"
     },
@@ -282,7 +293,9 @@
         "core-field"
       ],
       "id": "EDUC 2130",
-      "notes": [],
+      "notes": [
+        "Students will participate in a combination of 15 hours of in-person and virtual field experiences. The in-person field experience will consist of a minimum of 5 hours of placement in a public school. Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": {
         "or": [
           {
@@ -344,7 +357,8 @@
       "notes": [
         "Admission to teacher education",
         "An issued pre-service certificate",
-        "The corequisite depends on the program"
+        "The corequisite depends on the program",
+        "Please see your advisor to confirm your academic program of study and scheduling."
       ],
       "prereqs": null,
       "title": "Introduction to the Yearlong Clinical Experience"
@@ -376,7 +390,8 @@
       ],
       "id": "INED 3304",
       "notes": [
-        "Admission to the Teacher Education program"
+        "Admission to the Teacher Education program",
+        "Fulfills Georgia HB 671 requirement Students in the Elementary Education program are required to earn a \u201cB\u201d or better to be eligible for graduation and certification. This course addresses the GaPSC 505-3-.01 requirement. Admission to teacher education, an issued GaPSC Preservice Certificate, and proof of liability insurance are required."
       ],
       "prereqs": null,
       "title": "Education of Exceptional Students"
@@ -393,7 +408,8 @@
       "id": "ISCI 2001",
       "notes": [
         "Completion of any four-hour laboratory science course at the 1000",
-        "2000 level"
+        "2000 level",
+        "Not acceptable for use as General Education requirement."
       ],
       "prereqs": null,
       "title": "Life and Earth Science"
@@ -409,7 +425,8 @@
       ],
       "id": "ISCI 2002",
       "notes": [
-        "Any four-hour laboratory science course at the 1000 or 2000 level"
+        "Any four-hour laboratory science course at the 1000 or 2000 level",
+        "Not acceptable for use as General Education requirement."
       ],
       "prereqs": null,
       "title": "Physical Science"
@@ -440,7 +457,9 @@
         "major-required"
       ],
       "id": "MAED 3316",
-      "notes": [],
+      "notes": [
+        "Not for mathematics or mathematics education majors."
+      ],
       "prereqs": "MATH 2008",
       "title": "Rational Numbers and Proportional Reasoning for Elementary Teachers"
     },
@@ -455,7 +474,8 @@
       ],
       "id": "MAED 3317",
       "notes": [
-        "admission to the Teacher Education program"
+        "admission to the Teacher Education program",
+        "Not for mathematics or mathematics education majors."
       ],
       "prereqs": "MAED 3316",
       "title": "Geometry and Measurement for Elementary Teachers"

@@ -61,7 +61,9 @@
         "prereq-only"
       ],
       "id": "ACCT 2102",
-      "notes": [],
+      "notes": [
+        "Exams are held at locations and times other than normal class meeting times. Students will receive an email during the registration period from the department with the date and time of the exams."
+      ],
       "prereqs": "ACCT 2101",
       "title": "Principles of Accounting II"
     },
@@ -275,7 +277,9 @@
         "major-required"
       ],
       "id": "FTA 3810",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with FIS 6810."
+      ],
       "prereqs": null,
       "title": "Payments Processing"
     },
@@ -289,7 +293,9 @@
         "major-required"
       ],
       "id": "FTA 3850",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with FIS 6850."
+      ],
       "prereqs": null,
       "title": "Digital Payments Security"
     },
@@ -303,7 +309,9 @@
         "major-required"
       ],
       "id": "FTA 3860",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with FIS 6860."
+      ],
       "prereqs": null,
       "title": "Emerging Payments Technology"
     },
@@ -317,7 +325,9 @@
         "major-required"
       ],
       "id": "FTA 3890",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with FIS 6890."
+      ],
       "prereqs": null,
       "title": "Experiential Learning"
     },

@@ -14,9 +14,7 @@
       ],
       "id": "CS 8265",
       "notes": [
-        "Admission to Computer Science Ph.D. program Computer Science MS Program",
-        "Analytics",
-        "Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D. program, Computer Science MS Program, or Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Advanced Big Data Analytics"
@@ -32,9 +30,7 @@
       ],
       "id": "CS 8267",
       "notes": [
-        "Admission to Computer Science Ph.D. program Computer Science MS Program, Analytics",
-        "Data Science Ph.D. Program",
-        "Interdisciplinary Engineering Ph.D. program"
+        "Admission to Computer Science Ph.D. program, Computer Science MS Program, Analytics and Data Science Ph.D. Program, or Interdisciplinary Engineering Ph.D. program"
       ],
       "prereqs": null,
       "title": "Advanced Machine Learning"

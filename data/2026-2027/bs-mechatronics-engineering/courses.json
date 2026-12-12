@@ -180,7 +180,9 @@
         "core-field"
       ],
       "id": "EDG 1211",
-      "notes": [],
+      "notes": [
+        "Students must provide a notebook computer with a Windows OS and inclusive hardware facilitating the efficient operation of SolidWorks. Students must provide a stable Internet connection in support of out-of-class work and assignment submissions."
+      ],
       "prereqs": null,
       "title": "Engineering Graphics I"
     },
@@ -452,7 +454,9 @@
         "prereq-only"
       ],
       "id": "MATH 2345",
-      "notes": [],
+      "notes": [
+        "Not intended for mathematics or mathematics education majors."
+      ],
       "prereqs": {
         "or": [
           "MATH 1113",

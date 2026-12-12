@@ -312,7 +312,9 @@
         "conc-human-health"
       ],
       "id": "BIOL 4350K",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with BIOL 6350."
+      ],
       "prereqs": {
         "and": [
           "BIOL 1108",
@@ -355,7 +357,8 @@
       "id": "BIOL 4399",
       "notes": [
         "90 credit hours",
-        "permission of the instructor"
+        "permission of the instructor",
+        "This course may be cross-leveled with BIOL 6399."
       ],
       "prereqs": "BIOL 3410",
       "title": "Seminar"
@@ -477,7 +480,8 @@
       ],
       "id": "BIOL 4486",
       "notes": [
-        "Also requires a minimum of 9 additional hours of 3000-4000 level Biology or Biochemistry, or consent of instructor"
+        "Also requires a minimum of 9 additional hours of 3000-4000 level Biology or Biochemistry, or consent of instructor",
+        "This course may be cross-leveled with BIOL 6486."
       ],
       "prereqs": "BIOL 3300",
       "title": "Bioethics"
@@ -678,7 +682,9 @@
         "conc-human-health"
       ],
       "id": "CHEM 3010",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with CHEM 5010"
+      ],
       "prereqs": {
         "and": [
           "CHEM 1212",
@@ -777,7 +783,9 @@
         "conc-human-health"
       ],
       "id": "CHEM 3500",
-      "notes": [],
+      "notes": [
+        "Biochemistry majors are required to take CHEM 3501, CHEM 3501L, and CHEM 3502."
+      ],
       "prereqs": {
         "and": [
           "CHEM 3361",

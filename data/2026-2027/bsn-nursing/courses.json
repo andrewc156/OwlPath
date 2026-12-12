@@ -134,7 +134,9 @@
         "core-field"
       ],
       "id": "BIOL 2252",
-      "notes": [],
+      "notes": [
+        "Cannot be used for credit toward a degree in Biology"
+      ],
       "prereqs": "BIOL 2251",
       "title": "Anatomy & Physiology II"
     },
@@ -162,7 +164,9 @@
         "core-field"
       ],
       "id": "BIOL 2260",
-      "notes": [],
+      "notes": [
+        "Primarily for nursing majors; cannot be used for credit toward a degree in Biology."
+      ],
       "prereqs": {
         "and": [
           "BIOL 2251",
@@ -181,7 +185,9 @@
         "core-field"
       ],
       "id": "BIOL 2260L",
-      "notes": [],
+      "notes": [
+        "Primarily for nursing majors. Cannot be used for credit toward a degree in Biology."
+      ],
       "prereqs": {
         "and": [
           "BIOL 2251",

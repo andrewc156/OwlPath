@@ -148,7 +148,9 @@
         "major-required"
       ],
       "id": "AMST 3740",
-      "notes": [],
+      "notes": [
+        "Course may be repeated for credit provided the content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "American Popular Culture"
     },
@@ -308,7 +310,9 @@
         "major-required"
       ],
       "id": "BLCK 3510",
-      "notes": [],
+      "notes": [
+        "This course may be cross-listed with ENGL 3510."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Black Women Writers"
     },
@@ -384,7 +388,9 @@
         "major-required"
       ],
       "id": "BLCK 4040",
-      "notes": [],
+      "notes": [
+        "The course may be repeated with a change of content."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Major Issues and Figures"
     },
@@ -626,7 +632,9 @@
         "major-required"
       ],
       "id": "GWST 4040",
-      "notes": [],
+      "notes": [
+        "Specific content may vary, so course may be repeated."
+      ],
       "prereqs": null,
       "title": "Major Topics & Figures"
     },
@@ -1077,7 +1085,9 @@
         "major-required"
       ],
       "id": "RELS 3780",
-      "notes": [],
+      "notes": [
+        "Course may be repeated with a change in content. Course may be repeated with a change in content."
+      ],
       "prereqs": null,
       "title": "Trends in Religious Studies"
     },

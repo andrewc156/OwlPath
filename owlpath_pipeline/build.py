@@ -231,6 +231,8 @@ def build_dataset(program: dict[str, list[str]], get_raw: Callable[[str], RawCou
             parsed[cid] = (pre, co)
             # An override that replaces the prerequisites keeps the catalog's notes unless it sets its own.
             notes_of[cid] = list(o["notes"]) if "notes" in o else list(dict.fromkeys(catalog_pre.notes + catalog_co.notes))
+            if r.catalog_note and r.catalog_note not in notes_of[cid]:
+                notes_of[cid].append(r.catalog_note)
             warnings.extend(f"{cid}: {w}" for w in r.warnings + pre.warnings + co.warnings)
             for req in _required_ids(pre.expr) + _required_ids(co.expr):
                 if req not in groups:

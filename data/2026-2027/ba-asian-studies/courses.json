@@ -72,7 +72,9 @@
         "prereq-only"
       ],
       "id": "ACCT 2102",
-      "notes": [],
+      "notes": [
+        "Exams are held at locations and times other than normal class meeting times. Students will receive an email during the registration period from the department with the date and time of the exams."
+      ],
       "prereqs": "ACCT 2101",
       "title": "Principles of Accounting II"
     },
@@ -479,7 +481,9 @@
         "major-elective"
       ],
       "id": "CHIN 3303",
-      "notes": [],
+      "notes": [
+        "This course will be taught in Chinese."
+      ],
       "prereqs": "CHIN 2002",
       "title": "Practical Grammar"
     },
@@ -493,7 +497,9 @@
         "major-elective"
       ],
       "id": "CHIN 3304",
-      "notes": [],
+      "notes": [
+        "Readings are in Chinese and discussions are in both Chinese and English."
+      ],
       "prereqs": "CHIN 2002",
       "title": "Readings in Culture"
     },
@@ -758,7 +764,9 @@
         "major-elective"
       ],
       "id": "JAPN 3303",
-      "notes": [],
+      "notes": [
+        "This course is taught in Japanese."
+      ],
       "prereqs": "JAPN 2002",
       "title": "Practical Grammar"
     },
@@ -1085,7 +1093,9 @@
         "major-elective"
       ],
       "id": "WLC 3309",
-      "notes": [],
+      "notes": [
+        "FL 3309, cross-listed as ASIA 3309"
+      ],
       "prereqs": "ENGL 1102",
       "title": "Survey of Chinese Literature and Culture"
     }

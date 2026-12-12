@@ -503,7 +503,8 @@
       ],
       "id": "MUEN 3348",
       "notes": [
-        "Audition"
+        "Audition",
+        "Membership in the orchestra is by audition only."
       ],
       "prereqs": null,
       "title": "Symphony Orchestra"
@@ -537,7 +538,8 @@
       ],
       "id": "MUEN 3352",
       "notes": [
-        "Enrollment by audition only"
+        "Enrollment by audition only",
+        "This course may be repeated for a maximum of 8 credit hours."
       ],
       "prereqs": null,
       "title": "Opera Theater"
@@ -1355,7 +1357,8 @@
       ],
       "id": "MUTH 1000",
       "notes": [
-        "Music, B.M. major"
+        "Music, B.M. major",
+        "This course is for students enrolled in the Music Therapy concentration within the Music, B.M."
       ],
       "prereqs": null,
       "title": "Introduction to the Profession of Music Therapy"

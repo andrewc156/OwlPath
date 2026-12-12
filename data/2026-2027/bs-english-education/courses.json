@@ -36,7 +36,9 @@
         "major-required"
       ],
       "id": "AMST 3740",
-      "notes": [],
+      "notes": [
+        "Course may be repeated for credit provided the content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "American Popular Culture"
     },
@@ -50,7 +52,9 @@
         "core-field"
       ],
       "id": "EDUC 2120",
-      "notes": [],
+      "notes": [
+        "Students will participate in 15 hours of service-learning field experiences. The field experience will consist of a placement in a community organization. Verification of professional liability insurance and a criminal background check are required prior to receiving a service-learning field placement."
+      ],
       "prereqs": null,
       "title": "Exploring Socio-Cultural Perspectives in Educational Contexts"
     },
@@ -64,7 +68,9 @@
         "major-required"
       ],
       "id": "EDUC 2130",
-      "notes": [],
+      "notes": [
+        "Students will participate in a combination of 15 hours of in-person and virtual field experiences. The in-person field experience will consist of a minimum of 5 hours of placement in a public school. Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": {
         "or": [
           {
@@ -128,7 +134,8 @@
       "notes": [
         "Admission to teacher education",
         "An issued pre-service certificate",
-        "The corequisite depends on the program"
+        "The corequisite depends on the program",
+        "Please see your advisor to confirm your academic program of study and scheduling."
       ],
       "prereqs": null,
       "title": "Introduction to the Yearlong Clinical Experience"
@@ -143,7 +150,9 @@
         "core-field"
       ],
       "id": "ENED 2110",
-      "notes": [],
+      "notes": [
+        "Students are required to complete a 15 hour field experience throughout the semester. Proof of current liability insurance required for enrollment in this course. Students must complete a background check for this course."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Themes in Humanities Education"
     },
@@ -159,7 +168,8 @@
       "id": "ENED 4414",
       "notes": [
         "admission to the English Education program",
-        "Yearlong Clinical Experience"
+        "Yearlong Clinical Experience",
+        "This course may be cross-leveled with ENED 6414."
       ],
       "prereqs": {
         "and": [
@@ -180,7 +190,9 @@
         "major-required"
       ],
       "id": "ENED 4416",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with ENED 6416."
+      ],
       "prereqs": {
         "and": [
           "ENED 4414",
@@ -205,7 +217,8 @@
       ],
       "id": "ENED 4650",
       "notes": [
-        "Admission to the English Education Program, Pre-Service Certificate, and admission to Yearlong Clinical Experience required"
+        "Admission to the English Education Program, Pre-Service Certificate, and admission to Yearlong Clinical Experience required",
+        "Proof of liability insurance is required."
       ],
       "prereqs": {
         "and": [
@@ -226,7 +239,9 @@
         "major-required"
       ],
       "id": "ENED 4660",
-      "notes": [],
+      "notes": [
+        "A pre-service certificate and current professional liability insurance is required."
+      ],
       "prereqs": "ENED 4650",
       "title": "Yearlong Clinical Experience in ELA II"
     },
@@ -400,7 +415,9 @@
         "major-required"
       ],
       "id": "ENGL 3320",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Scriptural Literature"
     },
@@ -584,7 +601,9 @@
         "major-required"
       ],
       "id": "ENGL 4460",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "19th-Century American Literature"
     },
@@ -598,7 +617,9 @@
         "major-required"
       ],
       "id": "ENGL 4470",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "19th-Century British Literature"
     },
@@ -612,7 +633,9 @@
         "major-required"
       ],
       "id": "ENGL 4480",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "19th-Century World Literature"
     },
@@ -626,7 +649,9 @@
         "major-required"
       ],
       "id": "ENGL 4560",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "20th-Century and 21st-Century American Literature"
     },
@@ -640,7 +665,9 @@
         "major-required"
       ],
       "id": "ENGL 4570",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "20th-Century and 21st-Century British Literature"
     },
@@ -654,7 +681,9 @@
         "major-required"
       ],
       "id": "ENGL 4580",
-      "notes": [],
+      "notes": [
+        "This course can be taken more than once provided the course content differs entirely from the previous offering."
+      ],
       "prereqs": "ENGL 1102",
       "title": "20th-Century and 21st-Century World Literature"
     },
@@ -668,7 +697,9 @@
         "core-field"
       ],
       "id": "HUED 2110",
-      "notes": [],
+      "notes": [
+        "Students are required to complete a 25-hour field experience throughout the semester. Proof of current liability insurance is required for enrollment in this course. Students must complete a background check for this course."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Themes in Humanities Education"
     },
@@ -702,7 +733,8 @@
       ],
       "id": "INED 3300",
       "notes": [
-        "Admission to Teacher Education"
+        "Admission to Teacher Education",
+        "This course may be cross-leveled with INED 6400"
       ],
       "prereqs": null,
       "title": "Educating Students with Exceptionalities in Inclusive Settings"

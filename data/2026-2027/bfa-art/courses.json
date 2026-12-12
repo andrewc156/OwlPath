@@ -94,7 +94,8 @@
       "id": "ARED 3302",
       "notes": [
         "Admission to a program in the School of Art",
-        "Design"
+        "Design",
+        "This course will include 40 field placement hours."
       ],
       "prereqs": null,
       "title": "Teaching, Learning and Development in Visual Arts"
@@ -128,7 +129,8 @@
       "id": "ARED 3306",
       "notes": [
         "Admission to the educator preparation program EPP , current teacher liability insurance",
-        "a currently issued GaPSC Pre-Service Certificate"
+        "a currently issued GaPSC Pre-Service Certificate",
+        "This course will include 40-hours of required pre-recorded video observations."
       ],
       "prereqs": null,
       "title": "Materials, Methods and Management for Teaching Art (P-12)"
@@ -145,7 +147,8 @@
       "id": "ARED 3308",
       "notes": [
         "Admission to the educator preparation program EPP , current teacher liability insurance",
-        "a currently issued GaPSC Pre-Service Certificate"
+        "a currently issued GaPSC Pre-Service Certificate",
+        "This course will include a combined 40-hours of required pre-recorded video observations and field experiences coordinated by the Center for Educational Placements and Partnerships (CEPP). Students in the EPP are required to earn a \u201cB\u201d or better to be eligible for certification. This course addresses the GaPSC Rule 505-3-.01 certification rule."
       ],
       "prereqs": null,
       "title": "Special Populations in Art Education"
@@ -162,7 +165,8 @@
       "id": "ARED 4410",
       "notes": [
         "Admission to the educational preparation program EPP , current teacher liability insurance",
-        "a currently issued GaPSC Pre-Service Certification"
+        "a currently issued GaPSC Pre-Service Certification",
+        "This course will include a 40-hours of field experience coordinated by the Center for Educational Placements and Partnerships (CEPP)."
       ],
       "prereqs": null,
       "title": "Intercultural Curriculum Model"
@@ -765,7 +769,8 @@
       ],
       "id": "ARH 4990",
       "notes": [
-        "senior status"
+        "senior status",
+        "This course is taken in the last or next-to-last semester in the Art, B.F.A. program."
       ],
       "prereqs": {
         "and": [
@@ -2180,7 +2185,9 @@
         "conc-textiles-and-surface-design"
       ],
       "id": "ART 4850",
-      "notes": [],
+      "notes": [
+        "This course is taken in the last or next-to-last semester in the Art, B.F.A. program."
+      ],
       "prereqs": "ART 3880",
       "title": "Textile Senior Exit"
     },
@@ -2195,7 +2202,9 @@
         "conc-comics-and-sequential-art"
       ],
       "id": "ART 4970",
-      "notes": [],
+      "notes": [
+        "This course is taken in the last or next-to-last semester in the Art, B.F.A. program."
+      ],
       "prereqs": {
         "or": [
           "ART 4600",
@@ -2214,7 +2223,9 @@
         "conc-graphic-communications"
       ],
       "id": "ART 4980",
-      "notes": [],
+      "notes": [
+        "This course is taken in the last or next-to-last semester in the Art, B.F.A. program."
+      ],
       "prereqs": "ART 4021",
       "title": "Senior Portfolio and Applied Project"
     },
@@ -2232,7 +2243,9 @@
         "conc-sculpture"
       ],
       "id": "ART 4990",
-      "notes": [],
+      "notes": [
+        "This course is taken in the last or next-to-last semester in the Art, B.F.A. program."
+      ],
       "prereqs": {
         "or": [
           "ART 4363",
@@ -2258,7 +2271,9 @@
         "conc-art-education"
       ],
       "id": "EDUC 2110",
-      "notes": [],
+      "notes": [
+        "Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": null,
       "title": "Investigating Critical & Contemporary Issues in Education"
     },
@@ -2272,7 +2287,9 @@
         "conc-art-education"
       ],
       "id": "EDUC 2120",
-      "notes": [],
+      "notes": [
+        "Students will participate in 15 hours of service-learning field experiences. The field experience will consist of a placement in a community organization. Verification of professional liability insurance and a criminal background check are required prior to receiving a service-learning field placement."
+      ],
       "prereqs": null,
       "title": "Exploring Socio-Cultural Perspectives in Educational Contexts"
     },
@@ -2286,7 +2303,9 @@
         "conc-art-education"
       ],
       "id": "EDUC 2130",
-      "notes": [],
+      "notes": [
+        "Students will participate in a combination of 15 hours of in-person and virtual field experiences. The in-person field experience will consist of a minimum of 5 hours of placement in a public school. Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": {
         "or": [
           "EDUC 2110",
@@ -2350,7 +2369,8 @@
       "notes": [
         "Admission to teacher education",
         "An issued pre-service certificate",
-        "The corequisite depends on the program"
+        "The corequisite depends on the program",
+        "Please see your advisor to confirm your academic program of study and scheduling."
       ],
       "prereqs": null,
       "title": "Introduction to the Yearlong Clinical Experience"

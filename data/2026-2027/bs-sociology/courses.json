@@ -195,7 +195,9 @@
         "major-elective"
       ],
       "id": "GWST 2000",
-      "notes": [],
+      "notes": [
+        "All sections include a required supervised civic and community engagement project."
+      ],
       "prereqs": null,
       "title": "Introduction to Gender and Women\u2019s Studies"
     },
@@ -223,7 +225,9 @@
         "major-elective"
       ],
       "id": "HS 2200",
-      "notes": [],
+      "notes": [
+        "This course is a required course for students seeking Nonprofit Leadership Alliance Certification."
+      ],
       "prereqs": null,
       "title": "Fundamentals of Nonprofits"
     },
@@ -440,7 +444,9 @@
         "major-required"
       ],
       "id": "SOCI 3305",
-      "notes": [],
+      "notes": [
+        "Offered as an online course."
+      ],
       "prereqs": {
         "and": [
           "SOCI 1101",
@@ -715,7 +721,8 @@
       "id": "SOCI 4405",
       "notes": [
         "60 hours",
-        "Declared student in WIRC Certificate Program"
+        "Declared student in WIRC Certificate Program",
+        "Sites must be approved in advance of the course."
       ],
       "prereqs": null,
       "title": "Applied Workplace Interpersonal Skills"

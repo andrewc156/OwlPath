@@ -59,7 +59,9 @@
         "prereq-only"
       ],
       "id": "ACCT 2102",
-      "notes": [],
+      "notes": [
+        "Exams are held at locations and times other than normal class meeting times. Students will receive an email during the registration period from the department with the date and time of the exams."
+      ],
       "prereqs": "ACCT 2101",
       "title": "Principles of Accounting II"
     },
@@ -151,7 +153,8 @@
         "60 credit hours",
         "a major in the Wellstar College of Health",
         "Human Services",
-        "Non-majors with permission of department"
+        "Non-majors with permission of department",
+        "It is highly recommended that students complete the statistical pathway by registering for DATA 1501 or STAT 1401 to meet their Impact Mathematics & Quantitative Skills Requirement or Impact Technology, Mathematics & Sciences requirement."
       ],
       "prereqs": {
         "or": [
@@ -221,7 +224,9 @@
         "major-required"
       ],
       "id": "HS 2200",
-      "notes": [],
+      "notes": [
+        "This course is a required course for students seeking Nonprofit Leadership Alliance Certification."
+      ],
       "prereqs": null,
       "title": "Fundamentals of Nonprofits"
     },
@@ -419,7 +424,9 @@
         "major-elective"
       ],
       "id": "HS 3650",
-      "notes": [],
+      "notes": [
+        "This course is a required course for students seeking Nonprofit Leadership Alliance Certification and is offered as an online course."
+      ],
       "prereqs": "HS 2200",
       "title": "Governance, Advocacy, and Leadership in Nonprofits"
     },
@@ -489,7 +496,8 @@
       ],
       "id": "HS 3850",
       "notes": [
-        "Permission of Department"
+        "Permission of Department",
+        "This course may be cross-listed with POLS 3850."
       ],
       "prereqs": "HS 2200",
       "title": "Introduction to Nongovernmental Organizations and Development"
@@ -618,7 +626,9 @@
         "major-elective"
       ],
       "id": "HS 4100",
-      "notes": [],
+      "notes": [
+        "This course is a required course for students seeking Nonprofit Leadership Alliance Certification."
+      ],
       "prereqs": "HS 2200",
       "title": "Grant Writing and Fundraising"
     },
@@ -633,7 +643,9 @@
         "major-elective"
       ],
       "id": "HS 4200",
-      "notes": [],
+      "notes": [
+        "This course is a required course for students seeking Nonprofit Leadership Alliance Certification."
+      ],
       "prereqs": "HS 2200",
       "title": "Human Resources for Nonprofit Organizations"
     },

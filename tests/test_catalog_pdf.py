@@ -203,8 +203,8 @@ def test_credit_hour_forms(line, credits):
 
 
 @pytest.mark.parametrize("line, credits", [
-    ("1 to 5 Credit Hours", "1-5"), ("3, 6 or 9 Credit Hours", "3-9"), ("(0-1) Credit Hours", "0-1"),
-    ("0 or 3 Credit Hours", "0-3"), ("Variable 1 to 4 credit hours Credit Hours", "1-4"),
+    ("1 to 5 Credit Hours", "1-5"), ("3, 6 or 9 Credit Hours", "3, 6 or 9"), ("(0-1) Credit Hours", "0-1"),
+    ("0 or 3 Credit Hours", "0 or 3"), ("Variable 1 to 4 credit hours Credit Hours", "1-4"),
     ("1-9 (Repeatable, Regular Grades) Credit Hours", "1-9")])
 def test_loose_credit_hour_forms(line, credits):
     c = parse_listing(f"XX 1000: Thing\n{line}\nDescription\nWords.\n", "")["XX 1000"]
@@ -214,3 +214,18 @@ def test_loose_credit_hour_forms(line, credits):
 def test_fractional_credits_still_warn():
     c = parse_listing("XX 1000: Thing\n1.5 Credit Hours\nDescription\nWords.\n", "")["XX 1000"]
     assert "no credit hours found" in c.warnings
+
+
+def test_credit_restrictions_survive_without_learning_outcomes():
+    listing = """XX 1000: Studio
+1 Credit Hour
+Description
+Practice.
+Notes: May repeat for
+up to eight credits.
+Course Learning Outcomes
+Do not include this.
+"""
+    course = parse_listing(listing, "")["XX 1000"]
+    assert course.catalog_note == "May repeat for up to eight credits."
+    assert course.description == "Practice."

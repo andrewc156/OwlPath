@@ -36,7 +36,9 @@
         "major-required"
       ],
       "id": "EDUC 2110",
-      "notes": [],
+      "notes": [
+        "Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": null,
       "title": "Investigating Critical & Contemporary Issues in Education"
     },
@@ -50,7 +52,9 @@
         "major-required"
       ],
       "id": "EDUC 2120",
-      "notes": [],
+      "notes": [
+        "Students will participate in 15 hours of service-learning field experiences. The field experience will consist of a placement in a community organization. Verification of professional liability insurance and a criminal background check are required prior to receiving a service-learning field placement."
+      ],
       "prereqs": null,
       "title": "Exploring Socio-Cultural Perspectives in Educational Contexts"
     },
@@ -64,7 +68,9 @@
         "major-required"
       ],
       "id": "EDUC 2130",
-      "notes": [],
+      "notes": [
+        "Students will participate in a combination of 15 hours of in-person and virtual field experiences. The in-person field experience will consist of a minimum of 5 hours of placement in a public school. Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": {
         "or": [
           "EDUC 2110",
@@ -128,7 +134,8 @@
       "notes": [
         "Admission to teacher education",
         "An issued pre-service certificate",
-        "The corequisite depends on the program"
+        "The corequisite depends on the program",
+        "Please see your advisor to confirm your academic program of study and scheduling."
       ],
       "prereqs": null,
       "title": "Introduction to the Yearlong Clinical Experience"
@@ -492,7 +499,8 @@
       ],
       "id": "MUED 4301",
       "notes": [
-        "admission to the Teacher Education Program"
+        "admission to the Teacher Education Program",
+        "Teacher education coursework involving field and clinical experiences require verification of liability insurance and a current GaPSC Pre-Service Certificate issued through enrollment in a KSU program."
       ],
       "prereqs": "MUTC 3200",
       "title": "Elementary Methods, Materials, and Curriculum"
@@ -593,7 +601,8 @@
       ],
       "id": "MUED 4650",
       "notes": [
-        "Admission to Music Education Admission to Teacher Education Admission to Yearlong Clinical Experience Issued Pre-service Certificate"
+        "Admission to Music Education Admission to Teacher Education Admission to Yearlong Clinical Experience Issued Pre-service Certificate",
+        "Proof of liability insurance is required."
       ],
       "prereqs": null,
       "title": "Yearlong Clinical Experience I"
@@ -610,7 +619,8 @@
       "id": "MUED 4660",
       "notes": [
         "Educator Ethics Assessment 360 Eligibility",
-        "GACE Eligibility"
+        "GACE Eligibility",
+        "Proof of liability insurance is required."
       ],
       "prereqs": "MUED 4650",
       "title": "Yearlong Clinical Experience II"
@@ -639,7 +649,9 @@
         "major-required"
       ],
       "id": "MUEN 3201",
-      "notes": [],
+      "notes": [
+        "This course may be repeated for a maximum of 4 credit hours."
+      ],
       "prereqs": null,
       "title": "KSU Parliament"
     },
@@ -653,7 +665,9 @@
         "major-required"
       ],
       "id": "MUEN 3202",
-      "notes": [],
+      "notes": [
+        "This course may be repeated for up to 4 credit hours."
+      ],
       "prereqs": null,
       "title": "Bella Voce"
     },
@@ -867,7 +881,8 @@
       ],
       "id": "MUEN 3348",
       "notes": [
-        "Audition"
+        "Audition",
+        "Membership in the orchestra is by audition only."
       ],
       "prereqs": null,
       "title": "Symphony Orchestra"

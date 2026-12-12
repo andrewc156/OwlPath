@@ -318,7 +318,8 @@
       ],
       "id": "BIOL 3372K",
       "notes": [
-        "permission of the instructor"
+        "permission of the instructor",
+        "A series of three weekend field trips are required."
       ],
       "prereqs": {
         "and": [
@@ -463,7 +464,9 @@
         "major-elective"
       ],
       "id": "BIOL 4422K",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with BIOL 6422."
+      ],
       "prereqs": {
         "and": [
           "BIOL 1108",
@@ -654,7 +657,9 @@
         "major-elective"
       ],
       "id": "CHEM 3700",
-      "notes": [],
+      "notes": [
+        "This course may be cross-leveled with CHEM 5700"
+      ],
       "prereqs": null,
       "title": "Environmental Chemistry"
     },
@@ -766,7 +771,9 @@
         "major-elective"
       ],
       "id": "ENVS 3251",
-      "notes": [],
+      "notes": [
+        "To complete the study abroad portion of this course additional fees may be incurred. This course may be cross-leveled with JAPN 3251."
+      ],
       "prereqs": null,
       "title": "Earth Science & Culture of Japan"
     },
@@ -820,7 +827,9 @@
         "major-elective"
       ],
       "id": "ENVS 3720",
-      "notes": [],
+      "notes": [
+        "This course is cross-listed with BIOL 3720."
+      ],
       "prereqs": {
         "or": [
           {
@@ -1010,7 +1019,9 @@
         "major-elective"
       ],
       "id": "GEOG 4405",
-      "notes": [],
+      "notes": [
+        "ArcGIS software is used in class."
+      ],
       "prereqs": {
         "and": [
           "GEOG 3305",
@@ -1029,7 +1040,9 @@
         "major-elective"
       ],
       "id": "GEOG 4410",
-      "notes": [],
+      "notes": [
+        "ArcGIS software is used in this course."
+      ],
       "prereqs": "SURV 3320",
       "title": "Introduction to Remote Sensing"
     },

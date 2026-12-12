@@ -85,7 +85,9 @@
         "major-required"
       ],
       "id": "BIOL 2252",
-      "notes": [],
+      "notes": [
+        "Cannot be used for credit toward a degree in Biology"
+      ],
       "prereqs": "BIOL 2251",
       "title": "Anatomy & Physiology II"
     },
@@ -127,7 +129,9 @@
         "major-required"
       ],
       "id": "EDUC 2120",
-      "notes": [],
+      "notes": [
+        "Students will participate in 15 hours of service-learning field experiences. The field experience will consist of a placement in a community organization. Verification of professional liability insurance and a criminal background check are required prior to receiving a service-learning field placement."
+      ],
       "prereqs": null,
       "title": "Exploring Socio-Cultural Perspectives in Educational Contexts"
     },
@@ -178,7 +182,8 @@
       "notes": [
         "Admission to teacher education",
         "An issued pre-service certificate",
-        "The corequisite depends on the program"
+        "The corequisite depends on the program",
+        "Please see your advisor to confirm your academic program of study and scheduling."
       ],
       "prereqs": null,
       "title": "Introduction to the Yearlong Clinical Experience"
@@ -193,7 +198,9 @@
         "prereq-only"
       ],
       "id": "HPAL 1055",
-      "notes": [],
+      "notes": [
+        "In accordance with USG Academic and Student Affairs Handbook 2.4.5, this physical education activity course may not be used in the Core Field of Study in any program of study."
+      ],
       "prereqs": null,
       "title": "Archery"
     },
@@ -497,7 +504,8 @@
       ],
       "id": "HPAL 3393",
       "notes": [
-        "90 credit hours completed"
+        "90 credit hours completed",
+        "Students are expected to find a practicum with an experienced leader in the health and/or physical activity field and log 120 hours of field work over the course of the semester."
       ],
       "prereqs": null,
       "title": "Practicum in Interdisciplinary Health and Physical Activity Leadership"
@@ -544,7 +552,8 @@
       "id": "HPAL 4900",
       "notes": [
         "One Advanced Coaching Course required",
-        "Permission from the Coaching Coordinator required"
+        "Permission from the Coaching Coordinator required",
+        "Students will shadow/observe a coach (with instructor approval) for 85 hours during the semester."
       ],
       "prereqs": {
         "and": [
@@ -565,7 +574,8 @@
       ],
       "id": "HPAL 4950",
       "notes": [
-        "permission of instructor"
+        "permission of instructor",
+        "Students have the option of either engaging in an internship for an organization or shadowing/observing a professional in either the health or physical activity field. For either choice, the required time for this assignment is 200 hours during the semester."
       ],
       "prereqs": "HPAL 3393",
       "title": "Capstone in Health and Physical Activity Leadership"
@@ -596,7 +606,8 @@
       "id": "HPE 3350",
       "notes": [
         "Admission to teacher education, an issued GaPSC Preservice Certificate",
-        "proof of liability insurance are required"
+        "proof of liability insurance are required",
+        "Students in the Health and Physical Education Teacher Certification Concentration are required to earn a \u201cB\u201d or better to be eligible for certification. This course addresses the GaPSC 505-3-.01 certification rule."
       ],
       "prereqs": null,
       "title": "Adapted Physical Education"

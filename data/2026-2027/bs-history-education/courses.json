@@ -38,7 +38,9 @@
         "core-field"
       ],
       "id": "EDUC 2120",
-      "notes": [],
+      "notes": [
+        "Students will participate in 15 hours of service-learning field experiences. The field experience will consist of a placement in a community organization. Verification of professional liability insurance and a criminal background check are required prior to receiving a service-learning field placement."
+      ],
       "prereqs": null,
       "title": "Exploring Socio-Cultural Perspectives in Educational Contexts"
     },
@@ -52,7 +54,9 @@
         "major-required"
       ],
       "id": "EDUC 2130",
-      "notes": [],
+      "notes": [
+        "Students will participate in a combination of 15 hours of in-person and virtual field experiences. The in-person field experience will consist of a minimum of 5 hours of placement in a public school. Verification of professional liability insurance and a criminal background check are required prior to receiving a school placement."
+      ],
       "prereqs": {
         "or": [
           {
@@ -116,7 +120,8 @@
       "notes": [
         "Admission to teacher education",
         "An issued pre-service certificate",
-        "The corequisite depends on the program"
+        "The corequisite depends on the program",
+        "Please see your advisor to confirm your academic program of study and scheduling."
       ],
       "prereqs": null,
       "title": "Introduction to the Yearlong Clinical Experience"
@@ -187,7 +192,9 @@
         "core-field"
       ],
       "id": "HIED 2110",
-      "notes": [],
+      "notes": [
+        "Students are required to complete a 15 hour field experience throughout the semester. Proof of current liability insurance required for enrollment in this course. Students must complete a background check for this course."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Themes in Humanities Education"
     },
@@ -230,7 +237,8 @@
       ],
       "id": "HIED 4650",
       "notes": [
-        "Admission to Yearlong Clinical Experience, Issued Pre-service Certificate"
+        "Admission to Yearlong Clinical Experience, Issued Pre-service Certificate",
+        "Proof of liability insurance is required."
       ],
       "prereqs": {
         "and": [
@@ -251,7 +259,8 @@
       ],
       "id": "HIED 4660",
       "notes": [
-        "permission of the program coordinator"
+        "permission of the program coordinator",
+        "Proof of liability insurance is required. This course may be cross-leveled with HIED 6660."
       ],
       "prereqs": {
         "and": [
@@ -969,7 +978,8 @@
       ],
       "id": "HIST 4391",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "Course may be cross-leveled with HIST 6391."
       ],
       "prereqs": null,
       "title": "Emerging Themes in African History"
@@ -1209,7 +1219,8 @@
       ],
       "id": "HIST 4471",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "Course may be cross-leveled with HIST 6471."
       ],
       "prereqs": null,
       "title": "Recent United States History"
@@ -1241,7 +1252,8 @@
       ],
       "id": "HIST 4495",
       "notes": [
-        "Departmental Approval"
+        "Departmental Approval",
+        "This course should not be taken before the second semester of the junior year and may be repeated once for credit."
       ],
       "prereqs": "HIST 3100",
       "title": "Research Seminar in US History"
@@ -1257,7 +1269,8 @@
       ],
       "id": "HIST 4496",
       "notes": [
-        "Departmental Approval"
+        "Departmental Approval",
+        "This course should not be taken before the second semester of the junior year and may be repeated once for credit."
       ],
       "prereqs": "HIST 3100",
       "title": "Research Seminar in European History"
@@ -1273,7 +1286,8 @@
       ],
       "id": "HIST 4497",
       "notes": [
-        "Departmental Approval"
+        "Departmental Approval",
+        "This course should not be taken before the second semester of the junior year and may be repeated once for credit."
       ],
       "prereqs": "HIST 3100",
       "title": "Research Seminar in non-Western History"
@@ -1289,7 +1303,8 @@
       ],
       "id": "HIST 4498",
       "notes": [
-        "Departmental Approval"
+        "Departmental Approval",
+        "This course should not be taken before the second semester of the junior year and may be repeated once for credit."
       ],
       "prereqs": "HIST 3100",
       "title": "Research Seminar in World History"
@@ -1433,7 +1448,8 @@
       ],
       "id": "HIST 4640",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "This course may be cross-leveled with HIST 6640."
       ],
       "prereqs": null,
       "title": "Modern Ireland"
@@ -1449,7 +1465,8 @@
       ],
       "id": "HIST 4654",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "This course may be cross-leveled with HIST 6654."
       ],
       "prereqs": null,
       "title": "Russia to 1861"
@@ -1465,7 +1482,8 @@
       ],
       "id": "HIST 4655",
       "notes": [
-        "Must have earned at least 45 credit hours"
+        "Must have earned at least 45 credit hours",
+        "Course may be cross-leveled with HIST 6655."
       ],
       "prereqs": null,
       "title": "Russia Since 1861"
@@ -1528,7 +1546,9 @@
         "core-field"
       ],
       "id": "HUED 2110",
-      "notes": [],
+      "notes": [
+        "Students are required to complete a 25-hour field experience throughout the semester. Proof of current liability insurance is required for enrollment in this course. Students must complete a background check for this course."
+      ],
       "prereqs": "ENGL 1102",
       "title": "Themes in Humanities Education"
     },
@@ -1562,7 +1582,8 @@
       ],
       "id": "INED 3300",
       "notes": [
-        "Admission to Teacher Education"
+        "Admission to Teacher Education",
+        "This course may be cross-leveled with INED 6400"
       ],
       "prereqs": null,
       "title": "Educating Students with Exceptionalities in Inclusive Settings"

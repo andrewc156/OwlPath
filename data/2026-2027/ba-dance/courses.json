@@ -88,7 +88,9 @@
         "major-elective"
       ],
       "id": "DANC 2500",
-      "notes": [],
+      "notes": [
+        "May be taken twice for credit."
+      ],
       "prereqs": null,
       "title": "Indian Dance Technique"
     },
@@ -105,7 +107,8 @@
       "notes": [
         "Dance Major",
         "Dance Minor",
-        "permission of instructor"
+        "permission of instructor",
+        "The course may only be taken once for credit."
       ],
       "prereqs": null,
       "title": "Dance Filmmaking"
@@ -213,7 +216,8 @@
       ],
       "id": "DANC 3120",
       "notes": [
-        "permission of the instructor"
+        "permission of the instructor",
+        "May be taken twice for credit."
       ],
       "prereqs": "DANC 3110",
       "title": "Ballet III: Classical Dance Technique"
@@ -230,7 +234,8 @@
       ],
       "id": "DANC 3130",
       "notes": [
-        "permission of the instructor"
+        "permission of the instructor",
+        "May be taken four times for credit."
       ],
       "prereqs": "DANC 3120",
       "title": "Ballet IV: Classical Dance Technique"
@@ -278,7 +283,8 @@
       ],
       "id": "DANC 3220",
       "notes": [
-        "permission of the instructor"
+        "permission of the instructor",
+        "May be taken twice for credit."
       ],
       "prereqs": "DANC 3210",
       "title": "Jazz Dance: Styles III"
@@ -295,7 +301,8 @@
       ],
       "id": "DANC 3230",
       "notes": [
-        "permission of the instructor"
+        "permission of the instructor",
+        "May be taken four times for credit."
       ],
       "prereqs": "DANC 3220",
       "title": "Jazz Dance: Style IV"
@@ -362,7 +369,8 @@
       ],
       "id": "DANC 3320",
       "notes": [
-        "permission of the instructor"
+        "permission of the instructor",
+        "May be taken twice for credit."
       ],
       "prereqs": "DANC 3310",
       "title": "Modern Dance III: Contemporary Dance Technique"
@@ -379,7 +387,8 @@
       ],
       "id": "DANC 3330",
       "notes": [
-        "permission of the instructor"
+        "permission of the instructor",
+        "May be taken four times for credit."
       ],
       "prereqs": "DANC 3320",
       "title": "Modern Dance IV: Contemporary Dance Technique"

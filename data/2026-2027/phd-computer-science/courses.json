@@ -14,9 +14,7 @@
       ],
       "id": "CS 8025",
       "notes": [
-        "Admission to Computer Science Ph.D. Program Computer Science M.S. Program",
-        "Analytics",
-        "Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D. Program, Computer Science M.S. Program, or Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Advanced Operating Systems"
@@ -32,8 +30,7 @@
       ],
       "id": "CS 8027",
       "notes": [
-        "Admission to Computer Science Ph.D. Program Admission to Computer Science M.S. Program",
-        "Admission to Analytics and Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D. Program, Admission to Computer Science M.S. Program, or Admission to Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Advanced Networking and Architecture"
@@ -49,9 +46,7 @@
       ],
       "id": "CS 8041",
       "notes": [
-        "Admission to Computer Science Ph.D. Program Computer Science M.S. Program",
-        "Analytics",
-        "Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D. Program, Computer Science M.S. Program, or Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Advanced Theory of Computation"
@@ -67,9 +62,7 @@
       ],
       "id": "CS 8045",
       "notes": [
-        "Admission to Computer Science Ph.D. Program Computer Science M.S. Program",
-        "Analytics",
-        "Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D. Program, Computer Science M.S. Program, or Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Advanced Design and Analysis of Algorithms"
@@ -85,9 +78,7 @@
       ],
       "id": "CS 8050",
       "notes": [
-        "Admission to Computer Science Ph.D. Program Computer Science M.S. Program",
-        "Analytics",
-        "Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D. Program, Computer Science M.S. Program, or Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Principles of Software Design and Programming Languages"
@@ -103,9 +94,7 @@
       ],
       "id": "CS 8125",
       "notes": [
-        "Admission to Computer Science Ph.D., Computer Science M.S. Program",
-        "Analytics",
-        "Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D., Computer Science M.S. Program, or Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Advanced Cloud Computing"
@@ -149,9 +138,7 @@
       ],
       "id": "CS 8260",
       "notes": [
-        "Admission to Computer Science Ph.D. Program Computer Science M.S. Program",
-        "Analytics",
-        "Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D. Program, Computer Science M.S. Program, or Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Advanced Database Systems and Applications"
@@ -181,9 +168,7 @@
       ],
       "id": "CS 8265",
       "notes": [
-        "Admission to Computer Science Ph.D. program Computer Science MS Program",
-        "Analytics",
-        "Data Science Ph.D. Program"
+        "Admission to Computer Science Ph.D. program, Computer Science MS Program, or Analytics and Data Science Ph.D. Program"
       ],
       "prereqs": null,
       "title": "Advanced Big Data Analytics"
@@ -199,9 +184,7 @@
       ],
       "id": "CS 8267",
       "notes": [
-        "Admission to Computer Science Ph.D. program Computer Science MS Program, Analytics",
-        "Data Science Ph.D. Program",
-        "Interdisciplinary Engineering Ph.D. program"
+        "Admission to Computer Science Ph.D. program, Computer Science MS Program, Analytics and Data Science Ph.D. Program, or Interdisciplinary Engineering Ph.D. program"
       ],
       "prereqs": null,
       "title": "Advanced Machine Learning"
