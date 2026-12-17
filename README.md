@@ -8,6 +8,38 @@ Pick a course to see what it requires and what it unlocks. Mark courses as compl
 
 OwlPath is inspired by GradGT, Georgia Tech's prerequisite chart, but built independently. It is a student project and isn't affiliated with or endorsed by Kennesaw State University. Always confirm your plan with the official catalog and your advisor.
 
+## What does Data Structures unlock?
+
+Follow the arrows down this excerpt from the [2026–27 BS in Computer Science map](data/2026-2027/bs-cs/courses.json). Data Structures leads directly to Algorithm Analysis. To reach Senior Project, you’ll also need the computer architecture and software engineering branches.
+
+```mermaid
+flowchart TD
+    P1["CSE 1321 + CSE 1321L<br/>Programming and Problem Solving I<br/>Lecture and lab"]
+    P2["CSE 1322 + CSE 1322L<br/>Programming and Problem Solving II<br/>Lecture and lab"]
+    DM["MATH 2345<br/>Discrete Mathematics"]
+    DS["CS 3305<br/>Data Structures"]
+    ARCH["CS 3503<br/>Computer Organization<br/>and Architecture"]
+    SE["SWE 3313<br/>Introduction to<br/>Software Engineering"]
+    ALG["CS 4306<br/>Algorithm Analysis"]
+    OS["CS 3502<br/>Operating Systems"]
+    PROJECT["CS 4850<br/>Computer Science Senior Project"]
+
+    P1 --> P2
+    DM --> DS
+    P2 --> DS
+    P2 --> ARCH
+    P2 --> SE
+    DS --> ALG
+    DS --> OS
+    ARCH --> OS
+    OS --> PROJECT
+    SE --> PROJECT
+
+    style DS fill:#ffcf40,stroke:#856000,color:#171717,stroke-width:2px
+```
+
+Where two arrows meet, this route uses **both** prerequisites. Open the [full map](https://andrewc156.github.io/OwlPath/) for alternative prerequisites, minimum grades, corequisites and the math courses leading to Discrete Mathematics.
+
 ## Majors covered
 
 Search the major picker for an undergraduate CCSE degree from the 2026–27 catalog.
